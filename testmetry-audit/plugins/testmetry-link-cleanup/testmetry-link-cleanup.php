@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Testmetry Link Cleanup
  * Description: Fixes links in published content when it is displayed: removes dead internal and external links (the link text stays) and points redirecting internal links straight at their final page. Post content in the database is not changed. Deactivate to undo.
- * Version: 1.0.4
+ * Version: 1.0.5
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -67,9 +67,7 @@ function tmlc_dead_internal() { return array_flip( array(
 		'testmetry.com/blog/performance-engineering-best-guide',
 		'testmetry.com/blog/performance-engineering-best-practices',
 		'testmetry.com/blog/performance-engineering-essentials',
-		'testmetry.com/blog/performance-engineering-guide',
 		'testmetry.com/blog/performance-engineering.html',
-		'testmetry.com/blog/qa-best-practices',
 		'testmetry.com/blog/qa-best-practices-for-simpler-testing',
 		'testmetry.com/blog/qa-best-practices-that-work',
 		'testmetry.com/blog/test-automation-an-overview',
@@ -96,14 +94,12 @@ function tmlc_dead_internal() { return array_flip( array(
 		'testmetry.com/how-ai-is-changing-test-automation',
 		'testmetry.com/how-ai-is-transforming-software-testing',
 		'testmetry.com/how-to-automate-your-testing-strategy',
-		'testmetry.com/how-to-carry-out-accessibility-testing-of-virtual-reality-applications',
 		'testmetry.com/how-to-implement-test-automation',
 		'testmetry.com/introduction-to-test-automation',
 		'testmetry.com/mastering-test-automation-frameworks',
 		'testmetry.com/performance-engineering-agile',
 		'testmetry.com/performance-engineering-best-practices',
 		'testmetry.com/performance-engineering-fundamentals',
-		'testmetry.com/performance-engineering-guide',
 		'testmetry.com/performance-engineering-in-devops',
 		'testmetry.com/performance-engineering-in-practice',
 		'testmetry.com/performance-engineering-in-software-testing',
@@ -115,7 +111,6 @@ function tmlc_dead_internal() { return array_flip( array(
 		'testmetry.com/performance-testing-fundamentals',
 		'testmetry.com/performance_engineering.html',
 		'testmetry.com/qa-automation-framework',
-		'testmetry.com/qa-best-practices',
 		'testmetry.com/qa-best-practices-every-team-should-follow',
 		'testmetry.com/qa-best-practices-for-exception-handling',
 		'testmetry.com/qa-best-practices-for-performance',
@@ -209,6 +204,11 @@ function tmlc_dead_external() { return array_flip( array(
 		'wedevx.co/course/sdet',
 	) ); }
 function tmlc_rewrite() { return array(
+		'testmetry.com/performance-engineering-guide' => 'https://testmetry.com/comprehensive-guide-to-software-performance-testing-strategies-tools-and-benefits/',
+		'testmetry.com/blog/performance-engineering-guide' => 'https://testmetry.com/comprehensive-guide-to-software-performance-testing-strategies-tools-and-benefits/',
+		'testmetry.com/qa-best-practices' => 'https://testmetry.com/quality-assurance/',
+		'testmetry.com/blog/qa-best-practices' => 'https://testmetry.com/quality-assurance/',
+		'testmetry.com/how-to-carry-out-accessibility-testing-of-virtual-reality-applications' => 'https://testmetry.com/digital-accessiblity/',
 		'senateexchange.org/en' => 'https://senateexchange.org/',
 		'testmetry.com/5-highly-effective-automation-testing-tools-for-web-apps' => 'https://testmetry.com/automation-testing-tools-for-web-apps/',
 		'testmetry.com/5-must-know-tips-for-agile-testing-teams' => 'https://testmetry.com/tdd-vs-bdd-whats-the-difference-between-tdd-and-bdd/',
