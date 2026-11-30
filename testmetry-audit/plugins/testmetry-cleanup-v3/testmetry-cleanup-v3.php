@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Testmetry Cleanup Redirects v3
  * Description: 301 redirects for merged, expired or retired posts; rewrites or removes internal links to them and to known dead or placeholder URLs. Deactivate to undo.
- * Version: 1.0.6
+ * Version: 1.0.7
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 function tmc3_redirects() { return array(
@@ -24,6 +24,7 @@ function tmc3_redirects() { return array(
 		'/outsource-qa' => 'https://testmetry.com/qa-outsourcing/',
 		'/outsourcing-qa' => 'https://testmetry.com/qa-outsourcing/',
 		'/performance-testing-for-mobile-app' => 'https://testmetry.com/performance-testing-for-mobile-apps/',
+		'/qa-best-practices' => 'https://testmetry.com/quality-assurance/',
 		'/qa-outsource' => 'https://testmetry.com/qa-outsourcing/',
 		'/regression-in-testing' => 'https://testmetry.com/what-is-regression-testing/',
 		'/regression-test' => 'https://testmetry.com/what-is-regression-testing/',
@@ -80,7 +81,6 @@ function tmc3_removed() { return array(
 		'/performance-vs-load-testing',
 		'/podcast',
 		'/qa-automation-framework',
-		'/qa-best-practices',
 		'/qa-best-practices-checklist',
 		'/qa-best-practices-for-agile-teams',
 		'/qa-best-practices-for-teams',
