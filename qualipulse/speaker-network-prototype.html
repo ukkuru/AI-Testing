@@ -176,7 +176,7 @@ legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:6px}
       </div>
       <div class="two">
         <div class="f"><label for="co">Country</label>
-          <select id="co"><option value="">Choose a country</option><option>India</option><option>United States</option><option>United Kingdom</option><option>Singapore</option><option>Australia</option><option>Germany</option><option>Netherlands</option><option>Other in Europe</option><option>Other</option></select><div class="err" id="e-co"></div></div>
+          <select id="co"><option value="">Choose a country</option><option>India</option><option>United States</option><option>United Kingdom</option><option>Singapore</option><option>Australia</option><option>Germany</option><option>Netherlands</option><option>Other in Europe</option><option>Other</option></select><div class="err" id="e-co"></div><div class="f" id="co-o-wrap" hidden><label for="co-o">Type your country</label><input id="co-o" type="text" placeholder="For example, Canada"><div class="err" id="e-co-o"></div></div></div>
         <div class="f"><label for="li">LinkedIn profile</label><input id="li" type="url" placeholder="https://www.linkedin.com/in/yourname"><div class="err" id="e-li"></div></div>
       </div>
       <div class="f"><label for="hl">Your role and company <span class="hint">(optional)</span></label><input id="hl" type="text" placeholder="Senior QA Architect, Acme"></div>
@@ -261,11 +261,17 @@ legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:6px}
   document.querySelectorAll('[data-v],[data-go]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.v||b.dataset.go)})});
   window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
   function set(id,m){$(id).textContent=m||''}
+  $('co').addEventListener('change',function(){
+    var o=/^Other/.test($('co').value);
+    $('co-o-wrap').hidden=!o;
+    if(o) $('co-o').focus(); else {$('co-o').value='';set('e-co-o')}
+  });
   $('next').addEventListener('click',function(){
     var ok=true;
     if(!$('fn').value.trim()){set('e-fn','Enter your full name.');ok=false}else set('e-fn');
     if(!/^\S+@\S+\.\S+$/.test($('em').value.trim())){set('e-em','Enter a valid email address.');ok=false}else set('e-em');
     if(!$('co').value){set('e-co','Choose your country.');ok=false}else set('e-co');
+    if(/^Other/.test($('co').value)&&!$('co-o').value.trim()){set('e-co-o','Type your country.');ok=false}else set('e-co-o');
     if(!/^https?:\/\/(www\.)?linkedin\.com\/.+/i.test($('li').value.trim())){set('e-li','Paste your LinkedIn profile address.');ok=false}else set('e-li');
     if(ok) show('step-2');
   });
