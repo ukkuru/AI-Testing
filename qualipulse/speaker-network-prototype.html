@@ -1,0 +1,286 @@
+<title>QualiPulse Speaker Network</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a prototype bar on top, then one page per view. Calm, editorial, single accent. */
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#111827; --muted:#4b5563; --line:#d9dee6;
+  --accent:#0b6b5f; --accent-ink:#ffffff; --tint:#e3f1ee; --warn:#8a4b00; --warn-bg:#fff3de;
+  --f-head:'Fraunces',Georgia,serif; --f-body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1418; --card:#171e24; --ink:#eef2f6; --muted:#a3afbc; --line:#2b3641;
+  --accent:#5fcdbd; --accent-ink:#06211d; --tint:#173029; --warn:#f3c27a; --warn-bg:#35280f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1418; --card:#171e24; --ink:#eef2f6; --muted:#a3afbc; --line:#2b3641;
+  --accent:#5fcdbd; --accent-ink:#06211d; --tint:#173029; --warn:#f3c27a; --warn-bg:#35280f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:880px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-head);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:700}
+h2{font-size:clamp(1.4rem,3.6vw,1.9rem);font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--warn-bg);color:var(--warn);border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.bar-in{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.85rem}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--warn);background:transparent;color:var(--warn);padding:5px 12px;border-radius:999px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--warn);color:var(--warn-bg)}
+.tab:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.view{padding-block:36px 0;display:flex;flex-direction:column;gap:40px}
+.eyebrow{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.hero{display:flex;flex-direction:column;gap:18px;padding-block:8px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{font:inherit;font-weight:600;border:0;background:var(--accent);color:var(--accent-ink);padding:13px 22px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.small{font-size:.88rem;color:var(--muted)}
+.sec{display:flex;flex-direction:column;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--tint);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.9rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;counter-reset:s}
+.steps .card{counter-increment:s}
+.steps .card::before{content:"Step " counter(s);font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.promise{background:var(--tint);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.about{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.about img{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none}
+.about div{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.chk{background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:2px 8px;font-size:.78rem;font-weight:600;white-space:nowrap}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:10px;color:var(--muted)}
+.email{user-select:all;font-weight:600;background:var(--tint);padding:2px 8px;border-radius:6px}
+footer{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:6px}
+/* form */
+.form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.prog{display:flex;gap:8px;align-items:center;font-size:.85rem;font-weight:600;color:var(--muted)}
+.dot{height:6px;flex:1;border-radius:4px;background:var(--line)}
+.dot.on{background:var(--accent)}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+label,.lbl{font-weight:600;font-size:.92rem}
+.hint{font-size:.82rem;color:var(--muted);font-weight:400}
+input[type=text],input[type=email],input[type=url],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;width:100%;min-width:0}
+textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.92rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+.opt input{margin-top:4px;accent-color:var(--accent)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem}
+.consent input{margin-top:4px;accent-color:var(--accent)}
+.err{color:#b42318;font-size:.85rem;min-height:1.2em}
+:root[data-theme="dark"] .err{color:#ff9d92}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .err{color:#ff9d92}}
+.hp{position:absolute;left:-9999px}
+.done{text-align:left;display:flex;flex-direction:column;gap:16px;padding-block:16px}
+</style>
+
+<div class="bar"><div class="bar-in">
+  <strong>Prototype for review. Nothing is saved or sent.</strong>
+  <div class="tabs" role="group" aria-label="Prototype views">
+    <button class="tab" data-v="landing" aria-pressed="true">Landing page</button>
+    <button class="tab" data-v="step-1" aria-pressed="false">Form step 1</button>
+    <button class="tab" data-v="step-2" aria-pressed="false">Form step 2</button>
+    <button class="tab" data-v="thanks" aria-pressed="false">Thank you</button>
+  </div>
+</div></div>
+
+<div class="wrap">
+
+<!-- LANDING -->
+<section class="view" id="v-landing">
+  <div class="hero">
+    <span class="eyebrow">QualiPulse Speaker Network</span>
+    <h1>Become a conference speaker. Get found by the people who organise the events.</h1>
+    <p class="lead">Tech conference organisers and meetup hosts are always looking for speakers who know their subject. Join the QualiPulse Speaker Network so they can find you.</p>
+    <div class="row">
+      <button class="btn" data-go="step-1">Join the network</button>
+      <span class="small">Takes about 3 minutes. Free to join.</span>
+    </div>
+  </div>
+
+  <div class="promise">
+    <h3>What this is, and what it is not</h3>
+    <p>Joining is an expression of interest. We cannot promise any speaking slot, fee or travel support. When an organiser asks us for a speaker in your area, we pass on your details only if you have said yes to that.</p>
+  </div>
+
+  <div class="sec">
+    <h2>Who it is for</h2>
+    <div class="grid">
+      <div class="card"><h3>Engineers and testers</h3><p>You have solved a hard problem and have a talk in you, even if you have not given one yet.</p></div>
+      <div class="card"><h3>Leads and architects</h3><p>You have lessons from real delivery that other teams would pay to hear.</p></div>
+      <div class="card"><h3>Experienced speakers</h3><p>You already speak and want more organisers to know you exist, including paid events.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="card"><h3>Register</h3><p>Tell us who you are, what you speak about and where you can travel.</p></div>
+      <div class="card"><h3>We keep your profile</h3><p>Your details stay private. We do not publish a public list.</p></div>
+      <div class="card"><h3>Organisers ask, you decide</h3><p>When a conference or meetup needs a speaker like you, we ask first. You say yes or no.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Topics we are looking for</h2>
+    <div class="chips">
+      <span class="chip">Test automation</span><span class="chip">AI and machine learning testing</span><span class="chip">Quality engineering</span><span class="chip">Performance engineering</span><span class="chip">Security testing</span><span class="chip">DevOps and CI/CD</span><span class="chip">AI agents and LLM apps</span><span class="chip">API testing</span><span class="chip">Accessibility</span><span class="chip">Engineering leadership</span>
+    </div>
+    <p class="small">Regions we cover: India, United States, United Kingdom, Singapore, Australia and Europe. Online events too.</p>
+  </div>
+
+  <div class="about">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wgARCAEsASwDASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAAAAECAwQFBgcI/8QAGgEBAAMBAQEAAAAAAAAAAAAAAAEDBAIFBv/aAAwDAQACEAMQAAAB9TAAAAAAAAAaOizsqq7XpZbM+rRlxoueupvcRZup7c5jcvzWwOuEUAAAAAAAAAFRQQAAAAAAClCxi1259diKWHPorwTV6dDI1j56BydRJYzy6nqNrhZteLtyjduzKAAAAAAAAKgAAAAAANKnMNz8+q9PnvybdCGgV2XHV54kSZsxDFLDHUDXsmFasV1Una+Z2NeH1dYpbswAAAAAAAKIAAAABm6XPRPIudTybr0te3m1TSyLEwNtETEWFKkOhEZTNGlKKCSDvmtm6tHZh73rPM/TLsoBMAAAAAAKIAAAABy/UclE8vBDdzbLZHzlV2lBG22u/vcDfrt9Byn5tN0WC405VuT1pjdgydaq6kq0r8uj6x5F67flAJgAAAAAAAAAAAExNvOT5Vs4u1n1Vq8/OVaNmKovfF1Hvru6CpoU892Pn6hop5axpQ3Z7Orh79F0efr8/dn0vWPIevsr7AC3OAAAAAKgAAAAAJwHfcnVo4Hpsrao1VszpZKbOSm6GTm3ITcqxOnibmcUZItiJxzbbMZDtGs5p8/0GTpy37Ml+nV2YHpeKAAAAAAAAAAACYG/X5781u1LWH1L+jkz0936z8mepq2VzNtfpeXya9cdq/jtvize0caSvq3RloxLHRR6cu1ocp3yNIDb5wAAAAAAAAAAAIioefxdJz2TfE+umbVbrmFZXNSyrenLdsTW+bs2B9eeeoscZ0dfV2vPDm0pHK++iD07i+2vygF+YAAAAAAAAAAAERzTP5rs4+bPOWzV/P8ASscF6Pld8813GTHY7m3yV1zp8W5nNmT08VnmGpGtVjew4v0jbgdOF+UAAAAAAAAAAAAAGqg1rmy5XmfSfOc2t1nJ0MusLT+bKc1uzLMS23nqlOVu6oGwR2VbHpPmHcbMOuB1WAAAAAAACiAAAAAiK2SNc0bz3Q5qfNZmV8uzorGBrZtWlJmQ897FWsySZlepfmsOp3++LfcV5/R86Xc8K9mrXwK+wAAAABUAAAAAQRFbJGujIuf5zt76/KUrzef6Ej858dabqTuO3wJB1y6OSz1w70NNTbhZg7XnuzNyW3iSU2+19B899zT36WUL9XYAAAAAAAIKg0Ew+Ms57nieehvrZ7X416hEchl9FjYt+c3apY9kd2pe56ip3LfUZXd0ofW8nqY0S7NU8f8AR/Le5eqLV298bifb51D1DqPCp+OvoBfHesr67YzdKuQSom2zj+Qt47visCK3id+dP1FmosZuZ+tp310O2xr3cYq7+N877uazWhzaG9TSue340uJrRehi4jvcCr3FLi9rFx3Chz09GQwWZrxXNWUktZ5dvYwd9y9JCWBsY6aB8w+NrghmqxPc9Plb+qnPmdcmMuDSKbcipqweD7ei+va+g8FJUmmIMvYwJeYIx+a5QYSAgCxwkcxwqoDmoFtrG9Q5WKK5iiq1B1SzUifXdqjo211ZHMk6G1AiFl2eJqQyr3zIjk46Tg+68qTgua+mwAQ16CWLHKOc0Q4QBFaTtGyc9ksxG6N8FGgQTIe0269izljHxokhkjlMK3lXsQT9wrHs56j8U9W8iiXK1a+3INQrXRRL3oshzQcNEK0ZEzojuokVWTDJYZYlEAZZq6Ex7DNDP3zGx7RBskw5FZBkrVkrXNTxHAdTy3HSq1eOlQBqNkg4RZAgORiDo3ww/8QALhAAAgIBAwMDBAICAgMAAAAAAQIAAwQFERIQEyEgMUAGFCIyMEEVIyQzJTQ1/9oACAEBAAEFAv5WsVI+cojZ7z76yDPeLniV5CWfOJCi3LjOTD0PQMYryvMsrlWSlvy7LBWLLjaeEZYRD0PVXitKM3aKwYfHuyVqllxchoDGMMPXbqG2gfcV5jY5x8pb1+LfdwDW8mDbnedyNZOUE4TjNoRD1c7ijJ7RwcwZKfDJ2FmUbgh8bznOU3ggPQwmFvQxjnaYWace+uwWp8LUbO1h7kUofG894K952RO3NunmcYywjabwx467x/E+nsnvYvwtbbbEs27dZ5GVpAu3XjAk4zjtCsNcZJ7SyI0yV4P9NWbZnwvqA7Y1h5VY/so3N2UKQ2rbQ6xKdZBlGYLZ3Nxfmdo5eoFU/wAzZP8ALsZRqfNiytNp+llwDJof4an8L6k3+zXzVSPwtt7SGm3KZNGWWaTjiNpzpMR2rNO5XLpn2xuK42MhTGwtrdPx2lS20hTuMgSwnjo77aj8LV6u7hcuNdA/1OOT9/8AJ8uimNm0St/Nq8XxXATLYFSm1FVV9qrqOQo+6s4493MVDaXD8Nhx0motqXws26uqltu7j/8Ar3HaXNYS2LRZj6fhCq6xEezixmPTtXeo3NXlC1BeqhjcO7KcMpKlIFg3SxiJSHxxoup/dP8AB+pO53UPJ6B/qtq3hpE7KxaItE7e7sOCZA8oOU7U7azignDecdo3sQJZTyq0yvtZ3wdZr3tNG8p/6woafaCHFi44EKADH2DgGyXjxjNwKvW07YnbnGOIY+Ky27N2tMTlk/B1dCaT5GPv2Egbx7yywJFcMXyEWyrIKjJykQoa3rqK7K+xU7hjGMb3Y7DdOGj1/j8G6vu1EcZjHejlEeFtlY7y9LSbsX86s22pRjfeMMc48xD+G3IVXRmjN0vYIrW7jT6+1ifC1Ws1ZdO3a5RHj2ky+9aVfP8ADZR41XBiHZ2su5KLSjYz86nEJM36XbkUIbHA2HwtWp5qihFPiL7j/syc9OX5tKq+MWzjHu5qwYL3OMrdqjh2NYjCAdEYCaegbK+HmUG+r/G2ojQe9ina3HtNmLQzTFp0xTR9gipfjVV2ahiCvVLacxqMLjMcfjb7/wBGaZSpxK6K6fisOQvQ12wHkllX5GnwnMGhvLMu1qM7LjRQAKztHbc8p7nHTtUfG1ejabyqyON5tO2YKd4MadjjCsVd2f8AEBoWmnr3cr49lYtTLobFtBlb7zacYqidvaN4PvP1NrbwmbzFu+2bAzvvE+PrNXKg+JVZEbfok5eWAMPiWPtGs3heLFpfJlFYxq9O1RM4/G1Db7V57SrI2Is3nd2nfi5Aj5Alt/MmzaKeUpRrbMXGGKjNxFWc2PqGHl15tPxLbFprvZsjTEu7qc9pyVorWJO9YZ5MblG3hsg3aUVta+DhLiIZq2R9vhj3wdQuw7NO1inOHwidhreqfcTtf8btmjJdZ5gsYQZBn3MNjNOLGduVUta2n4C4dZhM+oMjnZBEcqdP+o7ElObj5HwMvUaMRczV7ckV/wC7Omt4fbyAvIPVtAsSkNBirGqVY0qx2tbAwFxlhlrcVyLvuL+oMFhU42tZmPMf6nUzH1LFyf4vaZOsY2PMvWsjInIk2NsNHXuavnalTp9dOqV6qXqfHfgHDV7QHjBd4P5TGxGvnD7eunWHqKWpchmsX9nC9Le28Bi2ETF1rKx5R9S1mUajjZHpZ1QZWu0VTL1e/Jgs5H+y/GEz6c/+hqL2Z2di43FrsYPW1TY9jJyBpgpmPjG2wKqg7TNx1slOXbpt1dy5FX1Hb1HQsFndLQTebzeBothgz8hRL8qnGGT9QqJk6hdklrd57ywNFsbjH9tBXjRVhfiK90TJeWomRWsZJtMQdurzPMbzMvB5LpjNiPrV3dz+p32Cbnb1b9Mn6husFmQ1p5GM/TYAF57mWTRq/wDx/HxUNneqD8Y9O7RhMV9sdrOR9oq7BhM6hey7myz+TfpvCen9sfQ80Nf+BtGXZiN1ZZ295ckWneDcxRwVBv02mt29rCHXf0A7/wAG836f31MeaSvHA2jDwnsRP1lmxioWnEKP2YdfqW3x6ANujQeP4N+v99TGmEvHHhi9PaU1Bi6gSwxF29Gu3dzP9Im+59R36jofc9TB5so8JDB0/tCVhYme7dXPFb7O9keljsNvVv6B6jMccsqv2h6H2r6p79dWu7OEPSJ7n1k9RD0PUzTxvnV+0MEb2r/XpX+sPT6lu2qHpbwAPWTCeg6tD1M0jzqKdGgjRP1jey/qOv1CScv0CHyw6GCb+gz/xAAmEQACAQMEAgICAwAAAAAAAAAAAQIDERIQITAxBBMgQRRRIiNC/9oACAEDAQE/AflCi32R8eJ6IkvHJQa5bFOlbcihIsWJUydH9clGAoijpfRkkVIcS7KWl9LmRcZUH3wopDk/o/tKcpdSGieb6FGoi5VHwrsp9jeI5TuR0lEjCa7ZG9tyqSoSUcuHxVepuShjPTE6I/rTYZNXaKllTfDTljJMq/TIq6Eic8T3r67IzuNXH0fZ5U7QtxQllBFNlargthZSPUOJSqu+LJCW55L3txRqyirEHsVIZkaS6HQR6YoULPSvLk8ep/kTEMsSZKRWe/JF2YpFOVxlyU7sX7ZXq5S2Iu/G2L+UbiZcZYrVstl1qpcDkOV9PDqKSxMBJErLdlfyVJ4rrSPwyMtXIvrJ7lOWJ41b2RLHl1spYr6HuRdtiPXLYoVpUpXR+TD1+wnLOTYi3O0YO19VyrR6LSPI+vnHg//EACcRAAICAQQBBAIDAQAAAAAAAAABAhEDEBIwMSEEEyBBIlEUMkJh/9oACAECAQE/AflLKkPOxZmRzCknzTyEmNliZGZDJyZJjY3pWiIshLiZkGUUUbSiJAXCyYor7F7ZOK/yJkdo3A2mMXCyfQluFGNEtIMco/ol4fgxEcibrhzf1N1xLo3lt9j0tiIOkY3cuGUdyoguyXekYWe1+xwrRdn0YI/lfFNVImYse4pI3aZMaq0RPow9XxPGn5JIxz2m+xM3kp3piXJmx/ZRYmWIjAxx/G+RqxxJwoRRGFH/ABGDFtjTMkK644xrsf4yoaKEWYcO3y+xeFeksf64FBsjBIfk9bicXuFMbZFN+EYPRyitz7EifVfB40PGytFjf2KKWuGCq2Z4OZ6rA8UjcejwbY7n2yHhk4qX5Im/PzSr4p0qHIz4o5o1I/i5Pc9uiGPZFIb+hSrlZ9CZ7qT2ovxej65F2S7EIrzZIRPrkj2PT60ek++D/8QAMRAAAQMCBAQEBgIDAQAAAAAAAQACEQMhECAxURIiQEEwUmGBIzJCYnGRBBMUcqGC/9oACAEBAAY/AvFuVYK1l8y7K7VY9dJUNtnsVe4Xr1cnw7LhepB6jcqT4uvKpHTQNUT4+sL7h0hKe/foeIfpNe3Q9HVd6Qm9DOyNOfkPRxu5Bx9ughEeZPb5m9Gz/ZBxPa2TXDmya4armVsfUJs9+jbHmwC9UXTAUvqK1W/5XKeJcMYSrusoILj6K9J36Xw3Qdle4UoFcWyok79G70uo7pqkrgZ7lc75comD6hcrpGyBV0YXEnGkyze5RE3/AAg6syx7qCZ2OEo+qpRoLnoyKn1WhQm4cLbKAeGo3/qFSrBj6ZRLKbWzsocZjugcL6BSC6FxGlzEzrha2BQ7I13PLSdkaTiTtPRUuB0WQmx0QGOhWy0QaEB6KcbsXy5Gj1XEfZU3Dv0TD6KPXG2Qv/WBC5tMLZeIXnRXQPl6IPH0lOTZ1y8yiQFYrncBKkEHwDBmydU9uicw9wqjTZA+uSVNMqecuXA8OKNWqbdgV8JzmD/i1nDhOuRvF3KMCJ0VMdyJ6Nzm6OujG+PAFf8AS0RvdAhpncjVObww1BsH1RDX8veVymXDVB2QQmh2pMdI13fREZC0Nlw7oTdXOqEFRwkri4Dw7q4Xwna9kQ+bZLj3TY7X6SGmHDRPq1HCQPlGMpxhfFcY9AiTTcZ8y5Ws9wrcLRsuHhn7YUtp8J3XG0utl5mgh57r4bGt/HSkHunMPY5LKFdaKy5szGbDpxXH4OM5Nc7AdJ6gsdoUWO9vFFXyri4eHqA/ynwZU4/0s+rU7JrGfSn044KrNW9O8HGCtcdcIGmIYwSSo1cdSpR/kM8xKFSmfyNuldUdo0SnVDYvHFCnvjymVcLVWK5nYimwSSt3nU4PPc2GHHSd+RuuH5Knl6OSv8el8k67r+vZsKtRPZ2TRaZA1guVu86nFlEdrnGQYKDP5I42+buvhVmO9+g5nS7yhFo5GbKgzd4wH8hvflON8sAX2Um798SU+pucsgwrVSRsbqK9L3avh1ROx8MgO43bBQ0/1t2Ck64UPQyuKqbnRu6fQq0/65+VcDxGXVco5Rq4o/44l/nK4f5NP/0FxscHDB57mw8KBUkbOUVqZHq1clVv4OWXEAIin8Q/8RBfDdgrnGU+ofoYUXn5QYCb2O6DK3N67Lgd7euTh/aDGiGjtja7Dq1NqMMgqlS981hngVqn7wmo8NUUG+5XO8nGW6rmEHH+VV/8qSpQD7hcM3F2nJMXdjAXqjQd8r9PynAaMtkspdfwYpj+sKXOJPrkurZAB9byTgW74XCL2frFkqAo74zoW3lPedXHqKeAOEqWqVLtFAwnF+5t4E9DSH25ZCnPSpe+eN/EGamPtzEnt2QjMR5BGefEGVo9UM0hXykqpU3OaOipD7hmP5xOSoe8R1NH/bxWU9zPU0vzmGdo+3oP/8QAKRAAAwACAgICAgICAwEBAAAAAAERITFBURBhcYFAoZHRsfAgMMHh8f/aAAgBAQABPyH/ALV+NHIfyXafQyf0ENth7/yZ2f0/znhkQ7pdlttsoawMNtCB3iZJTfOKFHOj/Lr36OmLhCR7FrQpGHhkPIsEdk8vBsZV2J6TT/IoL6Cgcv8AQhFEbDPxrYxB4GMbwFqmfJCsxXr8ZLnf1M+VLRtBchStmUy8Io/HIwLRNrxNrj5IZtc3v8Rb3SVOJmKRSKKGWhu/gXYbxJoYjouPJyNk0WXiiOx4f2Q7qrq/Dy5Hi+WNGf8APZILISYUEjmjRaYmTMkYfiuoVjDE1WU+PZUc3LHT/U/w5dSBDmtOhlNIWRj2dgvslfgwQfMKfIpitIabZEcEqx7MYYSpkceP3L8RRbQbTQU7HBPXIvT9jpyYnYVJ1CRkYyAmTLsS8N32PlEKRSWRDWTHWBzJoV09+PgfMc0vw4cz+o016hMlEvxxo77EEl8BnZFyX7L2PcOdvI2mIe0NBy1G/kUH1tQkXhwQ+xF+wiVlhXIGX6/DUrArA+hmO1SyDZYam3gVyt9scjsxWcAt7h2HJcCg+hyKK9KclDym/wCo5GeFMgqYWlBTSSKLRP0DZXhULJcj+Kfh3laRom2UZcYZs7wMVjAlo9sSu0GJR+qcjhIZu1BtrIJ7FE5HpGtKdj6Y1jOpkGI41ekjcGIN7It9CTNJrHRiTqqjnQ2Gqrb/AIWCdF4+SkTlCWhpUWmizMFfYVfAVxCHGNsR04Yom0uTDKS+Dpb8C0o+hUwhuGrjD5m/6OW+hoJr+FQ+Y/Yq03ox0oXDaFkZgsCU9+DoG4JyeihyJboia/Iw1OdqSuBz4HuBgXlvoKBLwVvh/wCfhLEuB/DFbyFSmtX+xc0XgShZFse2+FwTGzSowsfsyGSD2uGYTDaYudnoRRik2+DKzXBN25BKxDLJkXw/z/X4SuhQyzSwZcTjIw8d2DXYfsF7Rans3kqsLTHOR6ga3QGrQxW/cx6ryQXCFeK03xSMJDG4cUZUFKH3+GvDQyIe8NDjGKZsR9m8JNj88XpKQbYuwchMqwFCZWVjAtNjX/wOMN9BBmnh2cI0+UKLY6wXQuxNMRVUApSWkp+GhHpfkJS87Mw2guXwKpWMp2bzfYUzlhMGMxwY1LFmImOdwwJLWzdGlTT57eiXhvFXSBVtjWSknR4XCkFVZPxI7ZFaEudiZTIxCUejvg2ONbISWEi1sFTXW5BRXqCEFo8g6IuUnYnbslWWRSdjaoQcy+Q2ktFTVXcfhvwvSkhsQgadFTNiKMR0jXVUiGAuuH9mjEhKdakkpCV+BwUOo9ZP4j8Mwj/rhjxJuMkgVaGzTOU2ez/JHIiojAccjJjWCjb8KezL/HYqSpjNFnLtEXTUYl48HnkxYYj9BpoSozUImRh27QW6sOfP4z8JlZh9Mt4QcNwuh0ssUBFUIcmjIDmx6TKp/QdmqdOeRsKLXd7X47cRaIyns2qOKRWWRIacsQWhI60P4nz2KTY1qPiCjQqx0H+5xO1RM9p/I3X4rwZYZkxJOi4Q9D/IZQnDL2Jom15CJtG5D9EFEIz0f46WNrNsRFxX3PwKUHboJ1LlZ7+Pw1OZEstj5a00MWiTij9BciKfBgo0mvEqboyGuUHsUUbLhMCOCZHkV0GQ0E95GU09CWSYjT+xfkOtv+9jQ0cWxi+rbTbL6h/s2ORsf/CICoTcPDb7RxQqWkIjLbQwaZv+nhxb14So9vnV8eELwI7Dehgl8eRKYT7f/CBlvQ/+ptJW4jEBf60sWvysbRl+RhB6j5n+kK3FFbYnirk3aNLLL9+zUlsg98Mtui2rwGzaF6AKJ6YP9Dn0KDR5Q+CRYR/MJRYL4WRH6BfyJ/QxqchPZX7kTWXsqIed2RlvP/BzVXLZFbTzoXS+KRgPoFmuRSDHX5EXDPfyxm7cD0hqT2JLoccDC79h4+9wgjMjiGp6EJcLbdI4gF7CMsJJdCFtLgqUbXzk4zqMCHttxEMNmmLK3CuYu2aCwYgi8SymTSL0/j4T7kUOn/fQ4TOuD6njNqXQ6rqYHkeSe74gvEyxyVWVhij+S8kx/gD0K9NZ58DRCMo830Xo/lipbi/yJq5Evir7ZQm2b4FCYF/c+vMGwvsZsAo0iZOTjwn6NC/7SSnYssZe8mo+Q6BPIlFCm4v2O7NGtjVH9HIRjMLdrIyTgXSw5uqeXyQ9HMd0T/0ZBHjGR80UwUeidGZW2G/CLBZRJ4XXlGUXwvvx9JRaGTArcn6GPszjXc/nxkPD8NwFlCRdDIVF8n+OuxOMSE25ZtBiyrKe4J+zFeFga2aFEN/Rf/0cC8Q2fyfTKlaMYbL7E8Oy5OTHg58ZH43YeoTdRL4Ge0Y9zhGARmS0hIohoZjnLbiwaENJ+zs4Gx8dwkZF0zZV6g3NQu9ELR9BNJxl+PBk0LdGwbpdi+tRfogpiPI8vRlzQVGCfBDBP7IM7Mk1IGRMvnSzQqm+hF0LosNadLUNW/2N2j6g2fkWDQ9jQWvDYE94qEh9eEMGMtacDmsZmmrI33gWPDYto9Id2mzXn9+PYGKFELRwLJxo0jAlH0cbPcuMjeU/Y9+OTme4P8xivhjkaBKm7HHhKz3448ZvjS+zDIhY/wCC3YtHBRdF8ZMjwn4/gz5HbQ8tfPho4o5H+hh/xAkXymDF4Ig753wvJPPi4GwrbJJEEU4ni3fgVeBOp+C0N0wGy/HQ+GbDt/g08aGo3kNGNfx4Meh4nhV+zg78Xfo2GwvganA0GsGyGy1D5HdP/9oADAMBAAIAAwAAABDzzzzzxHTpgCyxTzzzyhzzzzcgmxVFYx3TzzzyzzzzzUDjMkROgiDzzzzjzzyips7WE7GpyXzzzzjzzy5a91JuYSyP/wA88888888qoSYxGOJ320888s888bANy6lOcL7CU8888888Pk2Rt1v32S/88888888qz2BvJ9ICVX8888888829N8U7TYEJd88888888a+vvhbnxfl888884888kSI55FxmQmf8888s888s28bCTm13ZCW608888mu9n1MlUCzsWy4M4z+1X19+4yrZQQH21Z+ImyuZZ2Qgkhqhlwdn3LiKlth9Wv0RAIdMTnq5ldhGR/PD4vqxBzXTHuhlFPAhiSz42XthB2fHTZxFl//EACMRAQACAgICAwADAQAAAAAAAAEAESExMEEQUSBhkbHB8PH/2gAIAQMBAT8Q+WVwgNkW6hmpt+US0SpbcyeYlITO6ETDxjdswQzMcS0LggwlxxGx4jRBMuUJSVY7IqeK3ilahbL2l6mUDUCZVMxdwaZm034SoCXEMUYia0VA6gDGbNS0YBQx4oCE+01HcAdwFSgUTA9oo7IekEpx7isfXD9exCBBsnsjZBcaLOUPFw+AKgnEXfE30pQVMZsxvlgPcp7hZciWVmL68VQuICEhovqUNv2OaV/YBwfrAuIpUxARVy8dJaWwjADDCUTDRMEeSgYhiCJT3AhuaiU+iBdoStnjt1MQyrcLbZlqPZjf5mBbUManQwb+YESNEY21EGSdyM1KJ/3Ciw2r5GtQRAu4I68Cai3flyhL66eoObZuVjro/lMUTJBXgEfgq7+KWrM5+gyGUaP79SkcCrB3G0CsQOMLgUzsllmpVtSoLfN8LqaePSW1UOL8DN+Th2Qnc7jDXjT5hP/EACIRAQEBAAIBBQEAAwAAAAAAAAEAESExQRAgMFFhcaHh8P/aAAgBAgEBPxD3dRN6vLbfu635VDlt+C4PQ1YzlpwxzyfHxYXLK8QWLJ5LNnPxLBhDWRattqFDGGl0+HpGc6uIXPs5jZg5Nk8ZYOrpdPhQHNnlboad5sBs8MOTMCIhysA+Fo0jX+Q+lu0bBrviBOmfLJtBfqYA+/h2ftIIkkMyLuw+lxdwhy5z62+nj4S1/wBgLts16JHwX8Q749JuDb2jy+3wk3o5mFGzsjnD4yQcyHmB9MM6+Ei2czm0SpMO3NrKofERYEIGRQc4tr1ZOZH9JvKNp3p8JFxPtcx30T+JZGuCD/gLkTvhvLUTv3BfmXO+Yqwg6O7ThvEmwNbK38fUw4ywepB7k9cQ+uZR3AvU76XXkPi2V+6yQ5PJcI6eoVl/6ibtGeW09CviNO/QbYOAe3IFijdcv39nQdP+M+/5EzygHpNkuu2+89jxyXZsY32J9xjTuHmWL1OI9pb6DQeh0hgsDo5vp6FwPV9mx7Ou7x1PELsxeL1PYuX/xAApEAEAAgICAQMCBwEBAAAAAAABABEhMUFRYXGBoZGxEDBAwdHh8CDx/9oACAEBAAE/EPzbh4i8xFEpyqiMxdEFxH9FR2xekiuk5f2Jgh9owYfhX4EP04gw2s1R7G3+InYnttZfyy7kvpKCqjF5jtnzEsRfTHuMkySFhvzfb/k/TJKnXJmTWOjRDLyYkmR+GsCBFFzLSfaATlhrYss07irPHmZ0fWn8wkjWJD8w/LrlA4d9TORiDgdTA3mXlNTOFZsbYEHbG6JULdU+spLbmzGJW7Ny3W1MsFwagbcwuSuQ/gP6Q4Fh9B3Fv6auVfmBYncKssxq2g4gYXcU90SusNxRNGZmyRFaJkUMarqNGprZYJhirGsqaYvAEqOnZBh+iZmlL0ISGkrOQ4PWpWw1zmUHJGmlhFyWXgbhDS5nupdhipMqhCkDuMKkC+soxAq4YyDwPcCQLL+m16h8SqvbeGH6LaASX4D7ywQu6O/KctHtmIFV7wMV9YQqhNyTCoYYJVVxARywS7MS5GoCtluRlxd6jatYHEFB4iuw2S8uuB2ZD94fojUoOvgtnL40ehX3xM4IazC4GXuPimvMAgCIGozkcQNaWKvQEVahgUTE0XqXuTEtOF6lOGDEsUYE1rwL45I4BROcOCv3liC+zpD+X6/l1+Row2avusQTIAcBi35lWuYQawTEd6jqJ0K6BEpHBm8zVYmgHUQ/sMdKOvMMHGdkPaquOMxXKmPKDCN8u5wnBb4lbq6TmEXYgM73XWYDg7X1agCOiU5au/0aTLQNhoFFMbM493a/7uYRmzFReCWL8x82iIZfMo3hGNARQLt0e0eTqujmXkFtxlq7LpYSdEZOI3Mbo1PdmwH7SoPNq+yAm7voGGWvaA4IRfCMaLQwczNjEC+KhaFvqaVf19f0blCsF6OH4WIJCL9nMK/wRjChgud0UDHo7ZSB6z+qVrEDy0WPuNwNVtZA9OoPl2lO5sAcMQwdQ1aai6qCvbcAoXQ2sXFSLW3Xbu9RBAbw68+IvMmt2dPmCuZZl9XGbHRGMa8sy90B4L96m/0LE/6GEiokDl8uZdDyF+7FLl4jvD86XBnZQuLcLLvdUjPBV4zLeBHai3WG5Qi0EZEQ1VMX1ERrqbHoAzT3Ucs7Xh9KjgbbMPGDG+ImJjGmcYmYZWwlw/JnkWmHya7Nv/IYRcuF703oijdwtjZ9IfoDUazHAt5RrGWzhtLZgdQY9WKNvMCmq2rq2OtuXesylcPjaStdedZY1vIFBBWWgNQ/qHMA9LMWHJbphjY+YqKAvwJi/SG+kqT1nzCcVZN6Lf3Bq6BXEEEZisBsRIfk1/3xBNWZXVL+YVRMfQ3A7FoeopLWVeJa09VSxq9iZ+re3ccAocs3IFLceZeC1uYMXSy84uhTmI4h4l90DEDgvpDTVHpNo3jmXMOZcYJ0LmFK8Magm7uT2p92H6BivvYPJ9Q+sCuqtxwxatCNdqMBJHgOZRXFTdDhPUZrEeEldD4lMCzZDWfYSLhmwCwRiWBIQbY+zhl8Bs4iY5QqLsYKbtBBwrt4hlSZPRGot5u1bfoTNOiel4frHkEKE0kuIASdDCjDBTJbcFizURKpeIdUwop8wLEt2E/VNVk1qp58y3kFqkrg6gBxtCR/ZmQWvTmBbglj1EW0wMUObvURVHfEWhuLATTYUy1UWL2qr0j/AFUDy/j8q/8AtjLY2AcI7+RjCIA1GjAy982kEW2SMJHdvRDii9gvNdRDYsNcXS+eYTJLgZ+vvFF4oh6DgXuWhQIYu3PefpMqoCFKsyfeWYBoaRNp6/EaqkFyOiqThszEsUwhXRNxrpblBtHQKCVxjcWgAp5amE4A9D9CxlJginIcn0mb5yPiKzzBWMRL2rwLjrVvAbcHjzuZ11oVrdM0MBEJZqAQDNRI1QHp+kYBsU3lozGxOAO83HxENrhyOv6IeIAHQdZzu+eYoy61csExC14mENWTDpfczfVq0AYfrX5fv+QkaIKzc9MWAIZRLLV/YgR0yhJvEN3F7HEwdU635m0soC0vI3rFwsxRZfzVPMJqAbWo8qXCqDdUUz1CBCjQrd84h1+WKIXwY5iOThLLScwTfkymwwv0SvBHNOUADBh9IeA4Mv8ARP4GD5aF6JUwqK9RxLTXcsptDBBO0HG5ZetUMWzDsJOl3NWg0Qxc13AstUfgjtCpZi8wFLiK05K0EM0pI+tW/N/o1/A/gdYNqnj/ABX0lrI1+l4jlkrcUpYjIhbHSCHpg4CJoU0mUIxUaRSRQoJZKSnAzLqh5Kz+34H6JjH8AW3Cg1WW+HiZWaTeLE7jGqYlAuyVqxcMi3E7JAiFLhGF3uCs6gFC8Raq9wkM/wBYiOsJXVevyz8lj+Bhr2BD/GQlq4YrCMIUbjYWIFgsghmx86mNqsyLeIA1K3M4bOJhCVFYuZowBwW5ULjGB5Dl9ZdxFGwDVnJ+Wf8AbGMYxlIAL6zuAWsMDBbCncrEOFvMKAFETbTCN19QDbe8CggO4rXiYOAtLi1E3pQHB29EfoU3tejwQVkKKx1PKKHVj4SA0EyeQv0LqMWLiCbcV0EBN7EP9ioY1UoeSMslkMg5+001xmxNMGKsR1GGwdPEQUIcHEOjANBLWqQt/CA15LwRKIHaHwdE25xzD9SCNH9xIG/rzOhJyC6SPir4bzXPpv8APYxYwZB7DQEqBebauvpB2Yr7UlzRevy2z4YohFbaMWyMNzeojmyv0l5ePSJtI3t4tllBLw0Ysz6Hiayu74g26Fp7cB9L+spvdxx1GV/gyuyYZ0eIO2Cig4gHs5g4xL/LWLFWZohhIt+0O0bIw9LHRd4eKr9oGQ6Spo+9JybfRr2mYliRLgsdJC02aYrZVekEBPOIcgInXjO43xaLn1gEBaowePCOOCdTK5Sk9VLlrL4aB9CGDk4xE6Fx3EVe2MazU3wIKrMBCXfg6z+0NaVXcPq/mBhfN/GwbMZ/A/5uXHBgyq0E79Gtg+dJxpITH5dxGfc2r+5ac3zmZMj3ov3qNiW2PWD94MmpyLxeMJEZJhTA4HYxsQN8R7+HFwHogAF1cEC63QnhJsnjy+CUTLsXHAdQTWBqvXl/hM98x7PT1jiYKzDHnD7XFs2xcCnmFcOpdVrqBvG5bS1yl1KqiLRvpUvTXK25qI/gvfJ9Zdn6EH0HMKtH/U2AFgr8bmQETWCE4MuJ78zNBu09a3Aaq3Zffl8RP0IW6O4wLt4qGZr2m1XvQA/eWvr7RtfLmZ8TUbXuWcHQU/Tx2TPnyPoElVBmygnTLgIOruePSGjbHPgoTHk93EFf2CBRE4E2Z8uPZ0z14LB2PkltyTB4wfdlKQ3KP3iFoZwxcCpfEoeB3EFxbP8ABMC8yoKdbiXzeLuJfamKlG1dWeIjbO88w2V6KB8/gxEGk2vQ3FtrRjPaHja86HtGdWPWCqnRBh3J8iV9LbuZVX1nsqJRZt+cC/dJY82vmXJMB5IdtBWGR5iwdaja7eGOyANB2MJL+8QXFzMEMg4YP3Y50zZcEar9JlhU3UVbxMWwuLpmzodHvMggTOnfyfiBjaFELKA3FnA62loX4z2h8SsfzBUaamQFUPcKRdlYWKhaNG5fZbOZjhiXQq6CoQKhlPlj3JlsIq7NPxGbNHc5lviIAA5QlEOqdIgZUOJQE+EtQ1HQrfbQfsQNWlFQTXHvvmGKgLT1LDiOYCB9PCc45Ibd1CLgA6Hh6tXxM6q9Sw5j4g5jPMItLUqNOmJ+LN/ETC1XavELNfzA+npCjWPMBkszEM49JStlXx3E0oujIvErHm/mKZFU3iG1r5eYqNVSfEAFvuSnJ6Z4iW7w4jURH0iLdiAu1p4hELtWKoVnCxZNjll+P5TAW8HzFRYigcxccimNrKi/0Ym2yxKLG87J5NOIuLt41p7hVJNg7/gTClKrNB0R8s/WIj5+IOeiXLMylabRzhD6P3hfj+ZYXr1iLeW5RAyOublGjA13AGwKLgB8rp5P995tTzvx39yYExjnzLIZKMZ8f4jWx1r6S9qdn0lh5s7l0JMy9f5lE2fMsFtnqpkRMptasvmchAOJeWQ8RXecTC1UxHTY98wJbDwJQnqYw9ZbPrZOpYACGThPMRNuVdsoTAjSyboJ0EJQ6gAxuPbuMnQUfdhpbWYdpai2n4YZSFoGBk4gKXTfEOluz0iBgVrvMzvQl+srW988XuWWJ7HcyPJf3+8wpdu7jlx8xdleblt2TmCOPLuGStv2hhgcOerlp2BdUTCQPdlnkwwHL5mRM277ZqbivZEaIKJL2KgpkhaDK2dTWPKtVqx+0G+xKgNpxC8rLCma1GXgi0IlXkZ8Ll+8FclH+uNdGjiU5tuKcU+pHu96uWMDy8So18Wmtvp2QWQY6GyIpwKwoxQ5rC5IONmFbiLFpc7nsCEdtGIhTBnuJbK264mO6L4uWFbyxO1RMVy9sGkFtODUYTezBCo86rO4oponxC9QswwWFnasDETIYqwsfaOvGeviKJXoQ0wwd0ajMJwCKviMtWvfFtfEapeOuKlYVQfMEDSo1M3jAiqILXiNTytb47/3cpKMHzFhVZOJgVZrOOf9mCyLh5o/3UL+S6jmRz7erGjZz1xOa6lKoN31LyrJa6hraFLK2UMTSmZrGbjlQVbPSFNObh0G68Q9mXivGHC6I3PSg2pnoyvJ/E1wsm7WdF3r6z04i0qq4LvFykwh6mB95icLgct3zBTDjphrDXMR5xDm7yd8Qr7gwLMClerCyhVDcLYDHXpCap1NqxXcFC2n/X1MrV63co3Bu6ih/wCf3B0j7ob20rOOpQFuvEySVQ1KrW/iF8sS0yYvRLRbIDOcn0zAj6S7zcrtmS1HSJaO7fmPLjMTFuiesi/rEX71HUoFxQkWDwfyko3dkFbxkzARu/mOitemYqhcz5wGdQCOANMKWX7eIrLsDD1K3imvRjTRV64ljYUeT+iWTZ+e4CVjl+PWDIlgD/YlwQuUzg+kwaRgq3MGOonsS9+0PsYtWKuAoj+xG1hp9os44bMfAaPtDZFpVphCmNn0mbmNFUdpVAduUGxgNahocZ/eGL9Q+YJc9MTMX1ERLLV9YlL7P3l5NF/1EtXmLmA1qAYiaz9WGwH08TSOVdT/2Q==" alt="George Ukkuru, co-founder and CEO of QualiPulse" width="112" height="112">
+    <div>
+      <h3>Run by people who speak</h3>
+      <p>Led by George Ukkuru, co-founder and CEO of QualiPulse, with 26 years in software engineering. <span class="chk">CHECK wording</span></p>
+      <p class="small">Prototype note: the credibility line is a draft. Tell me the exact wording you want.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Questions</h2>
+    <details><summary>How do I become a conference speaker?</summary><p>Most organisers choose speakers from a call for papers or by invitation. Start with one clear talk idea, a short bio and a recording or slides if you have them. Register here so organisers who ask us for speakers can find you.</p></details>
+    <details><summary>Are there paid speaking opportunities?</summary><p>Some conferences pay fees or cover travel, many do not. In the form you can say whether you only want paid events or are open to unpaid ones. We cannot promise either.</p></details>
+    <details><summary>Do I need speaking experience?</summary><p>No. Say so in the form and tell us what you would talk about.</p></details>
+    <details><summary>Who sees my details?</summary><p>Only the QualiPulse team. We share your profile with an organiser only after we ask you and you agree. You can ask us to delete your profile at any time.</p></details>
+  </div>
+
+  <footer>
+    <div class="row"><button class="btn" data-go="step-1">Join the network</button></div>
+    <p class="small">Questions? Write to <span class="email">reachus@qualipulse.tech</span></p>
+    <p class="small">Privacy Policy link goes here once you have updated the page.</p>
+  </footer>
+</section>
+
+<!-- FORM -->
+<section class="view" id="v-form" hidden>
+  <div class="hero">
+    <span class="eyebrow">Speaker registration</span>
+    <h1 id="ftitle">Tell us who you are</h1>
+    <p class="lead" id="fsub">Four quick details so we know how to reach you.</p>
+  </div>
+  <form class="form" id="form" novalidate>
+    <div class="prog" aria-live="polite"><span id="plabel">Step 1 of 2</span><div class="dot on" id="d1"></div><div class="dot" id="d2"></div></div>
+
+    <div id="s1" class="sec">
+      <div class="two">
+        <div class="f"><label for="fn">Full name</label><input id="fn" type="text" autocomplete="name" placeholder="Priya Sharma"><div class="err" id="e-fn"></div></div>
+        <div class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com"><div class="err" id="e-em"></div></div>
+      </div>
+      <div class="two">
+        <div class="f"><label for="co">Country</label>
+          <select id="co"><option value="">Choose a country</option><option>India</option><option>United States</option><option>United Kingdom</option><option>Singapore</option><option>Australia</option><option>Germany</option><option>Netherlands</option><option>Other in Europe</option><option>Other</option></select><div class="err" id="e-co"></div></div>
+        <div class="f"><label for="li">LinkedIn profile</label><input id="li" type="url" placeholder="https://www.linkedin.com/in/yourname"><div class="err" id="e-li"></div></div>
+      </div>
+      <div class="f"><label for="hl">Your role and company <span class="hint">(optional)</span></label><input id="hl" type="text" placeholder="Senior QA Architect, Acme"></div>
+      <div class="row"><button type="button" class="btn" id="next">Continue</button><button type="button" class="btn alt" data-go="landing">Back to page</button></div>
+    </div>
+
+    <div id="s2" class="sec" hidden>
+      <fieldset><legend>Areas of expertise <span class="hint">(choose up to 5)</span></legend>
+        <div class="opts" id="areas">
+          <label class="opt"><input type="checkbox" name="area">Test automation</label>
+          <label class="opt"><input type="checkbox" name="area">AI and machine learning testing</label>
+          <label class="opt"><input type="checkbox" name="area">Quality engineering</label>
+          <label class="opt"><input type="checkbox" name="area">Performance engineering</label>
+          <label class="opt"><input type="checkbox" name="area">Security testing</label>
+          <label class="opt"><input type="checkbox" name="area">DevOps and CI/CD</label>
+          <label class="opt"><input type="checkbox" name="area">AI agents and LLM apps</label>
+          <label class="opt"><input type="checkbox" name="area">API testing</label>
+          <label class="opt"><input type="checkbox" name="area">Accessibility</label>
+          <label class="opt"><input type="checkbox" name="area">Engineering leadership</label>
+        </div><div class="err" id="e-area"></div>
+      </fieldset>
+      <div class="f"><label for="tp">Talk topic ideas</label><textarea id="tp" placeholder="One or two talks you could give, in a sentence each."></textarea></div>
+      <div class="two">
+        <div class="f"><label for="ex">Speaking experience</label><select id="ex"><option>New to speaking</option><option>A few talks</option><option>Regular speaker</option></select></div>
+        <div class="f"><label for="pd">Paid or unpaid</label><select id="pd"><option>Open to both</option><option>Paid events only</option><option>Unpaid is fine</option></select></div>
+      </div>
+      <fieldset><legend>Where can you speak?</legend>
+        <div class="opts">
+          <label class="opt"><input type="checkbox">India</label><label class="opt"><input type="checkbox">United States</label><label class="opt"><input type="checkbox">United Kingdom</label><label class="opt"><input type="checkbox">Singapore</label><label class="opt"><input type="checkbox">Australia</label><label class="opt"><input type="checkbox">Europe</label><label class="opt"><input type="checkbox">Online only</label>
+        </div>
+      </fieldset>
+      <div class="f"><label for="sp">Link to a past talk or slides <span class="hint">(optional)</span></label><input id="sp" type="url" placeholder="https://"></div>
+
+      <label class="consent"><input id="c1" type="checkbox"><span>I understand this is an expression of interest and QualiPulse cannot promise a speaking slot, fee or travel support.</span></label>
+      <label class="consent"><input id="c2" type="checkbox"><span>I agree that QualiPulse may store these details and may contact me about speaking opportunities. I can ask for my profile to be deleted at any time. <span class="hint">(Privacy Policy link goes here)</span></span></label>
+      <div class="err" id="e-c"></div>
+      <div class="hp" aria-hidden="true"><label for="web">Leave this empty</label><input id="web" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="row"><button type="submit" class="btn">Submit my interest</button><button type="button" class="btn alt" id="back">Back</button></div>
+    </div>
+  </form>
+</section>
+
+<!-- THANKS -->
+<section class="view" id="v-thanks" hidden>
+  <div class="done">
+    <span class="eyebrow">You are in</span>
+    <h1>Thank you. Your interest is registered.</h1>
+    <p class="lead">We have your details. Here is what happens next.</p>
+    <div class="steps">
+      <div class="card"><h3>We review</h3><p>We read every registration. This is a small, hand checked list.</p></div>
+      <div class="card"><h3>We ask before sharing</h3><p>If an organiser needs a speaker like you, we email you first.</p></div>
+      <div class="card"><h3>No promises</h3><p>We cannot guarantee a slot. We will tell you honestly when something fits.</p></div>
+    </div>
+    <p>Want to say something we missed? Write to <span class="email">reachus@qualipulse.tech</span></p>
+    <div class="row"><button class="btn alt" data-go="landing">Back to the page</button></div>
+    <p class="small">Prototype note: we should also send a confirmation email and notify you at each sign up. That is part of the build.</p>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var views={landing:'v-landing','step-1':'v-form','step-2':'v-form',thanks:'v-thanks'};
+  function $(i){return document.getElementById(i)}
+  function show(v){
+    if(!views[v]) v='landing';
+    ['v-landing','v-form','v-thanks'].forEach(function(id){$(id).hidden=(id!==views[v])});
+    var f=(v==='step-1'||v==='step-2');
+    if(f){
+      var two=(v==='step-2');
+      $('s1').hidden=two; $('s2').hidden=!two;
+      $('d2').className='dot'+(two?' on':'');
+      $('plabel').textContent=two?'Step 2 of 2':'Step 1 of 2';
+      $('ftitle').textContent=two?'What you speak about':'Tell us who you are';
+      $('fsub').textContent=two?'This helps us match you to the right events.':'Four quick details so we know how to reach you.';
+    }
+    document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-pressed',t.dataset.v===v?'true':'false')});
+    try{ if(location.hash!=='#'+v) history.replaceState(null,'','#'+v);}catch(e){}
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('[data-v],[data-go]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.v||b.dataset.go)})});
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+  function set(id,m){$(id).textContent=m||''}
+  $('next').addEventListener('click',function(){
+    var ok=true;
+    if(!$('fn').value.trim()){set('e-fn','Enter your full name.');ok=false}else set('e-fn');
+    if(!/^\S+@\S+\.\S+$/.test($('em').value.trim())){set('e-em','Enter a valid email address.');ok=false}else set('e-em');
+    if(!$('co').value){set('e-co','Choose your country.');ok=false}else set('e-co');
+    if(!/^https?:\/\/(www\.)?linkedin\.com\/.+/i.test($('li').value.trim())){set('e-li','Paste your LinkedIn profile address.');ok=false}else set('e-li');
+    if(ok) show('step-2');
+  });
+  $('back').addEventListener('click',function(){show('step-1')});
+  document.querySelectorAll('input[name=area]').forEach(function(c){c.addEventListener('change',function(){
+    var n=document.querySelectorAll('input[name=area]:checked').length;
+    if(n>5){c.checked=false;set('e-area','You can choose up to 5.')}else set('e-area');
+  })});
+  $('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    if($('web').value) return;
+    if(!document.querySelectorAll('input[name=area]:checked').length){set('e-area','Choose at least one area.');return}
+    if(!$('c1').checked||!$('c2').checked){set('e-c','Please tick both boxes to continue.');return}
+    set('e-c'); show('thanks');
+  });
+  show(location.hash.slice(1)||'landing');
+})();
+</script>
