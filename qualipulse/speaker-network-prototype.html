@@ -205,8 +205,9 @@ legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:6px}
       </div>
       <fieldset><legend>Where can you speak?</legend>
         <div class="opts">
-          <label class="opt"><input type="checkbox">India</label><label class="opt"><input type="checkbox">United States</label><label class="opt"><input type="checkbox">United Kingdom</label><label class="opt"><input type="checkbox">Singapore</label><label class="opt"><input type="checkbox">Australia</label><label class="opt"><input type="checkbox">Europe</label><label class="opt"><input type="checkbox">Online only</label>
+          <label class="opt"><input type="checkbox">India</label><label class="opt"><input type="checkbox">United States</label><label class="opt"><input type="checkbox">United Kingdom</label><label class="opt"><input type="checkbox">Singapore</label><label class="opt"><input type="checkbox">Australia</label><label class="opt"><input type="checkbox">Europe</label><label class="opt"><input type="checkbox">Online only</label><label class="opt"><input type="checkbox" id="rg-other">Other</label>
         </div>
+        <div class="f" id="rg-o-wrap" hidden><label for="rg-o">Type the places</label><input id="rg-o" type="text" placeholder="For example, Canada, UAE"><div class="err" id="e-rg-o"></div></div>
       </fieldset>
       <div class="f"><label for="sp">Link to a past talk or slides <span class="hint">(optional)</span></label><input id="sp" type="url" placeholder="https://"></div>
 
@@ -275,6 +276,10 @@ legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:6px}
     if(!/^https?:\/\/(www\.)?linkedin\.com\/.+/i.test($('li').value.trim())){set('e-li','Paste your LinkedIn profile address.');ok=false}else set('e-li');
     if(ok) show('step-2');
   });
+  $('rg-other').addEventListener('change',function(){
+    $('rg-o-wrap').hidden=!this.checked;
+    if(this.checked) $('rg-o').focus(); else {$('rg-o').value='';set('e-rg-o')}
+  });
   $('back').addEventListener('click',function(){show('step-1')});
   document.querySelectorAll('input[name=area]').forEach(function(c){c.addEventListener('change',function(){
     var n=document.querySelectorAll('input[name=area]:checked').length;
@@ -284,6 +289,7 @@ legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:6px}
     e.preventDefault();
     if($('web').value) return;
     if(!document.querySelectorAll('input[name=area]:checked').length){set('e-area','Choose at least one area.');return}
+    if($('rg-other').checked&&!$('rg-o').value.trim()){set('e-rg-o','Type the places you can speak.');return}
     if(!$('c1').checked||!$('c2').checked){set('e-c','Please tick both boxes to continue.');return}
     set('e-c'); show('thanks');
   });
