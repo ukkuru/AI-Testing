@@ -2,7 +2,7 @@
 /**
  * Plugin Name: QualiPulse Speaker Network
  * Description: Backend for the Speaker Network registration form. Saves each registration, emails the team, sends a confirmation, and adds a Speakers list with CSV export.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: QualiPulse
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -18,7 +18,8 @@ function qpsn_fields() {
 		'sn_country'       => 'Country',
 		'sn_country_other' => 'Country (typed)',
 		'sn_linkedin'      => 'LinkedIn',
-		'sn_role'          => 'Role and company',
+		'sn_role'          => 'Role',
+		'sn_company'       => 'Company',
 		'sn_areas'         => 'Areas of expertise',
 		'sn_topics'        => 'Talk ideas',
 		'sn_experience'    => 'Speaking experience',
@@ -99,6 +100,7 @@ function qpsn_handle() {
 
 	if ( '' === $d['sn_name'] ) { qpsn_fail( 'Please enter your name.' ); }
 	if ( ! is_email( $d['sn_email'] ) ) { qpsn_fail( 'Please enter a valid email address.' ); }
+	if ( '' === $d['sn_company'] ) { qpsn_fail( 'Please enter your company.' ); }
 	if ( '' === $d['sn_country'] ) { qpsn_fail( 'Please choose your country.' ); }
 	if ( ! preg_match( '#^https?://([a-z0-9-]+\.)?linkedin\.com/#i', $d['sn_linkedin'] ) ) { qpsn_fail( 'Please enter your LinkedIn profile address.' ); }
 	if ( '' === $d['sn_areas'] ) { qpsn_fail( 'Please choose at least one area of expertise.' ); }
@@ -163,6 +165,7 @@ add_filter( 'manage_qp_speaker_posts_columns', function () {
 		'cb'         => '<input type="checkbox" />',
 		'title'      => 'Name',
 		'sn_email'   => 'Email',
+		'sn_company' => 'Company',
 		'sn_country' => 'Country',
 		'sn_areas'   => 'Expertise',
 		'sn_paid'    => 'Paid or unpaid',
@@ -171,7 +174,7 @@ add_filter( 'manage_qp_speaker_posts_columns', function () {
 } );
 
 add_action( 'manage_qp_speaker_posts_custom_column', function ( $col, $post_id ) {
-	if ( in_array( $col, array( 'sn_email', 'sn_country', 'sn_areas', 'sn_paid' ), true ) ) {
+	if ( in_array( $col, array( 'sn_email', 'sn_company', 'sn_country', 'sn_areas', 'sn_paid' ), true ) ) {
 		echo esc_html( (string) get_post_meta( $post_id, $col, true ) );
 	}
 }, 10, 2 );
