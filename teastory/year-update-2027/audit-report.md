@@ -33,3 +33,14 @@ Slugs for 1008, 1005, 1004, 999, 462 contain 2024, not 2025 or 2026, so they are
 
 ## Footer or site wide year
 Not checked here (theme). Check on 1 Jan 2027.
+
+## Decision applied (owner said yes to the recommendation for all)
+Year dropped from the title (and from the meta description where it had one). Slugs, canonicals and body text unchanged. Rank Math title and description fields on these posts were empty, so the title tag follows the post title.
+| ID | Original title | New title |
+|---|---|---|
+| 1055 | Best 15 Tea Blends Picked by Customers in 2026 | Best 15 Tea Blends Picked by Customers |
+| 1008 | Discover the World of White Tea in 2026 | Discover the World of White Tea |
+| 1005 | Savour the Best Green Teas of 2025 | Savour the Best Green Teas |
+| 1004 | Explore Premium Indian Black Teas 2025 Online (excerpt ended "in 2025") | Explore Premium Indian Black Teas Online (excerpt year removed) |
+| 999 | Discover the Freshest New Arrivals of 2025 with Premium Darjeeling Teas | Discover the Freshest New Arrivals with Premium Darjeeling Teas |
+1480 (Assam tea rates) and 1274 (Twinings) have no year in the title, so no title change. Their body claims stay flagged for verification.
