@@ -463,7 +463,7 @@ if(c.ready){st='Link ready.'+(c.removed?' Replaced '+c.removed+' existing UTM pa
 else if(c.urlError&&need.length===1){st='Fix the website URL to build your link.';}
 else{st='Still needed: '+need.join(', ')+'.';}
 $('result').value=c.ready?c.url:'';
-$('result').rows=c.ready?Math.min(10,Math.max(4,Math.ceil(c.url.length/38))):4;
+$('result').rows=c.ready?Math.min(12,Math.max(4,Math.ceil(c.url.length/26)+1)):4;
 $('copy').setAttribute('aria-disabled',c.ready?'false':'true');
 $('open').setAttribute('aria-disabled',c.ready?'false':'true');
 var tb=$('tbody');tb.textContent='';

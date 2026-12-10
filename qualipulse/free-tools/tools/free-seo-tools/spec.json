@@ -1,0 +1,21 @@
+{
+ "slug": "free-seo-tools",
+ "breadcrumb": "Free SEO tools",
+ "eyebrow": "Free tools",
+ "h1_html": "Free SEO Tools <span>for Software Companies</span>",
+ "lede": "A small set of free SEO tools built by QualiPulse for software marketers. Each one solves a job we do every week, runs in your browser, and needs no sign up.",
+ "meta_title": "Free SEO Tools for Software Companies | QualiPulse",
+ "meta_description": "Free SEO tools from QualiPulse: meta length checker, FAQ schema generator, SEO cost calculator, readability checker and UTM builder. No sign up needed.",
+ "focus_keyword": "free seo tools",
+ "secondary_keywords": [],
+ "sections": [
+  {"h2": "Which free SEO tool should you start with?", "html": "<p>Pick the tool that matches the problem in front of you. If a page is not getting clicks, start with the meta description length checker and look at how your snippet reads. If you are adding structured data, the FAQ schema generator gives you clean markup in a minute. If you are weighing a budget, the SEO cost calculator turns your own numbers into a cost per lead and a payback month.</p><p>Writing for search? Paste a draft into the readability checker before you publish. Running campaigns? Use the UTM builder so every link follows one naming pattern and your reports stay clean.</p>"},
+  {"h2": "How these free SEO tools work", "html": "<p>Everything runs in your browser. Nothing you type leaves your device, nothing is stored on our servers, and there is no account to create. Where a result is an estimate, the tool says so and shows how it was worked out.</p>"}
+ ],
+ "faq": [
+  ["Are these SEO tools really free?", "Yes. There is no sign up, no email gate and no usage limit. Use them as often as you like."],
+  ["Do the tools send my data anywhere?", "No. Each tool runs in your browser. The text, URLs and numbers you enter stay on your device."],
+  ["Can you do this work for me?", "Yes. QualiPulse helps software companies turn search visibility into booked calls. You can book a short call using the button at the bottom of this page."]
+ ],
+ "related": []
+}
