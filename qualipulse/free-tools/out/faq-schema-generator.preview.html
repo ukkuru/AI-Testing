@@ -276,7 +276,7 @@ function buildArt(){
  return {errs:errs,obj:obj,count:0,any:any,empty:'Fill in the fields to see your Article JSON-LD here. Try an example to see how it looks.'};
 }
 function safeJson(obj){
- return JSON.stringify(obj,null,2).replace(/<\//g,'<\\/').replace(/\x3c!--/g,'\x3c\\u0021--').replace(/ /g,'\\u2028').replace(/ /g,'\\u2029');
+ return JSON.stringify(obj,null,2).replace(/<\//g,'<\\/').replace(/\x3c!--/g,'\x3c\\u0021--').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
 }
 
 /* Render */

@@ -327,7 +327,7 @@ function kwSentence(r){
   var msg;
   if(r.kwCount===0)msg='"'+phrase+'" was not found. Check the spelling, or use the form that appears in your text.';
   else if(d<0.5)msg='"'+phrase+'" appears '+r.kwCount+' time'+(r.kwCount===1?'':'s')+' ('+dd+'%). That is light. Fine if the page reads naturally and covers the topic.';
-  else if(d<=3)msg='"'+phrase+'" appears '+r.kwCount+' times ('+dd+'%). That is a typical range for natural writing.';
+  else if(d<=3)msg='"'+phrase+'" appears '+r.kwCount+(r.kwCount===1?' time (':' times (')+dd+'%). That is a typical range for natural writing.';
   else msg='"'+phrase+'" appears '+r.kwCount+' times ('+dd+'%). That is high. Read it aloud and check it does not sound repetitive.';
   return msg+' Density is a rough sanity check and not a ranking factor.';
 }

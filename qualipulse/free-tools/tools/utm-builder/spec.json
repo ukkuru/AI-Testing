@@ -1,0 +1,73 @@
+{
+ "slug": "utm-builder",
+ "breadcrumb": "UTM Builder",
+ "eyebrow": "Free tool",
+ "h1_html": "UTM Builder <span>for Google Analytics 4 Campaign Links</span>",
+ "lede": "Build tagged campaign links in seconds with this free UTM builder. Fill in source, medium and campaign, copy the link, and keep your Google Analytics 4 reports tidy.",
+ "meta_title": "Free UTM Builder for GA4 Campaign Links and Bulk Tagging",
+ "meta_description": "Free UTM builder for Google Analytics 4. Create campaign links with clean casing and encoding, use presets, or tag up to 50 URLs at once. No sign up.",
+ "focus_keyword": "utm builder",
+ "secondary_keywords": [
+  "google utm builder",
+  "utm link builder",
+  "ga4 utm builder"
+ ],
+ "sections": [
+  {
+   "h2": "How to use this UTM builder",
+   "html": "<ol><li>Paste the page you want to link to. If https:// is missing, the tool adds it and says so.</li><li>Pick a quick preset or type your own source and medium.</li><li>Add a campaign name. Fill the optional fields only when you need them.</li><li>Copy the link, or open it in a new tab to check it loads.</li></ol><p>Got a list of pages? Switch to bulk mode and apply the same parameters to up to 50 URLs.</p>"
+  },
+  {
+   "h2": "What the parameters mean in GA4",
+   "html": "<p>As a GA4 UTM builder, it asks for the core three. Source is where the visit came from, medium is the channel type, and campaign is the push you are running. Campaign ID, term and content are optional, and the advanced fields are supported too. See the <a href=\"https://support.google.com/analytics/answer/10917952\" rel=\"noopener\">Google Analytics Help page on campaign URL parameters</a> for the current list.</p><p>The parameter table shows what goes into your link after lowercasing and encoding. Existing UTM parameters are replaced, not duplicated, and any #section stays last.</p>"
+  },
+  {
+   "h2": "Tips and common mistakes",
+   "html": "<ul><li>Pick one naming style and write it down in a shared sheet.</li><li>Keep lowercase on. GA4 treats <code>LinkedIn</code> and <code>linkedin</code> as different values.</li><li>Never put names or email addresses in a link. Anyone can read it.</li><li>Do not tag links between your own pages. It can overwrite where a visit really came from.</li><li>Clean tagging makes attribution easier to trust. Our <a href=\"https://qualipulse.tech/saas-technical-seo-checklist/\">SaaS technical SEO checklist</a> covers the wider tracking setup.</li></ul>"
+  }
+ ],
+ "faq": [
+  [
+   "What does a UTM link builder do?",
+   "It adds tracking parameters to a web address so your analytics tool can tell which campaign sent a visit. This one runs in your browser and builds the final link as you type."
+  ],
+  [
+   "Is this a Google UTM builder?",
+   "It is an independent tool, not made by Google. It follows the parameters Google Analytics documents, so the links work with GA4."
+  ],
+  [
+   "Which parameters are required for GA4?",
+   "Source, medium and campaign are the core three, and this tool asks for all three. The rest are optional."
+  ],
+  [
+   "Should I use hyphens or underscores?",
+   "Either works. What matters is using one style every time, because different spellings become different values. The tool lets you choose."
+  ],
+  [
+   "Can I use UTMs on internal links?",
+   "It is best not to. Tagged links between your own pages can change how a visit is attributed. Use UTMs on links that bring people to your site from elsewhere. For the wider picture, see <a href=\"https://qualipulse.tech/seo-for-saas-startups/\">SEO for SaaS startups</a>."
+  ],
+  [
+   "Does the tool store my links?",
+   "Nothing is sent to a server. If your browser allows it, the last five parameter sets are saved on your device, and you can clear them any time."
+  ]
+ ],
+ "related": [
+  {
+   "slug": "meta-description-length-checker",
+   "label": "Meta Description Length Checker"
+  },
+  {
+   "slug": "faq-schema-generator",
+   "label": "FAQ Schema Generator"
+  },
+  {
+   "slug": "seo-cost-calculator",
+   "label": "SEO Cost Calculator"
+  },
+  {
+   "slug": "readability-checker",
+   "label": "Readability Checker"
+  }
+ ]
+}
