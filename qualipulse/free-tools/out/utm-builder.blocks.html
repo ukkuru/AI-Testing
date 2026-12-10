@@ -133,7 +133,7 @@
 
 <fieldset class="utb-presets">
 <legend>Quick presets</legend>
-<p class="utb-hint">Common conventions, not rules. Match them to your own naming.</p>
+<p class="utb-hint">Common conventions, not rules. Match your own naming.</p>
 <div class="utb-chips" id="utb-chips">
 <button type="button" class="utb-chip" data-s="linkedin" data-m="social">LinkedIn organic</button>
 <button type="button" class="utb-chip" data-s="linkedin" data-m="paid_social">LinkedIn Ads</button>
@@ -153,7 +153,7 @@
 <div class="utb-f" id="utb-single-in">
 <label for="utb-url">Website URL <span class="utb-req">(required)</span></label>
 <input type="text" id="utb-url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="utb-h-url utb-n-url utb-e-url">
-<p class="utb-hint" id="utb-h-url">The page people land on. A query string or #section is kept.</p>
+<p class="utb-hint" id="utb-h-url">The landing page. Any query string or #section is kept.</p>
 <p class="utb-ok" id="utb-n-url" aria-live="polite"></p>
 <p class="utb-err" id="utb-e-url" aria-live="polite"></p>
 </div>
@@ -167,13 +167,13 @@
 <div class="utb-f">
 <label for="utb-source">Campaign source <span class="utb-req">(required)</span></label>
 <input type="text" id="utb-source" autocomplete="off" spellcheck="false" aria-describedby="utb-h-source utb-e-source">
-<p class="utb-hint" id="utb-h-source">Where the traffic comes from, such as linkedin or newsletter.</p>
+<p class="utb-hint" id="utb-h-source">Where traffic comes from, such as linkedin.</p>
 <p class="utb-err" id="utb-e-source" aria-live="polite"></p>
 </div>
 <div class="utb-f">
 <label for="utb-medium">Campaign medium <span class="utb-req">(required)</span></label>
 <input type="text" id="utb-medium" autocomplete="off" spellcheck="false" aria-describedby="utb-h-medium utb-e-medium">
-<p class="utb-hint" id="utb-h-medium">The channel type, such as social, cpc or email.</p>
+<p class="utb-hint" id="utb-h-medium">The channel type, such as social or cpc.</p>
 <p class="utb-err" id="utb-e-medium" aria-live="polite"></p>
 </div>
 <div class="utb-f">
@@ -187,17 +187,17 @@
 <div class="utb-f">
 <label for="utb-id">Campaign ID</label>
 <input type="text" id="utb-id" autocomplete="off" spellcheck="false" aria-describedby="utb-h-id">
-<p class="utb-hint" id="utb-h-id">Optional. Ties to an ad platform ID.</p>
+<p class="utb-hint" id="utb-h-id">Optional ad platform ID.</p>
 </div>
 <div class="utb-f">
 <label for="utb-term">Campaign term</label>
 <input type="text" id="utb-term" autocomplete="off" spellcheck="false" aria-describedby="utb-h-term">
-<p class="utb-hint" id="utb-h-term">Optional. Paid keyword.</p>
+<p class="utb-hint" id="utb-h-term">Optional paid keyword.</p>
 </div>
 <div class="utb-f">
 <label for="utb-content">Campaign content</label>
 <input type="text" id="utb-content" autocomplete="off" spellcheck="false" aria-describedby="utb-h-content">
-<p class="utb-hint" id="utb-h-content">Optional. Tells similar links apart.</p>
+<p class="utb-hint" id="utb-h-content">Optional. Tells links apart.</p>
 </div>
 </div>
 
@@ -245,7 +245,7 @@
 <button type="button" class="utb-btn utb-btn-p" id="utb-copy">Copy link</button>
 <button type="button" class="utb-btn" id="utb-open">Open link in new tab</button>
 </div>
-<p class="utb-hint">Opening a live page can count as a visit in your own analytics.</p>
+<p class="utb-hint">Opening it may count as a visit.</p>
 <p class="utb-msg" id="utb-msg" aria-live="polite"></p>
 <table id="utb-table" hidden>
 <caption class="utb-sr">Parameters in your link</caption>
@@ -266,7 +266,7 @@
 </div>
 
 <ul class="utb-list" id="utb-warn" aria-live="polite"></ul>
-<p class="utb-note">Do not add UTMs to links between pages on your own site. They can distort how visits are attributed. UTM values are visible to anyone who sees the link, so keep personal data out.</p>
+<p class="utb-note">Do not add UTMs to links between pages on your own site. UTM values are visible to anyone who sees the link, so keep personal data out.</p>
 
 <div class="utb-recent" id="utb-recent" hidden>
 <div class="utb-lbl">Recent in this browser</div>
@@ -675,7 +675,7 @@ render();
 })();
 </script>
 </div>
-</section><section class="wrap ft-sec"><h2>How to use this UTM builder</h2><ol><li>Paste the page you want to link to. If https:// is missing, the tool adds it and says so.</li><li>Pick a quick preset or type your own source and medium.</li><li>Add a campaign name. Fill the optional fields only when you need them.</li><li>Copy the link, or open it in a new tab to check it loads.</li></ol><p>Got a list of pages? Switch to bulk mode and apply the same parameters to up to 50 URLs.</p></section><section class="wrap ft-sec"><h2>What the parameters mean in GA4</h2><p>As a GA4 UTM builder, it asks for the core three. Source is where the visit came from, medium is the channel type, and campaign is the push you are running. Campaign ID, term and content are optional, and the advanced fields are supported too. See the <a href="https://support.google.com/analytics/answer/10917952" rel="noopener">Google Analytics Help page on campaign URL parameters</a> for the current list.</p><p>The parameter table shows what goes into your link after lowercasing and encoding. Existing UTM parameters are replaced, not duplicated, and any #section stays last.</p></section><section class="wrap ft-sec"><h2>Tips and common mistakes</h2><ul><li>Pick one naming style and write it down in a shared sheet.</li><li>Keep lowercase on. GA4 treats <code>LinkedIn</code> and <code>linkedin</code> as different values.</li><li>Never put names or email addresses in a link. Anyone can read it.</li><li>Do not tag links between your own pages. It can overwrite where a visit really came from.</li><li>Clean tagging makes attribution easier to trust. Our <a href="https://qualipulse.tech/saas-technical-seo-checklist/">SaaS technical SEO checklist</a> covers the wider tracking setup.</li></ul></section><section class="wrap ft-sec" aria-labelledby="faq-title"><h2 id="faq-title">Frequently asked questions</h2><details class="ft-faq"><summary><h3>What does a UTM link builder do?</h3></summary><p>It adds tracking parameters to a web address so your analytics tool can tell which campaign sent a visit. This one runs in your browser and builds the final link as you type.</p></details><details class="ft-faq"><summary><h3>Is this a Google UTM builder?</h3></summary><p>It is an independent tool, not made by Google. It follows the parameters Google Analytics documents, so the links work with GA4.</p></details><details class="ft-faq"><summary><h3>Which parameters are required for GA4?</h3></summary><p>Source, medium and campaign are the core three, and this tool asks for all three. The rest are optional.</p></details><details class="ft-faq"><summary><h3>Should I use hyphens or underscores?</h3></summary><p>Either works. What matters is using one style every time, because different spellings become different values. The tool lets you choose.</p></details><details class="ft-faq"><summary><h3>Can I use UTMs on internal links?</h3></summary><p>It is best not to. Tagged links between your own pages can change how a visit is attributed. Use UTMs on links that bring people to your site from elsewhere. For the wider picture, see <a href="https://qualipulse.tech/seo-for-saas-startups/">SEO for SaaS startups</a>.</p></details><details class="ft-faq"><summary><h3>Does the tool store my links?</h3></summary><p>Nothing is sent to a server. If your browser allows it, the last five parameter sets are saved on your device, and you can clear them any time.</p></details></section><section class="wrap ft-sec"><h2>More free tools</h2><ul class="ft-related"><li><a href="https://qualipulse.tech/meta-description-length-checker/">Meta Description Length Checker</a></li><li><a href="https://qualipulse.tech/faq-schema-generator/">FAQ Schema Generator</a></li><li><a href="https://qualipulse.tech/seo-cost-calculator/">SEO Cost Calculator</a></li><li><a href="https://qualipulse.tech/readability-checker/">Readability Checker</a></li></ul></section><section class="wrap ft-sec ft-cta"><h2>Want this done for you?</h2><p>QualiPulse helps software companies turn search visibility into booked calls. If you would rather have an expert review your site, book a short call.</p><a class="btn btn-mint" href="https://cal.com/qualipulse/30min" target="_blank" rel="noopener">Book a 30-minute call</a></section></main>
+</section><section class="wrap ft-sec"><h2>How to use this UTM builder</h2><ol><li>Paste the page you want to link to. If https:// is missing, the tool adds it and says so.</li><li>Pick a quick preset or type your own source and medium.</li><li>Add a campaign name. Fill the optional fields only when you need them.</li><li>Copy the link, or open it in a new tab to check it loads.</li></ol><p>Got a list? Use bulk mode for up to 50 URLs.</p></section><section class="wrap ft-sec"><h2>What the parameters mean in GA4</h2><p>As a GA4 UTM builder, it asks for the core three. Source is where the visit came from, medium is the channel type, and campaign is the push you are running. Campaign ID, term and content are optional, and the advanced fields are supported too. See the <a href="https://support.google.com/analytics/answer/10917952" rel="noopener">Google Analytics Help page on campaign URL parameters</a> for the current list.</p><p>The parameter table shows what goes into your link after lowercasing and encoding. Existing UTM parameters are replaced, not duplicated, and any #section stays last.</p></section><section class="wrap ft-sec"><h2>Tips and common mistakes</h2><ul><li>Write your naming style in a shared sheet.</li><li>Keep lowercase on. GA4 treats <code>LinkedIn</code> and <code>linkedin</code> as different values.</li><li>Never put names or email addresses in a link. Anyone can read it.</li><li>Do not tag links between your own pages. It can overwrite where a visit really came from.</li><li>Clean tagging makes attribution easier to trust. Our <a href="https://qualipulse.tech/saas-technical-seo-checklist/">SaaS technical SEO checklist</a> covers the wider tracking setup.</li></ul></section><section class="wrap ft-sec" aria-labelledby="faq-title"><h2 id="faq-title">Frequently asked questions</h2><details class="ft-faq"><summary><h3>What does a UTM link builder do?</h3></summary><p>It adds tracking parameters to a web address so your analytics tool can tell which campaign sent a visit. This one runs in your browser and builds the final link as you type.</p></details><details class="ft-faq"><summary><h3>Is this a Google UTM builder?</h3></summary><p>It is an independent tool, not made by Google. It follows the parameters Google Analytics documents, so the links work with GA4.</p></details><details class="ft-faq"><summary><h3>Which parameters are required for GA4?</h3></summary><p>Source, medium and campaign are the core three, and this tool asks for all three. The rest are optional.</p></details><details class="ft-faq"><summary><h3>Should I use hyphens or underscores?</h3></summary><p>Either works. Use one style every time, because different spellings become different values. The tool lets you choose.</p></details><details class="ft-faq"><summary><h3>Can I use UTMs on internal links?</h3></summary><p>It is best not to. Tagged links between your own pages can change how a visit is attributed. Use UTMs on links that bring people to your site from elsewhere. For the wider picture, see <a href="https://qualipulse.tech/seo-for-saas-startups/">SEO for SaaS startups</a>.</p></details><details class="ft-faq"><summary><h3>Does this UTM builder store my links?</h3></summary><p>Nothing is sent to a server. If your browser allows it, the last five parameter sets are saved on your device. You can clear them any time.</p></details></section><section class="wrap ft-sec"><h2>More free tools</h2><ul class="ft-related"><li><a href="https://qualipulse.tech/meta-description-length-checker/">Meta Description Length Checker</a></li><li><a href="https://qualipulse.tech/faq-schema-generator/">FAQ Schema Generator</a></li><li><a href="https://qualipulse.tech/seo-cost-calculator/">SEO Cost Calculator</a></li><li><a href="https://qualipulse.tech/readability-checker/">Readability Checker</a></li></ul></section><section class="wrap ft-sec ft-cta"><h2>Want this done for you?</h2><p>QualiPulse helps software companies turn search visibility into booked calls. If you would rather have an expert review your site, book a short call.</p><a class="btn btn-mint" href="https://cal.com/qualipulse/30min" target="_blank" rel="noopener">Book a 30-minute call</a></section></main>
 <!-- /wp:html -->
 
 <!-- wp:block {"ref":1713} /-->

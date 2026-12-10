@@ -19,7 +19,7 @@ const assert = require('assert');
   await p.click('#fsg-example'); await p.waitForTimeout(W);
   let j = await parseOut(); assert.equal(j['@type'], 'FAQPage'); assert.equal(j.mainEntity.length, 3); ok('faq example');
   // 3 tricky characters
-  await p.click('#fsg-clear'); await p.fill('#fsg-q-2', 'What about "quotes" and </script>?'); await p.fill('#fsg-ans-2', 'Line one\nLine two with <b>bold</b>, a \\ backslash & </script><script>alert(1)</script> <!-- x -->');
+  await p.click('#fsg-clear'); await p.fill('.fsg-row:nth-child(1) .fsg-q', 'What about "quotes" and </script>?'); await p.fill('.fsg-row:nth-child(1) .fsg-a', 'Line one\nLine two with <b>bold</b>, a \\ backslash & </script><script>alert(1)</script> <!-- x -->');
   await p.waitForTimeout(W);
   const raw = await out();
   assert.equal((raw.match(/<\/script>/gi) || []).length, 1, 'only closing tag at end');
@@ -32,7 +32,7 @@ const assert = require('assert');
   // 4 add/remove, focus, min/max
   assert(await p.locator('.fsg-rm').first().isDisabled()); ok('remove disabled at 1');
   await p.click('#fsg-add'); await p.waitForTimeout(50);
-  assert.equal(await p.evaluate(() => document.activeElement.id), 'fsg-q-3'); ok('focus moves to new row');
+  assert.equal(await p.evaluate(() => document.activeElement.className+document.querySelectorAll('.fsg-row').length+[...document.querySelectorAll('.fsg-row')].indexOf(document.activeElement.closest('.fsg-row'))), 'fsg-q21'); ok('focus moves to new row');
   for (let i = 0; i < 25; i++) { if (await p.locator('#fsg-add').isDisabled()) break; await p.click('#fsg-add'); }
   assert.equal(await p.locator('.fsg-row').count(), 20); assert(await p.locator('#fsg-add').isDisabled());
   assert(/Maximum of 20/.test(await p.locator('#fsg-addhint').textContent())); ok('max 20');
@@ -42,13 +42,13 @@ const assert = require('assert');
   assert(/need/.test(await p.locator('#fsg-status').textContent()));
   await p.click('#fsg-copy'); await p.waitForTimeout(W);
   const msgs = await p.locator('.fsg-err').allTextContents(); assert(msgs.filter(Boolean).length > 10); assert(/Enter question/.test(msgs.join()));
-  assert.equal(await p.evaluate(() => document.activeElement.id), 'fsg-q-1' === await p.evaluate(() => document.activeElement.id) ? 'fsg-q-1' : await p.evaluate(() => document.activeElement.id));
+  assert(await p.evaluate(() => document.activeElement.classList.contains('fsg-q')));
   ok('validation errors + focus first');
   // remove rows until 1
   for (let i = 0; i < 19; i++) await p.locator('.fsg-rm').last().click();
   assert.equal(await p.locator('.fsg-row').count(), 1); ok('remove down to 1');
   // whitespace only
-  await p.fill('#fsg-q-1', '   '); await p.fill('#fsg-ans-1', 'Answer'); await p.waitForTimeout(W);
+  await p.fill('.fsg-q', '   '); await p.fill('.fsg-a', 'Answer'); await p.waitForTimeout(W);
   assert(await out() === null); ok('whitespace question rejected');
   // 6 Article tab keyboard
   await p.focus('#fsg-tab-faq'); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(50);
@@ -85,7 +85,7 @@ const assert = require('assert');
   await p.click('#fsg-clear'); await p.waitForTimeout(W);
   assert.equal(await p.inputValue('#fsg-art-headline'), ''); assert(/Fill in the fields/.test(await p.locator('#fsg-status').textContent())); ok('clear article');
   // faq tab retained state
-  await p.click('#fsg-tab-faq'); assert.equal(await p.inputValue('#fsg-ans-1'), 'Answer'); ok('faq state kept');
+  await p.click('#fsg-tab-faq'); assert.equal(await p.inputValue('.fsg-a'), 'Answer'); ok('faq state kept');
   // focus visibility on tabbing
   await p.click('#fsg-clear'); await p.focus('#fsg-tab-faq');
   const seen = []; for (let i = 0; i < 14; i++) { await p.keyboard.press('Tab'); const r = await p.evaluate(() => { const e = document.activeElement; const c = getComputedStyle(e); return { id: e.id || e.className || e.tagName, ow: c.outlineWidth, os: c.outlineStyle, oc: c.outlineColor }; }); seen.push(r); }
