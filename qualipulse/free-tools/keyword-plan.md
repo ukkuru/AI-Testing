@@ -14,3 +14,14 @@
 | 10 | Outdated year checker | outdated content checker | no data | n/a | none | No search demand. Link and lead magnet |
 | 11 | AI Overview readiness checker | ai overview checker | below report floor | 37 | none | Emerging term, differentiator |
 | 12 | LinkedIn profile quiz | linkedin profile checker | 70 | 19 | linkedin profile score (40) | Small, high intent |
+
+## Revision 2026-12-10: better keywords for tools 1, 5, 7, 9
+
+| # | Tool page | New primary | Volume/mo | KD | Secondary keywords |
+|---|---|---|---|---|---|
+| 1 | Meta title and description length checker with SERP preview | meta description length checker | 140 | 30 | meta title length checker (110, KD30), serp preview tool (110, KD37), serp preview (90, KD33) |
+| 5 | UTM builder | utm builder | 12,100 | 47 | google utm builder (3,600, KD32 to 36, navigational intent), utm builder google analytics (320, KD39), utm link builder (720, KD56), ga4 utm builder (70, KD25) |
+| 7 | Broken link checker for WordPress sites | broken link checker wordpress | 170 | 32 | wordpress broken link checker plugin (140, KD18), google broken link checker (90, KD33). Generic "broken link checker" stays at KD79, so dropped as primary |
+| 9 | Core Web Vitals test | core web vitals test | 480 | 43 | core web vitals checker (90, KD53), pingdom alternative (70, KD0), gtmetrix alternative (40, KD3), wordpress speed test (90, KD70) |
+
+Notes: generic speed keywords (pagespeed test, website speed test, page speed checker, website performance checker) are KD100 and dropped. Broken link volume is falling about 57% year over year. UTM demand is largely navigational (people looking for Google's own builder).
