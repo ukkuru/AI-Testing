@@ -1,0 +1,215 @@
+<div class="card sc-card" id="sc-root">
+<style>
+.sc-card{padding:clamp(18px,4vw,32px);color:var(--body);font-family:var(--f-body)}
+.sc-card *{box-sizing:border-box}
+.sc-top{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}
+.sc-top .sc-f{flex:0 0 150px}
+.sc-spacer{flex:1 1 auto}
+.sc-card button{font:inherit;cursor:pointer;min-height:48px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:600}
+.sc-card button.sc-primary{background:var(--mint);border-color:var(--mint);color:var(--navy);font-weight:700}
+.sc-card button:hover{border-color:var(--teal)}
+.sc-card :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.sc-note{font-size:14px;color:var(--muted);margin:6px 0 16px}
+.sc-grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:900px){.sc-grid{grid-template-columns:1fr 1fr}}
+.sc-fs{border:1px solid var(--line);border-radius:18px;padding:16px;margin:0;min-width:0;background:var(--mist)}
+.sc-fs legend{font-family:var(--f-head);font-weight:700;color:var(--navy);padding:0 8px;font-size:18px}
+.sc-fields{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:560px){.sc-fields{grid-template-columns:1fr 1fr}}
+@media(min-width:900px) and (max-width:1199px){.sc-fields{grid-template-columns:1fr}}
+.sc-f{min-width:0}
+.sc-f label{display:block;font-weight:600;color:var(--navy);font-size:14px;margin-bottom:4px}
+.sc-f input{width:100%;min-height:48px;border:1px solid #8896A6;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;color:var(--navy)}
+.sc-f input[aria-invalid="true"]{border-color:var(--rust);border-width:2px}
+.sc-h{font-size:13px;color:var(--muted);margin:3px 0 0;line-height:1.35}
+.sc-e{font-size:13px;color:var(--rust);font-weight:600;margin:2px 0 0;min-height:0}
+.sc-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sc-res{margin-top:24px}
+.sc-res h3{font-family:var(--f-head);color:var(--navy);font-size:20px;margin:0 0 6px}
+.sc-empty{background:var(--teal-bg);border-radius:14px;padding:16px;color:var(--navy)}
+.sc-tw{overflow-x:auto}
+.sc-t{width:100%;border-collapse:collapse;font-size:15px}
+.sc-t th,.sc-t td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.sc-t th:first-child,.sc-t td:first-child{text-align:left;font-weight:500;color:var(--navy)}
+.sc-t thead th{color:var(--navy);font-weight:700;background:var(--mist)}
+.sc-t td.sc-na{color:var(--muted)}
+.sc-t td small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.sc-charts{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+@media(min-width:900px){.sc-charts{grid-template-columns:1fr 1fr}}
+.sc-ch{border:1px solid var(--line);border-radius:14px;padding:12px}
+.sc-ch h4{margin:0 0 6px;color:var(--navy);font-size:15px}
+.sc-ch svg{width:100%;height:auto;display:block}
+.sc-ch p{font-size:14px;margin:8px 0 0}
+.sc-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--navy);margin-top:6px}
+.sc-leg i{display:inline-block;width:26px;border-top:3px solid var(--teal-ink);vertical-align:middle;margin-right:6px}
+.sc-leg i.sc-d{border-top:3px dashed var(--rust)}
+.sc-det{margin-top:16px}
+.sc-det summary{cursor:pointer;font-weight:600;color:var(--navy);min-height:44px;display:flex;align-items:center}
+.sc-mt{max-height:320px;overflow:auto}
+.sc-copy{margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sc-sum{width:100%;min-height:120px;border:1px solid var(--line);border-radius:12px;padding:10px;font:13px/1.4 monospace;margin-top:8px}
+.sc-status{font-weight:600;color:var(--pass)}
+@media(prefers-reduced-motion:reduce){.sc-card *{transition:none!important;animation:none!important}}
+</style>
+<p class="sc-note" id="sc-priv">Estimate only, based on the numbers you enter. It is not a quote and not a promise of results. Everything runs in your browser and nothing is sent to any server. The example numbers are placeholders, so replace them with your own.</p>
+<div class="sc-top">
+<div class="sc-f"><label for="sc-cur">Currency symbol</label><input id="sc-cur" type="text" maxlength="3" autocomplete="off" value="$" aria-describedby="sc-cur-h"><p class="sc-h" id="sc-cur-h">For display only.</p></div>
+<div class="sc-f"><label for="sc-hor">Time horizon (months)</label><input id="sc-hor" type="text" inputmode="numeric" autocomplete="off" value="12" aria-describedby="sc-hor-h sc-hor-e"><p class="sc-h" id="sc-hor-h">Same for both scenarios, 1 to 120.</p><p class="sc-e" id="sc-hor-e" aria-live="polite"></p></div>
+<span class="sc-spacer"></span>
+<button type="button" id="sc-ex" class="sc-primary">Try an example</button>
+<button type="button" id="sc-clear">Clear</button>
+</div>
+<div class="sc-grid"><fieldset class="sc-fs" aria-describedby="sc-fsd-a"><legend>Scenario A</legend><div class="sc-fields"><div class="sc-f"><label for="sc-a-name">Scenario name</label><input id="sc-a-name" type="text" autocomplete="off" data-k="a" data-f="name" aria-describedby="sc-a-name-h sc-a-name-e" maxlength="40" placeholder="Scenario A"><p class="sc-h" id="sc-a-name-h">Shown in the results.</p><p class="sc-e" id="sc-a-name-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-a-articles">Articles or pages per month</label><input id="sc-a-articles" type="text" inputmode="decimal" autocomplete="off" data-k="a" data-f="articles" aria-describedby="sc-a-articles-h sc-a-articles-e"><p class="sc-h" id="sc-a-articles-h">How many you publish.</p><p class="sc-e" id="sc-a-articles-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-a-cpa">Cost per article</label><input id="sc-a-cpa" type="text" inputmode="decimal" autocomplete="off" data-k="a" data-f="cpa" aria-describedby="sc-a-cpa-h sc-a-cpa-e"><p class="sc-h" id="sc-a-cpa-h">Leave blank to use rate times hours.</p><p class="sc-e" id="sc-a-cpa-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-a-rate">Hourly rate</label><input id="sc-a-rate" type="text" inputmode="decimal" autocomplete="off" data-k="a" data-f="rate" aria-describedby="sc-a-rate-h sc-a-rate-e"><p class="sc-h" id="sc-a-rate-h">Used only if cost per article is blank.</p><p class="sc-e" id="sc-a-rate-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-a-hours">Hours per article</label><input id="sc-a-hours" type="text" inputmode="decimal" autocomplete="off" data-k="a" data-f="hours" aria-describedby="sc-a-hours-h sc-a-hours-e"><p class="sc-h" id="sc-a-hours-h">Writing, editing and publishing.</p><p class="sc-e" id="sc-a-hours-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-a-tech">Technical and link work per month</label><input id="sc-a-tech" type="text" inputmode="decimal" autocomplete="off" data-k="a" data-f="tech" aria-describedby="sc-a-tech-h sc-a-tech-e"><p class="sc-h" id="sc-a-tech-h">Fixes, outreach, retainers.</p><p class="sc-e" id="sc-a-tech-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-a-tools">Tool costs per month</label><input id="sc-a-tools" type="text" inputmode="decimal" autocomplete="off" data-k="a" data-f="tools" aria-describedby="sc-a-tools-h sc-a-tools-e"><p class="sc-h" id="sc-a-tools-h">Rank tracking, crawlers, subscriptions.</p><p class="sc-e" id="sc-a-tools-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-a-ramp">Months to reach full traffic</label><input id="sc-a-ramp" type="text" inputmode="numeric" autocomplete="off" data-k="a" data-f="ramp" aria-describedby="sc-a-ramp-h sc-a-ramp-e"><p class="sc-h" id="sc-a-ramp-h">Visits grow in a straight line until then.</p><p class="sc-e" id="sc-a-ramp-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-a-visits">Organic visits per month at maturity</label><input id="sc-a-visits" type="text" inputmode="decimal" autocomplete="off" data-k="a" data-f="visits" aria-describedby="sc-a-visits-h sc-a-visits-e"><p class="sc-h" id="sc-a-visits-h">Your own forecast.</p><p class="sc-e" id="sc-a-visits-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-a-v2l">Visit to lead rate (%)</label><input id="sc-a-v2l" type="text" inputmode="decimal" autocomplete="off" data-k="a" data-f="v2l" aria-describedby="sc-a-v2l-h sc-a-v2l-e"><p class="sc-h" id="sc-a-v2l-h">Share of visits that become leads.</p><p class="sc-e" id="sc-a-v2l-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-a-l2c">Lead to customer rate (%)</label><input id="sc-a-l2c" type="text" inputmode="decimal" autocomplete="off" data-k="a" data-f="l2c" aria-describedby="sc-a-l2c-h sc-a-l2c-e"><p class="sc-h" id="sc-a-l2c-h">Share of leads that close.</p><p class="sc-e" id="sc-a-l2c-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-a-value">Average first year customer value</label><input id="sc-a-value" type="text" inputmode="decimal" autocomplete="off" data-k="a" data-f="value" aria-describedby="sc-a-value-h sc-a-value-e"><p class="sc-h" id="sc-a-value-h">Revenue or margin. Use one consistently.</p><p class="sc-e" id="sc-a-value-e" aria-live="polite"></p></div></div><p id="sc-fsd-a" class="sc-vh">Inputs for scenario A.</p></fieldset><fieldset class="sc-fs" aria-describedby="sc-fsd-b"><legend>Scenario B</legend><div class="sc-fields"><div class="sc-f"><label for="sc-b-name">Scenario name</label><input id="sc-b-name" type="text" autocomplete="off" data-k="b" data-f="name" aria-describedby="sc-b-name-h sc-b-name-e" maxlength="40" placeholder="Scenario B"><p class="sc-h" id="sc-b-name-h">Shown in the results.</p><p class="sc-e" id="sc-b-name-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-b-articles">Articles or pages per month</label><input id="sc-b-articles" type="text" inputmode="decimal" autocomplete="off" data-k="b" data-f="articles" aria-describedby="sc-b-articles-h sc-b-articles-e"><p class="sc-h" id="sc-b-articles-h">How many you publish.</p><p class="sc-e" id="sc-b-articles-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-b-cpa">Cost per article</label><input id="sc-b-cpa" type="text" inputmode="decimal" autocomplete="off" data-k="b" data-f="cpa" aria-describedby="sc-b-cpa-h sc-b-cpa-e"><p class="sc-h" id="sc-b-cpa-h">Leave blank to use rate times hours.</p><p class="sc-e" id="sc-b-cpa-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-b-rate">Hourly rate</label><input id="sc-b-rate" type="text" inputmode="decimal" autocomplete="off" data-k="b" data-f="rate" aria-describedby="sc-b-rate-h sc-b-rate-e"><p class="sc-h" id="sc-b-rate-h">Used only if cost per article is blank.</p><p class="sc-e" id="sc-b-rate-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-b-hours">Hours per article</label><input id="sc-b-hours" type="text" inputmode="decimal" autocomplete="off" data-k="b" data-f="hours" aria-describedby="sc-b-hours-h sc-b-hours-e"><p class="sc-h" id="sc-b-hours-h">Writing, editing and publishing.</p><p class="sc-e" id="sc-b-hours-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-b-tech">Technical and link work per month</label><input id="sc-b-tech" type="text" inputmode="decimal" autocomplete="off" data-k="b" data-f="tech" aria-describedby="sc-b-tech-h sc-b-tech-e"><p class="sc-h" id="sc-b-tech-h">Fixes, outreach, retainers.</p><p class="sc-e" id="sc-b-tech-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-b-tools">Tool costs per month</label><input id="sc-b-tools" type="text" inputmode="decimal" autocomplete="off" data-k="b" data-f="tools" aria-describedby="sc-b-tools-h sc-b-tools-e"><p class="sc-h" id="sc-b-tools-h">Rank tracking, crawlers, subscriptions.</p><p class="sc-e" id="sc-b-tools-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-b-ramp">Months to reach full traffic</label><input id="sc-b-ramp" type="text" inputmode="numeric" autocomplete="off" data-k="b" data-f="ramp" aria-describedby="sc-b-ramp-h sc-b-ramp-e"><p class="sc-h" id="sc-b-ramp-h">Visits grow in a straight line until then.</p><p class="sc-e" id="sc-b-ramp-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-b-visits">Organic visits per month at maturity</label><input id="sc-b-visits" type="text" inputmode="decimal" autocomplete="off" data-k="b" data-f="visits" aria-describedby="sc-b-visits-h sc-b-visits-e"><p class="sc-h" id="sc-b-visits-h">Your own forecast.</p><p class="sc-e" id="sc-b-visits-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-b-v2l">Visit to lead rate (%)</label><input id="sc-b-v2l" type="text" inputmode="decimal" autocomplete="off" data-k="b" data-f="v2l" aria-describedby="sc-b-v2l-h sc-b-v2l-e"><p class="sc-h" id="sc-b-v2l-h">Share of visits that become leads.</p><p class="sc-e" id="sc-b-v2l-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-b-l2c">Lead to customer rate (%)</label><input id="sc-b-l2c" type="text" inputmode="decimal" autocomplete="off" data-k="b" data-f="l2c" aria-describedby="sc-b-l2c-h sc-b-l2c-e"><p class="sc-h" id="sc-b-l2c-h">Share of leads that close.</p><p class="sc-e" id="sc-b-l2c-e" aria-live="polite"></p></div><div class="sc-f"><label for="sc-b-value">Average first year customer value</label><input id="sc-b-value" type="text" inputmode="decimal" autocomplete="off" data-k="b" data-f="value" aria-describedby="sc-b-value-h sc-b-value-e"><p class="sc-h" id="sc-b-value-h">Revenue or margin. Use one consistently.</p><p class="sc-e" id="sc-b-value-e" aria-live="polite"></p></div></div><p id="sc-fsd-b" class="sc-vh">Inputs for scenario B.</p></fieldset></div>
+<div class="sc-res" aria-live="polite" id="sc-res"></div>
+<div class="sc-copy"><button type="button" id="sc-copy">Copy summary</button><span class="sc-status" id="sc-cs" role="status"></span></div>
+<textarea class="sc-sum" id="sc-sum" readonly hidden aria-label="Summary text to copy"></textarea>
+<script>
+(function(){
+var K=['name','articles','cpa','rate','hours','tech','tools','ramp','visits','v2l','l2c','value'];
+var NUM=K.slice(1);
+var LAB={articles:'Articles per month',cpa:'Cost per article',rate:'Hourly rate',hours:'Hours per article',tech:'Technical and link work',tools:'Tool costs',ramp:'Months to full traffic',visits:'Visits at maturity',v2l:'Visit to lead rate',l2c:'Lead to customer rate',value:'First year customer value'};
+var EX={a:{name:'In house',articles:'8',cpa:'',rate:'40',hours:'5',tech:'500',tools:'300',ramp:'6',visits:'4000',v2l:'2',l2c:'10',value:'3000'},
+b:{name:'Agency',articles:'8',cpa:'250',rate:'',hours:'',tech:'1200',tools:'0',ramp:'4',visits:'3500',v2l:'2',l2c:'10',value:'3000'}};
+var $=function(id){return document.getElementById(id)};
+var timer=null,lastText='';
+function el(k,f){return $('sc-'+k+'-'+f)}
+function parse(raw,opt){
+ var s=String(raw==null?'':raw).replace(/[\s,]/g,'');
+ if(s==='')return {v:0,blank:true};
+ if(!/^\d*\.?\d+$|^\d+\.$/.test(s)){return {v:0,err:/^-/.test(s)?'Use zero or a positive number.':'Enter a number, for example 250.'}}
+ var n=Number(s);
+ if(!isFinite(n))return {v:0,err:'That number is too large.'};
+ if(opt.max!=null&&n>opt.max)return {v:0,err:'Use a value from 0 to '+opt.max+'.'};
+ if(opt.int&&Math.floor(n)!==n)return {v:0,err:'Use a whole number of months.'};
+ if(n>1e12)return {v:0,err:'That number is too large.'};
+ return {v:n,blank:false};
+}
+function setErr(id,msg,inp){var e=$(id);e.textContent=msg||'';if(inp){if(msg)inp.setAttribute('aria-invalid','true');else inp.removeAttribute('aria-invalid')}}
+function readScenario(k){
+ var s={k:k,errs:0,anyInput:false},nm=el(k,'name').value.trim();
+ s.name=nm||('Scenario '+k.toUpperCase());
+ NUM.forEach(function(f){
+  var o={};if(f==='v2l'||f==='l2c')o.max=100;if(f==='ramp'){o.int=true;o.max=120}
+  var p=parse(el(k,f).value,o);
+  s[f]=p.v;s[f+'_blank']=!!p.blank;
+  if(!p.blank)s.anyInput=true;
+  if(p.err)s.errs++;
+  setErr('sc-'+k+'-'+f+'-e',p.err||'',el(k,f));
+ });
+ return s;
+}
+function model(s,H){
+ var cpaBlank=s.cpa_blank||s.cpa===0;
+ var eff=cpaBlank?s.rate*s.hours:s.cpa;
+ var content=s.articles*eff;
+ var monthly=content+s.tech+s.tools;
+ var conv=s.v2l/100*s.l2c/100;
+ var cc=[0],cr=[0],tv=0,payback=null,c=0,r=0;
+ for(var m=1;m<=H;m++){
+  var vis=s.ramp>0?s.visits*Math.min(m/s.ramp,1):s.visits;
+  tv+=vis;c+=monthly;r+=vis*conv*s.value;
+  cc.push(c);cr.push(r);
+  if(payback===null&&c>0&&r>0&&r>=c)payback=m;
+ }
+ var leads=tv*s.v2l/100,cust=leads*s.l2c/100;
+ return {eff:eff,monthly:monthly,total:c,visits:tv,leads:leads,cust:cust,ret:r,cc:cc,cr:cr,payback:payback,
+  hasRet:r>0,hasSpend:c>0,hasArt:s.articles>0&&eff>0};
+}
+function sym(){var v=$('sc-cur').value.trim();return v||'$'}
+function money(n,d){
+ var a=Math.abs(n),dg=d!=null?d:(a>0&&a<100?2:0);
+ var t=a.toLocaleString('en-US',{minimumFractionDigits:dg,maximumFractionDigits:dg});
+ return (n<0?'minus ':'')+sym()+t;
+}
+function num(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function compact(n){var a=Math.abs(n);if(a>=1e6)return sym()+(n/1e6).toFixed(1).replace(/\.0$/,'')+'M';if(a>=1e3)return sym()+(n/1e3).toFixed(a>=1e4?0:1).replace(/\.0$/,'')+'k';return sym()+Math.round(n)}
+var NA='n/a';
+function rows(s,m,H){
+ var R={};
+ R.monthly=m.hasSpend?[money(m.monthly)]:[NA,'Enter spend'];
+ R.total=m.hasSpend?[money(m.total)]:[NA,'Enter spend'];
+ R.cpa=m.hasArt?[money(m.eff)]:[NA,s.articles>0?'Enter a cost':'Enter articles'];
+ R.visits=m.visits>0?[num(m.visits)]:[NA,'Enter visits'];
+ R.leads=m.leads>0?[num(m.leads,1)]:[NA,'Enter a lead rate'];
+ R.cust=m.cust>0?[num(m.cust,1)]:[NA,'Enter a close rate'];
+ R.cpv=m.hasSpend&&m.visits>0?[money(m.total/m.visits)]:[NA,m.hasSpend?'Needs visits':'Enter spend'];
+ R.cpl=m.hasSpend&&m.leads>0?[money(m.total/m.leads)]:[NA,m.hasSpend?'Needs leads':'Enter spend'];
+ R.cpc=m.hasSpend&&m.cust>0?[money(m.total/m.cust)]:[NA,m.hasSpend?'Needs customers':'Enter spend'];
+ R.ret=m.hasRet?[money(m.ret)]:[NA,'Add rates and value'];
+ R.net=m.hasSpend&&m.hasRet?[money(m.ret-m.total)]:[NA,'Needs spend and return'];
+ R.roi=m.hasSpend&&m.hasRet?[((m.ret-m.total)/m.total*100).toLocaleString('en-US',{maximumFractionDigits:0})+'%']:[NA,'Needs spend and return'];
+ R.pb=!(m.hasSpend&&m.hasRet)?[NA,'Needs spend and return']:(m.payback?['Month '+m.payback]:['Not in '+H+' months','Return stays below spend']);
+ return R;
+}
+var ROWS=[['monthly','Monthly spend'],['total','Total spend over the period'],['cpa','Cost per article'],['visits','Estimated visits'],['leads','Estimated leads'],['cust','Estimated customers'],['cpv','Cost per visit'],['cpl','Cost per lead'],['cpc','Cost per customer'],['ret','Estimated return'],['net','Return minus spend'],['roi','ROI percent'],['pb','Payback month']];
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function chart(s,m,H){
+ var W=560,Ht=250,L=58,Rr=14,T=14,B=34,pw=W-L-Rr,ph=Ht-T-B;
+ var mx=Math.max(m.cc[H],m.cr[H],1);
+ var X=function(i){return L+pw*i/H},Y=function(v){return T+ph-ph*v/mx};
+ var pc='',pr='';
+ for(var i=0;i<=H;i++){pc+=X(i).toFixed(1)+','+Y(m.cc[i]).toFixed(1)+' ';pr+=X(i).toFixed(1)+','+Y(m.cr[i]).toFixed(1)+' '}
+ var g='<line x1="'+L+'" y1="'+(T+ph)+'" x2="'+(W-Rr)+'" y2="'+(T+ph)+'" stroke="#8896A6"/><line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(T+ph)+'" stroke="#8896A6"/>';
+ g+='<text x="'+(L-6)+'" y="'+(T+10)+'" text-anchor="end" font-size="12" fill="#45566B">'+esc(compact(mx))+'</text><text x="'+(L-6)+'" y="'+(T+ph)+'" text-anchor="end" font-size="12" fill="#45566B">'+esc(sym())+'0</text>';
+ g+='<text x="'+L+'" y="'+(Ht-10)+'" font-size="12" fill="#45566B">Month 0</text><text x="'+(W-Rr)+'" y="'+(Ht-10)+'" text-anchor="end" font-size="12" fill="#45566B">Month '+H+'</text>';
+ var d='<polyline points="'+pc+'" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-dasharray="7 4"/><polyline points="'+pr+'" fill="none" stroke="#00695C" stroke-width="2.5"/>';
+ if(m.payback){d+='<circle cx="'+X(m.payback).toFixed(1)+'" cy="'+Y(m.cr[m.payback]).toFixed(1)+'" r="5" fill="#fff" stroke="#0A2240" stroke-width="2"/>'}
+ var alt=s.name+': after '+H+' months, cumulative spend is '+money(m.cc[H])+' and cumulative estimated return is '+money(m.cr[H])+'. '+(m.payback?'Return passes spend in month '+m.payback+'.':(m.hasSpend&&m.hasRet?'Return does not pass spend within this period.':'Add spend and return inputs to see payback.'));
+ return '<div class="sc-ch"><h4>'+esc(s.name)+': cumulative spend and return</h4><svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="'+esc(alt)+'">'+g+d+'</svg><div class="sc-leg"><span><i class="sc-d"></i>Cumulative spend</span><span><i></i>Cumulative estimated return</span></div><p>'+esc(alt)+'</p></div>';
+}
+function summary(A,B,mA,mB,H,RA,RB){
+ var L=['SEO cost estimate (based on the inputs below, not a quote and not a promise of results)','Time horizon: '+H+' months',''];
+ [[A,mA,RA],[B,mB,RB]].forEach(function(x){
+  var s=x[0];L.push(s.name.toUpperCase());
+  NUM.forEach(function(f){L.push('  '+LAB[f]+': '+(s[f+'_blank']?'(blank)':String(s[f])))});
+  ROWS.forEach(function(r){var v=x[2][r[0]];L.push('  '+r[1]+': '+v[0]+(v[1]?' ('+v[1]+')':''))});
+  L.push('');
+ });
+ L.push('Estimate computed in the browser: spend is constant each month, visits ramp up in a straight line, return is visits x lead rate x close rate x first year customer value.');
+ return L.join('\n');
+}
+function render(){
+ var hp=parse($('sc-hor').value,{int:true,max:120});
+ var hErr=hp.err||((hp.blank||hp.v<1)?'Enter a time horizon from 1 to 120 months.':'');
+ setErr('sc-hor-e',hErr,$('sc-hor'));
+ var A=readScenario('a'),B=readScenario('b'),out=$('sc-res'),H=hp.v;
+ if(!A.anyInput&&!B.anyInput){
+  out.innerHTML='<div class="sc-empty"><strong>Start here.</strong> Fill in Scenario A, and Scenario B if you want to compare, or press Try an example. Results appear here as you type.</div>';
+  lastText='';return;
+ }
+ if(hErr){out.innerHTML='<div class="sc-empty" role="alert">Results are paused. '+esc(hErr)+'</div>';lastText='';return;}
+ var mA=model(A,H),mB=model(B,H),RA=rows(A,mA,H),RB=rows(B,mB,H);
+ var h='<h3>Estimates for '+H+' months</h3><div class="sc-tw"><table class="sc-t"><caption class="sc-vh">Side by side estimates for both scenarios</caption><thead><tr><th scope="col">Measure</th><th scope="col">'+esc(A.name)+'</th><th scope="col">'+esc(B.name)+'</th></tr></thead><tbody>';
+ ROWS.forEach(function(r){
+  var a=RA[r[0]],b=RB[r[0]];
+  var cell=function(v){return '<td'+(v[0]===NA?' class="sc-na"':'')+'>'+esc(v[0])+(v[1]?'<small>'+esc(v[1])+'</small>':'')+'</td>'};
+  h+='<tr><th scope="row">'+r[1]+'</th>'+cell(a)+cell(b)+'</tr>';
+ });
+ h+='</tbody></table></div><p class="sc-h">All figures are estimates from your inputs. Spend is the same every month. Visits rise in a straight line to your maturity figure. Return is visits times lead rate times close rate times first year customer value, counted in the month the visit happens.</p>';
+ h+='<div class="sc-charts">'+chart(A,mA,H)+chart(B,mB,H)+'</div>';
+ h+='<details class="sc-det"><summary>Month by month table (cumulative)</summary><div class="sc-mt sc-tw"><table class="sc-t"><thead><tr><th scope="col">Month</th><th scope="col">'+esc(A.name)+' spend</th><th scope="col">'+esc(A.name)+' return</th><th scope="col">'+esc(B.name)+' spend</th><th scope="col">'+esc(B.name)+' return</th></tr></thead><tbody>';
+ for(var i=1;i<=H;i++)h+='<tr><th scope="row">'+i+'</th><td>'+money(mA.cc[i],0)+'</td><td>'+money(mA.cr[i],0)+'</td><td>'+money(mB.cc[i],0)+'</td><td>'+money(mB.cr[i],0)+'</td></tr>';
+ h+='</tbody></table></div></details>';
+ out.innerHTML=h;
+ lastText=summary(A,B,mA,mB,H,RA,RB);
+}
+function later(){clearTimeout(timer);timer=setTimeout(render,150)}
+function fill(map){['a','b'].forEach(function(k){K.forEach(function(f){el(k,f).value=map?map[k][f]:''})})}
+document.addEventListener('input',function(e){if(e.target&&e.target.closest&&e.target.closest('#sc-root'))later()});
+$('sc-ex').addEventListener('click',function(){fill(EX);$('sc-hor').value='12';render();$('sc-cs').textContent=''});
+$('sc-clear').addEventListener('click',function(){fill(null);$('sc-hor').value='12';$('sc-cur').value='$';render();$('sc-cs').textContent='';el('a','name').focus()});
+$('sc-copy').addEventListener('click',function(){
+ clearTimeout(timer);render();
+ var st=$('sc-cs'),ta=$('sc-sum');
+ if(!lastText){st.textContent='Nothing to copy yet. Enter some numbers first.';return}
+ var fallback=function(){ta.hidden=false;ta.value=lastText;ta.focus();ta.select();st.textContent='Press Ctrl+C or Cmd+C to copy the selected text.'};
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(lastText).then(function(){ta.hidden=true;st.textContent='Copied'},fallback);
+  }else fallback();
+ }catch(err){fallback()}
+});
+render();
+})();
+</script>
+</div>

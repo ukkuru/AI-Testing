@@ -1,0 +1,256 @@
+<div class="card mdl-card" id="mdl-root">
+<style>
+#mdl-root.mdl-card{display:block;padding:clamp(20px,4vw,32px);border-radius:24px}
+#mdl-root *{box-sizing:border-box}
+#mdl-root .mdl-grid{display:grid;grid-template-columns:1fr;gap:28px}
+@media(min-width:960px){#mdl-root .mdl-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}}
+#mdl-root .mdl-field{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+#mdl-root label{font:600 15px var(--f-body);color:var(--navy)}
+#mdl-root .mdl-hint{font-size:14px;color:var(--muted);line-height:1.5;margin:0}
+#mdl-root input,#mdl-root textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #8a97a8;border-radius:12px;font:400 16px/1.5 var(--f-body);color:var(--navy);background:#fff}
+#mdl-root textarea{resize:vertical;min-height:96px}
+#mdl-root input:focus-visible,#mdl-root textarea:focus-visible,#mdl-root button:focus-visible,#mdl-root summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#mdl-root .mdl-err{color:var(--rust);font-size:14px;font-weight:600;margin:0;min-height:0}
+#mdl-root .mdl-stat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;color:var(--body)}
+#mdl-root .mdl-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-weight:700;font-size:13px;border:1px solid currentColor;background:#fff}
+#mdl-root .mdl-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+#mdl-root .mdl-good{color:var(--pass)}
+#mdl-root .mdl-short{color:#7A4B00}
+#mdl-root .mdl-long{color:var(--rust)}
+#mdl-root .mdl-none{color:var(--muted)}
+#mdl-root .mdl-bar{height:8px;border-radius:99px;background:var(--mist);border:1px solid var(--line);overflow:hidden}
+#mdl-root .mdl-bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .15s ease}
+#mdl-root .mdl-bar.mdl-long-bar i{background:var(--rust)}
+#mdl-root .mdl-msg{font-size:14px;color:var(--body);margin:0;line-height:1.5}
+#mdl-root .mdl-row{display:flex;flex-wrap:wrap;gap:10px}
+#mdl-root .btn{cursor:pointer;font:600 15px var(--f-body);padding:11px 20px}
+#mdl-root .mdl-note{font-size:14px;color:var(--muted);line-height:1.6;margin:14px 0 0}
+#mdl-root h3.mdl-h{font:700 17px var(--f-head);color:var(--navy);margin:0 0 10px}
+#mdl-root .mdl-empty{background:var(--teal-bg);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--navy);margin:0 0 16px}
+#mdl-root .mdl-serp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:8px;font-family:Arial,"Liberation Sans",Helvetica,sans-serif}
+#mdl-root .mdl-mob{max-width:380px;border-radius:20px}
+#mdl-root .mdl-lbl{font:600 13px var(--f-body);color:var(--muted);margin:14px 0 6px;display:block}
+#mdl-root .mdl-site{display:flex;align-items:center;gap:10px;margin-bottom:4px;min-width:0}
+#mdl-root .mdl-fav{flex:none;width:26px;height:26px;border-radius:50%;background:#e8eaed;border:1px solid #dadce0}
+#mdl-root .mdl-dom{display:block;font-size:14px;line-height:1.3;color:#202124;overflow-wrap:anywhere}
+#mdl-root .mdl-crumb{display:block;font-size:12px;line-height:1.3;color:#4d5156;overflow-wrap:anywhere}
+#mdl-root .mdl-pt{font-size:20px;line-height:1.3;color:#1a0dab;margin:0 0 3px;overflow-wrap:anywhere}
+#mdl-root .mdl-pd{font-size:14px;line-height:1.58;color:#4d5156;margin:0;overflow-wrap:anywhere}
+#mdl-root .mdl-ph{font-style:italic;color:#5f6368}
+@media(prefers-reduced-motion:reduce){#mdl-root .mdl-bar i{transition:none}}
+</style>
+
+<p class="mdl-note" style="margin:0 0 20px"><strong>Private by design.</strong> Everything runs in your browser. Nothing is sent to any server.</p>
+
+<div class="mdl-grid">
+<div>
+<div class="mdl-field">
+<label for="mdl-url">Page URL (optional)</label>
+<input id="mdl-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+<p class="mdl-hint">Only used for the address line in the previews.</p>
+<p class="mdl-err" id="mdl-url-err" role="alert"></p>
+</div>
+
+<div class="mdl-field">
+<label for="mdl-title">Title tag</label>
+<input id="mdl-title" type="text" autocomplete="off" aria-describedby="mdl-title-hint mdl-title-stat">
+<p class="mdl-hint" id="mdl-title-hint">Roughly 50 to 60 characters is a common target.</p>
+<div class="mdl-bar" id="mdl-title-bar" aria-hidden="true"><i></i></div>
+<div class="mdl-stat" id="mdl-title-stat" aria-live="polite" aria-atomic="true"></div>
+<p class="mdl-msg" id="mdl-title-msg"></p>
+<div class="mdl-row"><button type="button" class="btn btn-ghost" id="mdl-copy-title">Copy title</button></div>
+</div>
+
+<div class="mdl-field">
+<label for="mdl-desc">Meta description</label>
+<textarea id="mdl-desc" rows="4" autocomplete="off" aria-describedby="mdl-desc-hint mdl-desc-stat"></textarea>
+<p class="mdl-hint" id="mdl-desc-hint">Roughly 120 to 160 characters is a common target.</p>
+<div class="mdl-bar" id="mdl-desc-bar" aria-hidden="true"><i></i></div>
+<div class="mdl-stat" id="mdl-desc-stat" aria-live="polite" aria-atomic="true"></div>
+<p class="mdl-msg" id="mdl-desc-msg"></p>
+<div class="mdl-row"><button type="button" class="btn btn-ghost" id="mdl-copy-desc">Copy description</button></div>
+</div>
+
+<div class="mdl-row">
+<button type="button" class="btn btn-mint" id="mdl-example">Try an example</button>
+<button type="button" class="btn btn-ghost" id="mdl-clear">Clear</button>
+</div>
+<p class="mdl-msg" id="mdl-live" role="status" aria-live="polite" style="margin-top:10px"></p>
+</div>
+
+<div>
+<h3 class="mdl-h">SERP preview</h3>
+<p class="mdl-empty" id="mdl-empty">Type a title and description, or press Try an example, to see how they might look in Google.</p>
+<span class="mdl-lbl">Desktop preview</span>
+<div class="mdl-serp" id="mdl-pd" role="group" aria-label="Desktop preview">
+<div class="mdl-site"><span class="mdl-fav" aria-hidden="true"></span><span style="min-width:0"><span class="mdl-dom" data-dom></span><span class="mdl-crumb" data-crumb></span></span></div>
+<div class="mdl-pt" data-t></div>
+<p class="mdl-pd" data-d></p>
+</div>
+<span class="mdl-lbl">Mobile preview</span>
+<div class="mdl-serp mdl-mob" id="mdl-pm" role="group" aria-label="Mobile preview">
+<div class="mdl-site"><span class="mdl-fav" aria-hidden="true"></span><span style="min-width:0"><span class="mdl-dom" data-dom></span><span class="mdl-crumb" data-crumb></span></span></div>
+<div class="mdl-pt" data-t></div>
+<p class="mdl-pd" data-d></p>
+</div>
+<p class="mdl-note">Widths are estimates. They are measured with Arial in your browser: titles at 20px with a limit near 600px, descriptions at 14px with limits near 920px on desktop and 680px on mobile. Google may use other fonts and often rewrites snippets, and it publishes no fixed character limit.</p>
+</div>
+</div>
+
+<script>
+(function(){
+  var TITLE_MAX=600, DESC_DESK=920, DESC_MOB=680, TITLE_MIN=30, DESC_MIN=70;
+  var $=function(id){return document.getElementById(id)};
+  var ctx=null;
+  try{ctx=document.createElement('canvas').getContext('2d')}catch(e){ctx=null}
+  var FONT='Arial, "Liberation Sans", Helvetica, sans-serif';
+  function px(text,size){
+    if(!text) return 0;
+    if(!ctx) return text.length*size*0.5;
+    ctx.font=size+'px '+FONT;
+    return ctx.measureText(text).width;
+  }
+  function norm(s){return String(s||'').replace(/\s+/g,' ').trim()}
+  function stripWrapper(s,kind){
+    var m;
+    if(kind==='title'){
+      m=/^<title[^>]*>([\s\S]*?)(<\/title>)?$/i.exec(s.trim());
+      if(m) return {v:m[1],cleaned:true};
+    } else {
+      m=/^<meta[^>]*content\s*=\s*("([^"]*)"|'([^']*)')[^>]*>?$/i.exec(s.trim());
+      if(m) return {v:(m[2]!==undefined?m[2]:m[3]),cleaned:true};
+    }
+    return {v:s,cleaned:false};
+  }
+  function cut(text,size,budget){
+    if(px(text,size)<=budget) return {text:text,cut:false,kept:text.length};
+    var lo=0,hi=text.length;
+    while(lo<hi){
+      var mid=Math.ceil((lo+hi)/2);
+      if(px(text.slice(0,mid).replace(/\s+$/,'')+'…',size)<=budget) lo=mid; else hi=mid-1;
+    }
+    var n=lo, head=text.slice(0,n);
+    if(text.charAt(n)!==' '&&head.indexOf(' ')>-1){
+      var sp=head.lastIndexOf(' ');
+      if(sp>n*0.6) head=head.slice(0,sp);
+    }
+    head=head.replace(/[\s,;:.\-]+$/,'');
+    return {text:head+'…',cut:true,kept:head.length};
+  }
+  function status(len,w,min,max){
+    if(!len) return {k:'none',label:'Empty'};
+    if(w>max) return {k:'long',label:'Too long'};
+    if(len<min) return {k:'short',label:'Too short'};
+    return {k:'good',label:'Good length'};
+  }
+  function parseUrl(raw){
+    raw=raw.trim();
+    if(!raw) return {ok:true,dom:'example.com',parts:['page'],ph:true};
+    var u=raw;
+    if(!/^[a-z][a-z0-9+.\-]*:\/\//i.test(u)) u='https://'+u;
+    var o;
+    try{o=new URL(u)}catch(e){return {ok:false}}
+    if(!/^https?:$/.test(o.protocol)||o.hostname.indexOf('.')<1||/\s/.test(raw)) return {ok:false};
+    var parts=o.pathname.split('/').filter(Boolean).map(function(p){
+      try{return decodeURIComponent(p)}catch(e){return p}
+    });
+    return {ok:true,dom:o.protocol+'//'+o.hostname,parts:parts};
+  }
+  var data={url:'',t:'',d:''};
+  var timer=null;
+
+  function fieldReport(kind,text,size,max,min){
+    var w=px(text,size), s=status(text.length,w,min,max);
+    var stat=$('mdl-'+kind+'-stat');
+    stat.innerHTML='';
+    var b=document.createElement('span');
+    b.className='mdl-badge mdl-'+s.k; b.textContent=s.label;
+    var n=document.createElement('span');
+    n.textContent=text.length+' characters, about '+Math.round(w)+' px of '+max+' px (estimate)';
+    stat.appendChild(b); stat.appendChild(n);
+    var bar=$('mdl-'+kind+'-bar');
+    bar.className='mdl-bar'+(s.k==='long'?' mdl-long-bar':'');
+    bar.firstChild.style.width=Math.min(100,w/max*100)+'%';
+    var msg=$('mdl-'+kind+'-msg'), m='';
+    if(!text.length) m=kind==='title'?'Add a title tag to see its length.':'Add a meta description to see its length.';
+    else if(s.k==='long'){
+      var c=cut(text,size,max);
+      m='Likely cut after about '+c.kept+' characters in desktop results.';
+    } else if(s.k==='short') m='Short is allowed, but you may be leaving room to describe the page.';
+    else m='Fits the estimated desktop width.';
+    msg.textContent=m;
+    return {w:w,s:s};
+  }
+
+  function fillPreview(el,title,desc,url,descBudget){
+    var u=parseUrl(url);
+    el.querySelector('[data-dom]').textContent=u.ok?u.dom:'example.com';
+    el.querySelector('[data-crumb]').textContent=u.ok&&u.parts.length?' › '+u.parts.join(' › '):'';
+    var t=el.querySelector('[data-t]'), d=el.querySelector('[data-d]');
+    if(title){t.textContent=cut(title,20,TITLE_MAX).text;t.classList.remove('mdl-ph')}
+    else{t.textContent='Your title tag appears here';t.classList.add('mdl-ph')}
+    if(desc){d.textContent=cut(desc,14,descBudget).text;d.classList.remove('mdl-ph')}
+    else{d.textContent='Your meta description appears here.';d.classList.add('mdl-ph')}
+  }
+
+  function update(){
+    var urlRaw=$('mdl-url').value;
+    var u=parseUrl(urlRaw);
+    $('mdl-url-err').textContent=u.ok?'':'That does not look like a web address. Try https://example.com/page';
+    $('mdl-url').setAttribute('aria-invalid',u.ok?'false':'true');
+    var t=stripWrapper($('mdl-title').value,'title'), d=stripWrapper($('mdl-desc').value,'desc');
+    var tv=norm(t.v), dv=norm(d.v);
+    var note=[];
+    if(t.cleaned) note.push('Counted the text inside the title tag only.');
+    if(d.cleaned) note.push('Counted the content value of the meta tag only.');
+    fieldReport('title',tv,20,TITLE_MAX,TITLE_MIN);
+    var dr=fieldReport('desc',dv,14,DESC_DESK,DESC_MIN);
+    if(dv){
+      var mob=dr.w>DESC_MOB;
+      $('mdl-desc-msg').textContent+=' '+(mob?'On mobile it may be cut at about '+DESC_MOB+' px.':'It also fits the mobile estimate of '+DESC_MOB+' px.');
+    }
+    if(note.length) $('mdl-live').textContent=note.join(' ');
+    else if(/^(Counted|Copied|Press|Nothing|Example|Fields)/.test($('mdl-live').textContent)&&!tv&&!dv) $('mdl-live').textContent='';
+    $('mdl-empty').style.display=(tv||dv)?'none':'block';
+    fillPreview($('mdl-pd'),tv,dv,u.ok?urlRaw:'',DESC_DESK);
+    fillPreview($('mdl-pm'),tv,dv,u.ok?urlRaw:'',DESC_MOB);
+    data.t=tv;data.d=dv;
+  }
+  function schedule(){clearTimeout(timer);timer=setTimeout(update,150)}
+
+  function say(msg){$('mdl-live').textContent=msg}
+  function copy(kind,btn){
+    var text=kind==='title'?data.t:data.d, src=$(kind==='title'?'mdl-title':'mdl-desc');
+    if(!text){say('Nothing to copy yet. Add some text first.');return}
+    var orig=btn.textContent;
+    function done(){
+      btn.textContent='Copied';say('Copied the '+(kind==='title'?'title':'description')+' to your clipboard.');
+      setTimeout(function(){btn.textContent=orig},1800);
+    }
+    function fallback(){
+      src.focus();src.select();
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){ok=false}
+      if(ok) done(); else say('Press Ctrl+C or Cmd+C to copy. The text is selected.');
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,fallback);
+    } else fallback();
+  }
+
+  $('mdl-example').addEventListener('click',function(){
+    $('mdl-url').value='https://example.com/blog/write-a-meta-description';
+    $('mdl-title').value='How to Write a Meta Description That Gets Clicks | Example Blog';
+    $('mdl-desc').value='Learn how long a meta description should be, what Google tends to show in search results, and how to write a short summary that makes people want to click through to your page.';
+    clearTimeout(timer);update();say('Example loaded. Edit any field to try your own text.');
+  });
+  $('mdl-clear').addEventListener('click',function(){
+    $('mdl-url').value='';$('mdl-title').value='';$('mdl-desc').value='';
+    clearTimeout(timer);update();say('Fields cleared.');$('mdl-title').focus();
+  });
+  $('mdl-copy-title').addEventListener('click',function(){copy('title',this)});
+  $('mdl-copy-desc').addEventListener('click',function(){copy('desc',this)});
+  ['mdl-url','mdl-title','mdl-desc'].forEach(function(id){$(id).addEventListener('input',schedule)});
+  update();
+})();
+</script>
+</div>
