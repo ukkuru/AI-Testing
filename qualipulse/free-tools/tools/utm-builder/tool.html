@@ -1,0 +1,614 @@
+<div class="card utb" id="utb-root">
+<style>
+.utb{padding:28px;box-sizing:border-box}
+.utb *,.utb *::before,.utb *::after{box-sizing:border-box}
+.utb [hidden]{display:none!important}
+.utb-top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.utb-priv{margin:0;color:var(--muted,#5C6B7D);font-size:15px}
+.utb-modes{display:flex;gap:8px;flex-wrap:wrap}
+.utb-btn,.utb-chip,.utb-mode{font-family:var(--f-body,Inter,sans-serif);font-weight:600;font-size:15px;cursor:pointer;border-radius:999px;border:2px solid var(--navy,#0A2240);background:#fff;color:var(--navy,#0A2240);min-height:48px;padding:0 20px;line-height:1.2}
+.utb-chip{min-height:44px;padding:0 14px;border-color:#7A8A9D;font-size:14px}
+.utb-btn-p,.utb-mode[aria-pressed="true"]{background:var(--navy,#0A2240);color:#fff}
+.utb-btn:hover,.utb-chip:hover,.utb-mode:hover{border-color:var(--teal-ink,#00695C)}
+.utb-chip:hover{background:var(--teal-bg,#E6F4F2)}
+.utb-btn-p:hover,.utb-mode[aria-pressed="true"]:hover{background:var(--teal-ink,#00695C)}
+.utb-btn[aria-disabled="true"]{background:var(--line,#E1E7EE);border-color:var(--line,#E1E7EE);color:var(--body,#45566B)}
+.utb button:focus-visible,.utb input:focus-visible,.utb select:focus-visible,.utb textarea:focus-visible,.utb summary:focus-visible{outline:2px solid var(--teal,#00897B);outline-offset:2px}
+.utb-presets{border:0;padding:0;margin:0 0 20px}
+.utb-presets legend{padding:0;font-family:var(--f-head,Sora,sans-serif);font-weight:700;color:var(--navy,#0A2240);font-size:16px}
+.utb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.utb-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media (min-width:900px){.utb-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}}
+.utb-f{margin-bottom:16px}
+.utb label,.utb-lbl{display:block;font-weight:600;color:var(--navy,#0A2240);font-size:15px;margin-bottom:6px}
+.utb-req{color:var(--rust,#9A3412)}
+.utb input[type="text"],.utb input[type="url"],.utb select,.utb textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid #7A8A9D;border-radius:12px;font:400 16px var(--f-body,Inter,sans-serif);color:var(--navy,#0A2240);background:#fff}
+.utb textarea{min-height:110px;resize:vertical;line-height:1.5}
+.utb textarea.utb-mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--mist,#F4F6F8);word-break:break-all}
+.utb-hint{margin:5px 0 0;font-size:14px;color:var(--muted,#5C6B7D);line-height:1.45}
+.utb-err{margin:5px 0 0;font-size:14px;color:var(--rust,#9A3412);font-weight:600;min-height:0}
+.utb-err:empty,.utb-hint:empty{display:none}
+.utb-ok{margin:5px 0 0;font-size:14px;color:var(--pass,#0B6B3A);font-weight:600}
+.utb-ok:empty{display:none}
+.utb input[aria-invalid="true"]{border-color:var(--rust,#9A3412);border-width:2px}
+.utb-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0 14px}
+.utb details{border:1px solid var(--line,#E1E7EE);border-radius:12px;padding:0 14px;margin-bottom:16px}
+.utb summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;color:var(--navy,#0A2240)}
+.utb details[open] summary{margin-bottom:6px}
+.utb-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px;margin-bottom:16px;align-items:end}
+.utb-check{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:600;color:var(--navy,#0A2240);font-size:15px;margin:0}
+.utb-check input{width:22px;height:22px;accent-color:var(--teal-ink,#00695C);flex:none}
+.utb-btns{display:flex;flex-wrap:wrap;gap:10px}
+.utb-out{background:var(--mist,#F4F6F8);border-radius:18px;padding:20px;min-width:0}
+.utb-status{margin:0 0 14px;font-weight:700;color:var(--navy,#0A2240);line-height:1.45}
+.utb-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.utb-msg{margin:6px 0 0;font-size:14px;color:var(--teal-ink,#00695C);font-weight:600}
+.utb-msg:empty{display:none}
+.utb table{width:100%;border-collapse:collapse;table-layout:fixed;margin:14px 0 0;font-size:14px;background:#fff;border-radius:12px}
+.utb th,.utb td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line,#E1E7EE);vertical-align:top;overflow-wrap:anywhere;word-break:break-all}
+.utb th{color:var(--navy,#0A2240);font-weight:700;background:#fff}
+.utb th:first-child,.utb td:first-child{width:46%}
+.utb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.utb ul.utb-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.utb-list li{background:#fff;border-left:4px solid var(--teal-ink,#00695C);border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.5;color:var(--body,#45566B);overflow-wrap:anywhere}
+.utb-list li.utb-w{border-left-color:var(--rust,#9A3412)}
+.utb-list strong{color:var(--navy,#0A2240)}
+.utb-note{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--body,#45566B)}
+.utb-recent{margin-top:16px}
+.utb-recent .utb-chips{margin-top:8px}
+@media (max-width:480px){.utb{padding:18px}.utb-out{padding:14px}.utb-btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.utb *{transition:none!important;animation:none!important}}
+</style>
+
+<div class="utb-top">
+<p class="utb-priv">Everything runs in your browser. Nothing is sent to any server.</p>
+<div class="utb-modes" role="group" aria-label="Mode">
+<button type="button" class="utb-mode" id="utb-m-single" aria-pressed="true">Single link</button>
+<button type="button" class="utb-mode" id="utb-m-bulk" aria-pressed="false">Bulk, up to 50</button>
+</div>
+</div>
+
+<fieldset class="utb-presets">
+<legend>Quick presets</legend>
+<p class="utb-hint">Common conventions, not rules. Match them to your own naming.</p>
+<div class="utb-chips" id="utb-chips">
+<button type="button" class="utb-chip" data-s="linkedin" data-m="social">LinkedIn organic</button>
+<button type="button" class="utb-chip" data-s="linkedin" data-m="paid_social">LinkedIn Ads</button>
+<button type="button" class="utb-chip" data-s="google" data-m="cpc">Google Ads</button>
+<button type="button" class="utb-chip" data-s="newsletter" data-m="email">Newsletter email</button>
+<button type="button" class="utb-chip" data-s="facebook" data-m="paid_social">Facebook Ads</button>
+<button type="button" class="utb-chip" data-s="x" data-m="social">X</button>
+<button type="button" class="utb-chip" data-s="youtube" data-m="social">YouTube</button>
+<button type="button" class="utb-chip" data-s="partner" data-m="referral">Partner referral</button>
+</div>
+<p class="utb-msg" id="utb-pnote" aria-live="polite"></p>
+</fieldset>
+
+<div class="utb-grid">
+<div class="utb-form">
+
+<div class="utb-f" id="utb-single-in">
+<label for="utb-url">Website URL <span class="utb-req">(required)</span></label>
+<input type="text" id="utb-url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="utb-h-url utb-n-url utb-e-url">
+<p class="utb-hint" id="utb-h-url">The page people land on. A query string or #section is kept.</p>
+<p class="utb-ok" id="utb-n-url" aria-live="polite"></p>
+<p class="utb-err" id="utb-e-url" aria-live="polite"></p>
+</div>
+
+<div class="utb-f" id="utb-bulk-in" hidden>
+<label for="utb-bulk">Website URLs <span class="utb-req">(one per line)</span></label>
+<textarea id="utb-bulk" autocomplete="off" autocapitalize="off" spellcheck="false" rows="6" aria-describedby="utb-h-bulk"></textarea>
+<p class="utb-hint" id="utb-h-bulk">Up to 50 lines. The same parameters apply to each.</p>
+</div>
+
+<div class="utb-f">
+<label for="utb-source">Campaign source <span class="utb-req">(required)</span></label>
+<input type="text" id="utb-source" autocomplete="off" spellcheck="false" aria-describedby="utb-h-source utb-e-source">
+<p class="utb-hint" id="utb-h-source">Where the traffic comes from, such as linkedin or newsletter.</p>
+<p class="utb-err" id="utb-e-source" aria-live="polite"></p>
+</div>
+<div class="utb-f">
+<label for="utb-medium">Campaign medium <span class="utb-req">(required)</span></label>
+<input type="text" id="utb-medium" autocomplete="off" spellcheck="false" aria-describedby="utb-h-medium utb-e-medium">
+<p class="utb-hint" id="utb-h-medium">The channel type, such as social, cpc or email.</p>
+<p class="utb-err" id="utb-e-medium" aria-live="polite"></p>
+</div>
+<div class="utb-f">
+<label for="utb-campaign">Campaign name <span class="utb-req">(required)</span></label>
+<input type="text" id="utb-campaign" autocomplete="off" spellcheck="false" aria-describedby="utb-h-campaign utb-e-campaign">
+<p class="utb-hint" id="utb-h-campaign">Your campaign, such as spring_launch.</p>
+<p class="utb-err" id="utb-e-campaign" aria-live="polite"></p>
+</div>
+
+<div class="utb-row">
+<div class="utb-f">
+<label for="utb-id">Campaign ID</label>
+<input type="text" id="utb-id" autocomplete="off" spellcheck="false" aria-describedby="utb-h-id">
+<p class="utb-hint" id="utb-h-id">Optional. Ties to an ad platform ID.</p>
+</div>
+<div class="utb-f">
+<label for="utb-term">Campaign term</label>
+<input type="text" id="utb-term" autocomplete="off" spellcheck="false" aria-describedby="utb-h-term">
+<p class="utb-hint" id="utb-h-term">Optional. Paid keyword.</p>
+</div>
+<div class="utb-f">
+<label for="utb-content">Campaign content</label>
+<input type="text" id="utb-content" autocomplete="off" spellcheck="false" aria-describedby="utb-h-content">
+<p class="utb-hint" id="utb-h-content">Optional. Tells similar links apart.</p>
+</div>
+</div>
+
+<details>
+<summary>Advanced parameters</summary>
+<div class="utb-f">
+<label for="utb-platform">Source platform (utm_source_platform)</label>
+<input type="text" id="utb-platform" autocomplete="off" spellcheck="false">
+</div>
+<div class="utb-f">
+<label for="utb-tactic">Marketing tactic (utm_marketing_tactic)</label>
+<input type="text" id="utb-tactic" autocomplete="off" spellcheck="false">
+</div>
+<div class="utb-f">
+<label for="utb-format">Creative format (utm_creative_format)</label>
+<input type="text" id="utb-format" autocomplete="off" spellcheck="false">
+</div>
+</details>
+
+<div class="utb-opts">
+<label class="utb-check" for="utb-lower"><input type="checkbox" id="utb-lower" checked> Force lowercase</label>
+<div>
+<label for="utb-space">Spaces become</label>
+<select id="utb-space">
+<option value="_">Underscores</option>
+<option value="-">Hyphens</option>
+<option value="keep">Kept, encoded as %20</option>
+</select>
+</div>
+</div>
+
+<div class="utb-btns">
+<button type="button" class="utb-btn" id="utb-example">Try an example</button>
+<button type="button" class="utb-btn" id="utb-clear">Clear</button>
+</div>
+</div>
+
+<div class="utb-out">
+<p class="utb-status" id="utb-status" aria-live="polite"></p>
+
+<div id="utb-single-out">
+<label for="utb-result">Your tracking link</label>
+<textarea id="utb-result" class="utb-mono" readonly rows="4" placeholder="Your link appears here"></textarea>
+<div class="utb-actions">
+<button type="button" class="utb-btn utb-btn-p" id="utb-copy">Copy link</button>
+<button type="button" class="utb-btn" id="utb-open">Open link in new tab</button>
+</div>
+<p class="utb-hint">Opening a live page can count as a visit in your own analytics.</p>
+<p class="utb-msg" id="utb-msg" aria-live="polite"></p>
+<table id="utb-table" hidden>
+<caption class="utb-sr">Parameters in your link</caption>
+<thead><tr><th scope="col">Parameter</th><th scope="col">Value in link</th></tr></thead>
+<tbody id="utb-tbody"></tbody>
+</table>
+</div>
+
+<div id="utb-bulk-out" hidden>
+<label for="utb-bresult">Final links</label>
+<textarea id="utb-bresult" class="utb-mono" readonly rows="6" placeholder="Your links appear here"></textarea>
+<div class="utb-actions">
+<button type="button" class="utb-btn utb-btn-p" id="utb-copyall">Copy all</button>
+<button type="button" class="utb-btn" id="utb-csv">Download CSV</button>
+</div>
+<p class="utb-msg" id="utb-bmsg" aria-live="polite"></p>
+<ul class="utb-list" id="utb-issues"></ul>
+</div>
+
+<ul class="utb-list" id="utb-warn" aria-live="polite"></ul>
+<p class="utb-note">Do not add UTMs to links between pages on your own site. They can distort how visits are attributed. UTM values are visible to anyone who sees the link, so keep personal data out.</p>
+
+<div class="utb-recent" id="utb-recent" hidden>
+<div class="utb-lbl">Recent in this browser</div>
+<div class="utb-chips" id="utb-recent-list"></div>
+<div class="utb-btns" style="margin-top:8px"><button type="button" class="utb-chip" id="utb-recent-clear">Clear recent</button></div>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+var KEY='utb-recent-v1';
+var FIELDS=[
+['source','utm_source'],['medium','utm_medium'],['campaign','utm_campaign'],
+['id','utm_id'],['term','utm_term'],['content','utm_content'],
+['platform','utm_source_platform'],['format','utm_creative_format'],['tactic','utm_marketing_tactic']];
+var KNOWN=FIELDS.map(function(f){return f[1];});
+var REQ=[['source','campaign source'],['medium','campaign medium'],['campaign','campaign name']];
+var EMAIL=/[^\s@]+@[^\s@]+\.[^\s@]+/;
+var mode='single';
+var touched={};
+var timer=null;
+function $(id){return document.getElementById('utb-'+id);}
+
+function enc(s){
+return encodeURIComponent(s).replace(/[!'()*]/g,function(c){return '%'+c.charCodeAt(0).toString(16).toUpperCase();});
+}
+function proc(raw,o){
+var v=raw.trim();
+var parts=v.split(/(\{[A-Za-z0-9_]+\})/);
+return parts.map(function(p,i){
+if(i%2===1){return p;}
+if(o.lower){p=p.toLowerCase();}
+if(o.space==='_'){p=p.replace(/\s+/g,'_');}
+else if(o.space==='-'){p=p.replace(/\s+/g,'-');}
+try{return enc(p);}catch(e){return '';}
+}).join('');
+}
+function decodeSafe(s){try{return decodeURIComponent(s.replace(/\+/g,' '));}catch(e){return s;}}
+
+function parseUrl(raw){
+var s=raw.trim();
+if(!s){return {empty:true};}
+if(/\s/.test(s)){return {error:'The URL contains spaces. Remove them or write them as %20.'};}
+var added=false;
+if(!/^https?:\/\//i.test(s)){
+if(/^[a-z][a-z0-9+.\-]*:\/\//i.test(s)||/^(mailto|tel|javascript|data|file|ftp|sms):/i.test(s)){
+return {error:'Only http and https links work here. Remove the other scheme.'};
+}
+s='https://'+s.replace(/^\/\//,'');
+added=true;
+}
+var hash='',query='';
+var h=s.indexOf('#');
+if(h>=0){hash=s.slice(h);s=s.slice(0,h);}
+var q=s.indexOf('?');
+if(q>=0){query=s.slice(q+1);s=s.slice(0,q);}
+var u;
+try{u=new URL(s);}catch(e){return {error:'That does not look like a web address. Try a format like example.com/page.'};}
+var host=u.hostname;
+if(!(host.indexOf('.')>0||host==='localhost')){return {error:'Add a full domain name, such as example.com.'};}
+if(/^https?:\/\/[^\/]+$/i.test(s)){s+='/';}
+return {base:s,query:query,hash:hash,added:added};
+}
+
+function applyUrl(info,pairs){
+var kept=[],removed=0;
+if(info.query){
+info.query.split('&').forEach(function(pair){
+if(!pair){return;}
+var k=decodeSafe(pair.split('=')[0]).toLowerCase();
+if(KNOWN.indexOf(k)>-1){removed+=1;}else{kept.push(pair);}
+});
+}
+return {url:info.base+'?'+kept.concat(pairs).join('&')+info.hash,removed:removed};
+}
+
+function readVals(){var o={};FIELDS.forEach(function(f){o[f[0]]=$(f[0]).value;});return o;}
+function readOpts(){return {lower:$('lower').checked,space:$('space').value};}
+
+function buildParams(vals,o){
+var pairs=[],rows=[];
+FIELDS.forEach(function(f){
+var raw=vals[f[0]].trim();
+if(!raw){return;}
+var v=proc(raw,o);
+if(!v){return;}
+pairs.push(f[1]+'='+v);
+rows.push([f[1],v]);
+});
+return {pairs:pairs,rows:rows};
+}
+
+function warnList(vals,o,finals,queries,url){
+var w=[];
+FIELDS.forEach(function(f){
+var raw=vals[f[0]].trim();
+if(!raw){return;}
+var n=f[1];
+if(!o.lower&&raw!==raw.toLowerCase()){w.push(['w',n+' has capital letters. Reports treat "Email" and "email" as different values. Turn on lowercase to keep them together.']);}
+if(o.space==='keep'&&/\s/.test(raw)){w.push(['w',n+' has spaces, so they are written as %20. Underscores or hyphens are easier to read and share.']);}
+if(/%[0-9a-f]{2}/i.test(raw)){w.push(['w',n+' already looks encoded. It will be encoded again, so type plain text.']);}
+if(EMAIL.test(raw)){w.push(['w',n+' contains an email address. UTM values are visible in the URL, so remove personal data.']);}
+else if(f[0]!=='id'&&/\+?\d[\d\s().\-]{7,}\d/.test(raw)&&raw.replace(/\D/g,'').length>=9){w.push(['w',n+' looks like a phone number. UTM values are visible in the URL, so remove personal data.']);}
+if(/\{[A-Za-z0-9_]+\}/.test(raw)){w.push(['n',n+' keeps {placeholders} as typed, for ad platform templates.']);}
+});
+queries.forEach(function(q){
+if(EMAIL.test(decodeSafe(q).replace(/%40/gi,'@'))){w.push(['w','The existing query string contains an email address. Remove personal data from the link.']);}
+});
+var rec=load();
+['source','medium','campaign'].forEach(function(k){
+var cur=finals[k];
+if(!cur){return;}
+for(var i=0;i<rec.length;i+=1){
+var r=rec[i][k];
+if(!r){continue;}
+var pr=proc(r,o);
+if(pr!==cur&&pr.toLowerCase()===cur.toLowerCase()){w.push(['w','Your recent links use "'+pr+'" for utm_'+k+', this one uses "'+cur+'". Different casing splits your reports.']);break;}
+}
+});
+if(url&&url.length>2000){w.push(['w','This link is '+url.length+' characters long. Some tools cut very long links.']);}
+var seen={},out=[];
+w.forEach(function(x){if(!seen[x[1]]){seen[x[1]]=1;out.push(x);}});
+return out;
+}
+
+function calc(){
+var vals=readVals(),o=readOpts();
+var missing=[];
+REQ.forEach(function(r){if(!vals[r[0]].trim()||!proc(vals[r[0]],o)){missing.push(r);}});
+var bp=buildParams(vals,o);
+var finals={source:proc(vals.source,o),medium:proc(vals.medium,o),campaign:proc(vals.campaign,o)};
+var c={vals:vals,o:o,missing:missing,params:bp,finals:finals};
+if(mode==='single'){
+var info=parseUrl($('url').value);
+c.info=info;
+c.urlMissing=!!info.empty;
+c.urlError=info.error||'';
+c.ready=!info.empty&&!info.error&&missing.length===0;
+if(!info.empty&&!info.error){
+var a=applyUrl(info,bp.pairs);
+c.url=a.url;c.removed=a.removed;
+}
+c.warns=warnList(vals,o,finals,(info.query?[info.query]:[]),c.url);
+}else{
+var lines=$('bulk').value.split(/\r?\n/);
+var items=[];
+lines.forEach(function(t,i){if(t.trim()){items.push({n:i+1,text:t.trim()});}});
+c.total=items.length;
+c.over=Math.max(0,items.length-50);
+items=items.slice(0,50);
+c.results=[];
+var queries=[];
+items.forEach(function(it){
+var info=parseUrl(it.text);
+var r={n:it.n,input:it.text,notes:[]};
+if(info.error){r.error=info.error;}
+else{
+var a=applyUrl(info,bp.pairs);
+r.url=a.url;
+if(info.added){r.notes.push('added https://');}
+if(a.removed){r.notes.push('replaced '+a.removed+' existing UTM parameter'+(a.removed>1?'s':''));}
+if(info.query){queries.push(info.query);}
+}
+c.results.push(r);
+});
+c.ready=missing.length===0&&c.results.some(function(r){return r.url;});
+c.warns=warnList(vals,o,finals,queries,'');
+}
+return c;
+}
+
+function setText(id,t){var e=$(id);if(e.textContent!==t){e.textContent=t;}}
+function setInvalid(input,on){if(on){input.setAttribute('aria-invalid','true');}else{input.removeAttribute('aria-invalid');}}
+function mk(tag,text,cls){var e=document.createElement(tag);if(text){e.textContent=text;}if(cls){e.className=cls;}return e;}
+
+function render(){
+var c=calc();
+var showUrlErr=mode==='single'&&touched.url&&(c.urlMissing||c.urlError);
+setText('e-url',showUrlErr?(c.urlMissing?'Enter the page address you want to link to.':c.urlError):'');
+setInvalid($('url'),!!showUrlErr);
+setText('n-url',(mode==='single'&&c.info&&c.info.added)?'No scheme found, so https:// was added.':'');
+REQ.forEach(function(r){
+var bad=touched[r[0]]&&c.missing.some(function(m){return m[0]===r[0];});
+setText('e-'+r[0],bad?'Enter a '+r[1]+'.':'');
+setInvalid($(r[0]),!!bad);
+});
+var st;
+if(mode==='single'){
+var need=[];
+if(c.urlMissing||c.urlError){need.push('website URL');}
+c.missing.forEach(function(m){need.push(m[1]);});
+if(c.ready){st='Link ready.'+(c.removed?' Replaced '+c.removed+' existing UTM parameter'+(c.removed>1?'s':'')+'.':'');}
+else if(c.urlError&&need.length===1){st='Fix the website URL to build your link.';}
+else{st='Still needed: '+need.join(', ')+'.';}
+$('result').value=c.ready?c.url:'';
+$('result').rows=c.ready?Math.min(10,Math.max(4,Math.ceil(c.url.length/38))):4;
+$('copy').setAttribute('aria-disabled',c.ready?'false':'true');
+$('open').setAttribute('aria-disabled',c.ready?'false':'true');
+var tb=$('tbody');tb.textContent='';
+if(c.ready){c.params.rows.forEach(function(r){var tr=document.createElement('tr');tr.appendChild(mk('td',r[0]));tr.appendChild(mk('td',r[1]));tb.appendChild(tr);});}
+$('table').hidden=!c.ready;
+}else{
+var ok=c.results.filter(function(r){return r.url;});
+var issues=$('issues');issues.textContent='';
+if(!c.total){st='Paste your URLs, one per line, and fill in the three required parameters.';}
+else if(c.missing.length){st='Still needed: '+c.missing.map(function(m){return m[1];}).join(', ')+'.';}
+else{
+st=ok.length+' of '+c.total+' links ready.';
+if(c.over){st+=' Only the first 50 lines were processed.';}
+c.results.forEach(function(r){
+if(r.error){var li=mk('li','','utb-w');li.appendChild(mk('strong','Line '+r.n+': '));li.appendChild(document.createTextNode(r.error));issues.appendChild(li);}
+else if(r.notes.length){var l2=mk('li','');l2.appendChild(mk('strong','Line '+r.n+': '));l2.appendChild(document.createTextNode(r.notes.join(', ')+'.'));issues.appendChild(l2);}
+});
+}
+$('bresult').value=(c.missing.length?[]:ok.map(function(r){return r.url;})).join('\n');
+var can=!c.missing.length&&ok.length>0;
+$('copyall').setAttribute('aria-disabled',can?'false':'true');
+$('csv').setAttribute('aria-disabled',can?'false':'true');
+c.canBulk=can;
+}
+setText('status',st);
+var wl=$('warn');wl.textContent='';
+c.warns.forEach(function(x){
+var li=mk('li','',x[0]==='w'?'utb-w':'');
+li.appendChild(mk('strong',x[0]==='w'?'Warning: ':'Note: '));
+li.appendChild(document.createTextNode(x[1]));
+wl.appendChild(li);
+});
+return c;
+}
+function schedule(){clearTimeout(timer);timer=setTimeout(render,150);}
+
+function flash(id,msg){
+setText(id,msg);
+clearTimeout(flash['t'+id]);
+flash['t'+id]=setTimeout(function(){setText(id,'');},4000);
+}
+
+function doCopy(text,btn,ta,label,msgId){
+var done=false;
+function ok(){
+btn.textContent='Copied';
+setTimeout(function(){btn.textContent=label;},2000);
+flash(msgId,'Copied to your clipboard.');
+}
+function fallback(){
+try{
+ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+if(document.execCommand&&document.execCommand('copy')){ok();return;}
+}catch(e){}
+flash(msgId,'Copy was blocked. The text is selected, press Ctrl+C or Cmd+C.');
+}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(ok,fallback);
+}else{fallback();}
+done=true;
+return done;
+}
+
+function touchAll(){touched.url=true;REQ.forEach(function(r){touched[r[0]]=true;});}
+function focusFirstInvalid(c){
+if(mode==='single'&&(c.urlMissing||c.urlError)){$('url').focus();return;}
+for(var i=0;i<REQ.length;i+=1){
+if(c.missing.some(function(m){return m[0]===REQ[i][0];})){$(REQ[i][0]).focus();return;}
+}
+if(mode==='bulk'){$('bulk').focus();}
+}
+
+function load(){
+try{
+var r=localStorage.getItem(KEY);
+var a=r?JSON.parse(r):[];
+if(!Array.isArray(a)){return [];}
+return a.filter(function(x){return x&&typeof x.source==='string'&&typeof x.medium==='string'&&typeof x.campaign==='string';}).slice(0,5);
+}catch(e){return [];}
+}
+function store(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
+function saveRecent(vals){
+var entry={};
+FIELDS.forEach(function(f){entry[f[0]]=String(vals[f[0]]||'').slice(0,200);});
+var key=JSON.stringify(entry);
+var a=load().filter(function(x){
+var e2={};FIELDS.forEach(function(f){e2[f[0]]=String(x[f[0]]||'');});
+return JSON.stringify(e2)!==key;
+});
+a.unshift(entry);
+store(a.slice(0,5));
+renderRecent();
+}
+function renderRecent(){
+var a=load();
+var box=$('recent'),list=$('recent-list');
+list.textContent='';
+box.hidden=!a.length;
+a.forEach(function(r){
+var b=mk('button',[r.source,r.medium,r.campaign].join(' / '),'utb-chip');
+b.type='button';
+b.addEventListener('click',function(){
+FIELDS.forEach(function(f){$(f[0]).value=typeof r[f[0]]==='string'?r[f[0]]:'';});
+render();
+flash('pnote','Restored a recent entry.');
+});
+list.appendChild(b);
+});
+}
+
+function csvCell(v){
+v=String(v==null?'':v);
+if(/^[=+\-@\t\r]/.test(v)){v="'"+v;}
+return '"'+v.replace(/"/g,'""')+'"';
+}
+
+function setMode(m){
+mode=m;
+$('m-single').setAttribute('aria-pressed',m==='single'?'true':'false');
+$('m-bulk').setAttribute('aria-pressed',m==='bulk'?'true':'false');
+$('single-in').hidden=m!=='single';
+$('bulk-in').hidden=m!=='bulk';
+$('single-out').hidden=m!=='single';
+$('bulk-out').hidden=m!=='bulk';
+render();
+}
+
+$('m-single').addEventListener('click',function(){setMode('single');});
+$('m-bulk').addEventListener('click',function(){setMode('bulk');});
+
+FIELDS.forEach(function(f){$(f[0]).addEventListener('input',schedule);});
+['source','medium','campaign'].forEach(function(k){$(k).addEventListener('blur',function(){touched[k]=true;render();});});
+$('url').addEventListener('input',schedule);
+$('url').addEventListener('blur',function(){touched.url=true;render();});
+$('bulk').addEventListener('input',schedule);
+$('lower').addEventListener('change',render);
+$('space').addEventListener('change',render);
+
+Array.prototype.forEach.call(document.querySelectorAll('#utb-chips .utb-chip'),function(b){
+b.addEventListener('click',function(){
+$('source').value=b.getAttribute('data-s');
+$('medium').value=b.getAttribute('data-m');
+render();
+flash('pnote','Preset applied: '+b.getAttribute('data-s')+' / '+b.getAttribute('data-m')+'. Now add a campaign name.');
+if(!$('campaign').value.trim()){$('campaign').focus();}
+});
+});
+
+$('copy').addEventListener('click',function(){
+var c=calc();
+if(!c.ready){touchAll();render();focusFirstInvalid(c);return;}
+doCopy(c.url,$('copy'),$('result'),'Copy link','msg');
+saveRecent(c.vals);
+});
+$('open').addEventListener('click',function(){
+var c=calc();
+if(!c.ready){touchAll();render();focusFirstInvalid(c);return;}
+window.open(c.url,'_blank','noopener');
+});
+$('copyall').addEventListener('click',function(){
+var c=calc();
+if(!c.ready){touchAll();render();focusFirstInvalid(c);return;}
+if(!$('bresult').value){return;}
+doCopy($('bresult').value,$('copyall'),$('bresult'),'Copy all','bmsg');
+});
+$('csv').addEventListener('click',function(){
+var c=render();
+if(!c.canBulk){touchAll();render();focusFirstInvalid(c);return;}
+var rows=[['input_url','final_url','status','note']];
+c.results.forEach(function(r){rows.push([r.input,r.url||'',r.url?'ok':'error',r.error||r.notes.join('; ')]);});
+var text='﻿'+rows.map(function(r){return r.map(csvCell).join(',');}).join('\r\n')+'\r\n';
+try{
+var blob=new Blob([text],{type:'text/csv;charset=utf-8'});
+var u=URL.createObjectURL(blob);
+var a=document.createElement('a');
+a.href=u;a.download='utm-links.csv';
+document.body.appendChild(a);a.click();document.body.removeChild(a);
+setTimeout(function(){URL.revokeObjectURL(u);},1500);
+flash('bmsg','CSV downloaded.');
+}catch(e){flash('bmsg','The download was blocked. Use Copy all instead.');}
+});
+
+$('example').addEventListener('click',function(){
+$('url').value='example.com/guide?ref=blog#pricing';
+$('bulk').value='example.com/pricing\nhttps://example.com/blog/post-one?ref=nav\nhttps://example.com/demo#book\nmailto:team@example.com';
+$('source').value='LinkedIn';
+$('medium').value='Social';
+$('campaign').value='Spring Launch';
+$('content').value='Hero Banner';
+['id','term','platform','tactic','format'].forEach(function(k){$(k).value='';});
+$('lower').checked=true;$('space').value='_';
+touched={};
+render();
+flash('pnote','Example filled in.');
+});
+$('clear').addEventListener('click',function(){
+FIELDS.forEach(function(f){$(f[0]).value='';});
+$('url').value='';$('bulk').value='';
+$('lower').checked=true;$('space').value='_';
+touched={};
+setText('msg','');setText('bmsg','');setText('pnote','');
+render();
+$(mode==='single'?'url':'bulk').focus();
+});
+$('recent-clear').addEventListener('click',function(){store([]);renderRecent();render();});
+
+renderRecent();
+render();
+})();
+</script>
+</div>

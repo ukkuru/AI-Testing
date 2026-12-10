@@ -93,7 +93,7 @@
 <div class="mdl-pt" data-t></div>
 <p class="mdl-pd" data-d></p>
 </div>
-<p class="mdl-note">Widths are estimates. They are measured with Arial in your browser: titles at 20px with a limit near 600px, descriptions at 14px with limits near 920px on desktop and 680px on mobile. Google may use other fonts and often rewrites snippets, and it publishes no fixed character limit.</p>
+<p class="mdl-note">Widths are estimates measured with Arial in your browser, titles at 20px and descriptions at 14px. Google may use other fonts, often rewrites snippets and publishes no fixed character limit.</p>
 </div>
 </div>
 
@@ -210,7 +210,6 @@
       $('mdl-desc-msg').textContent+=' '+(mob?'On mobile it may be cut at about '+DESC_MOB+' px.':'It also fits the mobile estimate of '+DESC_MOB+' px.');
     }
     if(note.length) $('mdl-live').textContent=note.join(' ');
-    else if(/^(Counted|Copied|Press|Nothing|Example|Fields)/.test($('mdl-live').textContent)&&!tv&&!dv) $('mdl-live').textContent='';
     $('mdl-empty').style.display=(tv||dv)?'none':'block';
     fillPreview($('mdl-pd'),tv,dv,u.ok?urlRaw:'',DESC_DESK);
     fillPreview($('mdl-pm'),tv,dv,u.ok?urlRaw:'',DESC_MOB);

@@ -1,0 +1,72 @@
+{
+ "slug": "seo-cost-calculator",
+ "breadcrumb": "SEO Cost Calculator",
+ "eyebrow": "Free SEO tool",
+ "h1_html": "SEO Cost Calculator <span>and Return Estimator</span>",
+ "lede": "This free SEO cost calculator turns your own numbers into spend, cost per lead, ROI and a payback month. Compare two setups side by side, such as in house and agency.",
+ "meta_title": "Free SEO Cost Calculator: Spend, ROI and Payback Month",
+ "meta_description": "Free SEO cost calculator. Enter your content, link work and tool costs, add your traffic and conversion rates, and compare two scenarios for ROI and payback.",
+ "focus_keyword": "seo cost calculator",
+ "secondary_keywords": [
+  "seo pricing calculator",
+  "seo calculator"
+ ],
+ "sections": [
+  {
+   "h2": "How to use this SEO cost calculator",
+   "html": "<ol><li>Fill in Scenario A with planned spend: articles, cost per article, technical and link work, and tools.</li><li>Add your own forecast: ramp up months, visits at maturity, and your two conversion rates.</li><li>Enter an average first year customer value and the time horizon.</li><li>Fill in Scenario B, for example an agency against an in house hire.</li><li>Press Copy summary to paste the numbers into a doc.</li></ol>"
+  },
+  {
+   "h2": "How to read the results",
+   "html": "<p>Think of this SEO pricing calculator as arithmetic, not prediction. Spend is the same every month. Visits rise in a straight line until your ramp up month, then stay flat. Return is visits times lead rate times close rate times customer value.</p><p>Payback month is the first month when cumulative return passes cumulative spend. If it says not within the period, try a longer horizon or check your assumptions.</p>"
+  },
+  {
+   "h2": "Tips for a fair comparison",
+   "html": "<ul><li>Replace every example number. The prefilled values are placeholders, not market prices.</li><li>Use rates from your own analytics and CRM where you can. Our <a href=\"https://qualipulse.tech/seo-pricing/\">SEO pricing guide</a> explains what usually drives cost.</li><li>Count staff time in the in house scenario, not just tools.</li><li>Run the SEO cost calculator twice, once with cautious traffic and once with hopeful traffic.</li><li>Use revenue or margin for customer value, but not both in one comparison.</li></ul>"
+  },
+  {
+   "h2": "Why a simple model helps",
+   "html": "<p>A basic SEO calculator gives your team shared assumptions to question. If you sell software, <a href=\"https://qualipulse.tech/seo-for-saas-startups/\">SEO for SaaS startups</a> covers how longer sales cycles change the maths.</p>"
+  }
+ ],
+ "faq": [
+  [
+   "How accurate is this SEO cost calculator?",
+   "It is only as accurate as the numbers you enter. It does arithmetic on your assumptions and knows nothing about your market or rankings. Treat the output as a planning estimate, not a quote or a forecast."
+  ],
+  [
+   "Are the prefilled numbers real SEO prices?",
+   "No. They are placeholders that show how the tool works. Replace them with quotes you have received and your own conversion data."
+  ],
+  [
+   "Why does the payback month say not within the period?",
+   "Cumulative return never passed cumulative spend in your horizon. Costs may be high, traffic may ramp slowly, or conversion rates may be low. Try a longer horizon or change one input at a time."
+  ],
+  [
+   "How do I compare in house and agency?",
+   "Put in house costs in Scenario A, including salary share and tools. Put agency fees in Scenario B. Keep conversion rates equal unless you have a reason to expect a difference."
+  ],
+  [
+   "Does the tool store or send my data?",
+   "No. All calculation happens in your browser and nothing is sent to a server."
+  ]
+ ],
+ "related": [
+  {
+   "slug": "meta-description-length-checker",
+   "label": "Meta description length checker"
+  },
+  {
+   "slug": "faq-schema-generator",
+   "label": "FAQ schema generator"
+  },
+  {
+   "slug": "readability-checker",
+   "label": "Readability checker"
+  },
+  {
+   "slug": "utm-builder",
+   "label": "UTM builder"
+  }
+ ]
+}

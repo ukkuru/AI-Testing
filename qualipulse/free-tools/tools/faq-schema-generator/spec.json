@@ -1,0 +1,72 @@
+{
+ "slug": "faq-schema-generator",
+ "breadcrumb": "FAQ Schema Generator",
+ "eyebrow": "Free SEO tool",
+ "h1_html": "FAQ Schema Generator <span>for JSON-LD Markup</span>",
+ "lede": "Use this free FAQ schema generator to turn your questions and answers into clean JSON-LD. Switch to Article mode when you need article markup instead.",
+ "meta_title": "FAQ Schema Generator: Free JSON-LD and Article Markup",
+ "meta_description": "Free FAQ schema generator. Build valid FAQPage or Article JSON-LD in your browser, then copy it or download a .json file. No sign up needed.",
+ "focus_keyword": "faq schema generator",
+ "secondary_keywords": [
+  "json-ld schema generator",
+  "article schema generator"
+ ],
+ "sections": [
+  {
+   "h2": "How to use this FAQ schema generator",
+   "html": "<ol><li>Pick FAQPage or Article with the tabs. Article mode works as an article schema generator for blog posts and news pages.</li><li>Type your questions and answers, or fill in the article fields. Press Try an example if you want to see it first.</li><li>Fix any message shown beside a field.</li><li>Press Copy and paste the block into your page, or download the .json file.</li></ol>"
+  },
+  {
+   "h2": "How to read the output",
+   "html": "<p>The panel shows a ready to paste script block. Copy gives you that whole block. Download .json saves only the JSON, which suits tag managers and code reviews.</p><p>The tool also parses its own output to confirm it is valid JSON. That is a syntax check, not a ruling from Google. Before you publish, run the result through the Rich Results Test or the Schema Markup Validator.</p>"
+  },
+  {
+   "h2": "Tips and common mistakes",
+   "html": "<ul><li>Only mark up questions and answers that are visible on the page.</li><li>Keep answers as plain text where you can. It is the safest choice.</li><li>Use full URLs with https, and a date format like 2026-03-14.</li><li>Do not duplicate one answer across many pages.</li></ul>"
+  },
+  {
+   "h2": "Where schema fits in your SEO work",
+   "html": "<p>Structured data is one small part of technical SEO. Any good JSON-LD schema generator only writes the markup, so you still need the basics right. Our <a href=\"https://qualipulse.tech/saas-technical-seo-checklist/\">SaaS technical SEO checklist</a> shows where it sits, and <a href=\"https://qualipulse.tech/seo-for-saas-startups/\">SEO for SaaS startups</a> covers the bigger picture.</p>"
+  }
+ ],
+ "faq": [
+  [
+   "Does a FAQ schema generator still help if Google rarely shows FAQ rich results?",
+   "Google now shows FAQ rich results only for a limited set of well known government and health sites. The markup is still valid schema.org, and it can help other search and AI systems read your page. Treat it as a clarity signal, not a promise of rich results."
+  ],
+  [
+   "Where do I paste the JSON-LD?",
+   "Paste the script block into the head or body of the page it describes. Most CMS tools and tag managers have a custom code field for this."
+  ],
+  [
+   "Can I use HTML in my answers?",
+   "Yes, if you type it yourself. The tool keeps it as written and escapes it safely inside the JSON. Plain text is the safest option."
+  ],
+  [
+   "Can one page have both FAQ and Article markup?",
+   "Yes. Build your questions in the FAQ schema generator, switch to the Article tab for the second block, and paste both as separate script blocks."
+  ],
+  [
+   "Is my content stored anywhere?",
+   "No. Everything runs in your browser, and nothing is sent to a server."
+  ]
+ ],
+ "related": [
+  {
+   "slug": "meta-description-length-checker",
+   "label": "Meta description length checker"
+  },
+  {
+   "slug": "seo-cost-calculator",
+   "label": "SEO cost calculator"
+  },
+  {
+   "slug": "utm-builder",
+   "label": "UTM builder"
+  },
+  {
+   "slug": "readability-checker",
+   "label": "Readability checker"
+  }
+ ]
+}

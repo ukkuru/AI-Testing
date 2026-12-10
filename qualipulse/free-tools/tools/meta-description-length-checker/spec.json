@@ -1,0 +1,69 @@
+{
+ "slug": "meta-description-length-checker",
+ "breadcrumb": "Meta Description Length Checker",
+ "eyebrow": "Free SEO tool",
+ "h1_html": "Meta Description Length Checker <span>with SERP Preview</span>",
+ "lede": "Paste your title tag and description into this meta description length checker to see character counts, estimated pixel widths and how they might look in Google on desktop and mobile.",
+ "meta_title": "Meta Description Length Checker and SERP Preview Tool",
+ "meta_description": "Free meta description length checker. Count characters and estimated pixels for titles and descriptions, then see desktop and mobile SERP previews.",
+ "focus_keyword": "meta description length checker",
+ "secondary_keywords": [
+  "meta title length checker",
+  "serp preview tool",
+  "serp preview"
+ ],
+ "sections": [
+  {
+   "h2": "How to use the meta description length checker",
+   "html": "<ol><li>Add your page address if you like.</li><li>Type or paste your title tag. You can paste the whole tag, and the tool reads the text inside it.</li><li>Add your meta description in the second box.</li><li>Watch the counts and badges update as you type, then compare the desktop and mobile previews.</li><li>Press a copy button when you are happy with the wording.</li></ol>"
+  },
+  {
+   "h2": "What the numbers mean",
+   "html": "<p>Each field shows a character count and an estimated pixel width. Google trims results by width, not by characters, so wide letters such as W use more room than narrow ones such as i. That is why this meta title length checker shows both numbers.</p><p>The badge reads Too short, Good length or Too long. Too short means under 30 characters for a title or 70 for a description. Too long means the estimate passes about 600 px for a title, 920 px for a desktop description or 680 px for a mobile description. These limits are approximations, not rules from Google.</p><p>The SERP preview tool adds an ellipsis where the estimate says a result may be cut. Treat it as a guide. Google often rewrites snippets using text from the page, and it sets no fixed character limit. You can read how it builds snippets in the <a href=\"https://developers.google.com/search/docs/appearance/snippet\" rel=\"noopener\" target=\"_blank\">Google Search Central snippet guide</a>.</p>"
+  },
+  {
+   "h2": "Tips for better titles and descriptions",
+   "html": "<ul><li>Put the main topic near the start of the title, so a cut costs you less.</li><li>Write the description as a short promise of what the reader gets, with a reason to click.</li><li>Give every page its own title and description.</li><li>Skip keyword stuffing. Plain wording earns clicks.</li><li>Check the mobile preview too, because it can cut earlier.</li></ul><p>Run every new page through the meta description length checker before you publish. Titles and descriptions are one small part of a <a href=\"https://qualipulse.tech/saas-technical-seo-checklist/\">SaaS technical SEO checklist</a>, and our guide to <a href=\"https://qualipulse.tech/seo-for-saas-startups/\">SEO for SaaS startups</a> shows how they fit a wider plan.</p>"
+  }
+ ],
+ "faq": [
+  [
+   "What does a meta description length checker measure?",
+   "It counts the characters in your text and estimates its width in pixels, because Google cuts snippets by width. Both numbers are estimates, since Google may use different fonts and layouts."
+  ],
+  [
+   "How long should a meta description be?",
+   "Google sets no fixed limit. Many writers aim for about 120 to 160 characters, which usually stays under the roughly 920 px desktop estimate. Mobile results may cut earlier, near 680 px."
+  ],
+  [
+   "How long should a title tag be?",
+   "Around 50 to 60 characters is a common target, or about 600 px. Width matters more than count, so check the pixel estimate as well."
+  ],
+  [
+   "Why does Google show a different snippet from mine?",
+   "Google may rewrite a snippet when other text on your page matches the search better. A well written description still gives it a good option."
+  ],
+  [
+   "Is my text sent anywhere?",
+   "No. This meta description length checker runs in your browser, and nothing is stored or sent to a server."
+  ]
+ ],
+ "related": [
+  {
+   "slug": "faq-schema-generator",
+   "label": "FAQ and Article Schema Generator"
+  },
+  {
+   "slug": "seo-cost-calculator",
+   "label": "SEO Cost Calculator"
+  },
+  {
+   "slug": "readability-checker",
+   "label": "Readability Checker"
+  },
+  {
+   "slug": "utm-builder",
+   "label": "UTM Builder"
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+<div class="card fsg" id="fsg-root">
+<style>
+#fsg-root.card{display:block;padding:clamp(20px,4vw,32px);color:var(--body);font-family:var(--f-body)}
+#fsg-root *{box-sizing:border-box}
+#fsg-root [hidden]{display:none!important}
+#fsg-root .fsg-priv{margin:0 0 16px;font-size:15px;color:var(--muted)}
+#fsg-root .fsg-tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+#fsg-root .fsg-tab{flex:1 1 0;min-height:48px;padding:10px 16px;border:0;border-bottom:3px solid transparent;background:none;font:600 16px var(--f-head);color:var(--muted);cursor:pointer;border-radius:12px 12px 0 0}
+#fsg-root .fsg-tab[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--teal);background:var(--teal-bg)}
+#fsg-root .fsg-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:900px){#fsg-root .fsg-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+#fsg-root .fsg-intro{margin:0 0 16px;font-size:16px;line-height:1.6}
+#fsg-root .fsg-row{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;background:var(--mist)}
+#fsg-root .fsg-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+#fsg-root .fsg-field:last-child{margin-bottom:0}
+#fsg-root label{font-weight:600;color:var(--navy);font-size:15px}
+#fsg-root .fsg-hint{font-size:14px;color:var(--muted);line-height:1.5}
+#fsg-root .fsg-err{font-size:14px;color:var(--rust);font-weight:600;min-height:0}
+#fsg-root input,#fsg-root textarea,#fsg-root select{width:100%;min-height:48px;padding:11px 14px;border:1px solid #7A8899;border-radius:12px;background:#fff;color:var(--navy);font:400 16px/1.4 var(--f-body)}
+#fsg-root textarea{min-height:104px;resize:vertical}
+#fsg-root [aria-invalid="true"]{border-color:var(--rust);border-width:2px}
+#fsg-root :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#fsg-root .fsg-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 14px}
+#fsg-root .fsg-btn{margin-top:0;min-height:48px;padding:11px 22px;font:600 16px var(--f-body);cursor:pointer;border-radius:999px}
+#fsg-root .fsg-btn[disabled]{opacity:.55;cursor:not-allowed}
+#fsg-root .fsg-rm{min-height:48px;margin-top:12px;padding:10px 18px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;font:600 15px var(--f-body);cursor:pointer}
+#fsg-root .fsg-rm[disabled]{opacity:.55;cursor:not-allowed}
+#fsg-root .fsg-bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#fsg-root .fsg-outbox{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}
+#fsg-root .fsg-outtitle{margin:0 0 8px;font:700 18px var(--f-head);color:var(--navy)}
+#fsg-root .fsg-status{margin:0 0 12px;font-size:15px;line-height:1.5}
+#fsg-root .fsg-code{margin:0 0 14px;padding:14px;background:var(--navy);color:#EAF1F8;border-radius:12px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:460px;overflow:auto}
+#fsg-root .fsg-note{margin:16px 0 0;font-size:14px;line-height:1.6;color:var(--body)}
+#fsg-root .fsg-note a{color:var(--teal-ink);text-decoration:underline}
+#fsg-root .fsg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){#fsg-root *{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<p class="fsg-priv">Everything runs in your browser. Nothing is sent to any server.</p>
+<div class="fsg-tabs" role="tablist" aria-label="Schema type">
+<button type="button" class="fsg-tab" role="tab" id="fsg-tab-faq" aria-selected="true" aria-controls="fsg-panel-faq">FAQPage</button>
+<button type="button" class="fsg-tab" role="tab" id="fsg-tab-art" aria-selected="false" aria-controls="fsg-panel-art" tabindex="-1">Article</button>
+</div>
+<div class="fsg-grid">
+<div class="fsg-form">
+<div role="tabpanel" id="fsg-panel-faq" aria-labelledby="fsg-tab-faq">
+<p class="fsg-intro">Add each question with its answer. The JSON-LD updates as you type. Plain text answers are safest, though simple HTML you type is kept as written.</p>
+<div id="fsg-rows"></div>
+<button type="button" class="btn btn-ghost fsg-btn" id="fsg-add">Add question</button>
+<p class="fsg-hint" id="fsg-addhint">Between 1 and 20 questions.</p>
+</div>
+<div role="tabpanel" id="fsg-panel-art" aria-labelledby="fsg-tab-art" hidden>
+<p class="fsg-intro">Fill in the details below. Dates use ISO 8601.</p>
+<div class="fsg-field"><label for="fsg-art-headline">Headline</label><input id="fsg-art-headline" data-k="headline" type="text" autocomplete="off" aria-describedby="fsg-e-headline"><span class="fsg-err" id="fsg-e-headline" aria-live="polite"></span></div>
+<div class="fsg-field"><label for="fsg-art-description">Description</label><textarea id="fsg-art-description" data-k="description" autocomplete="off" aria-describedby="fsg-e-description"></textarea><span class="fsg-err" id="fsg-e-description" aria-live="polite"></span></div>
+<div class="fsg-pair">
+<div class="fsg-field"><label for="fsg-art-authorType">Author type</label><select id="fsg-art-authorType" data-k="authorType"><option value="Person">Person</option><option value="Organization">Organization</option></select></div>
+<div class="fsg-field"><label for="fsg-art-authorName">Author name</label><input id="fsg-art-authorName" data-k="authorName" type="text" autocomplete="off" aria-describedby="fsg-e-authorName"><span class="fsg-err" id="fsg-e-authorName" aria-live="polite"></span></div>
+</div>
+<div class="fsg-field"><label for="fsg-art-authorUrl">Author URL (optional)</label><input id="fsg-art-authorUrl" data-k="authorUrl" type="url" inputmode="url" autocomplete="off" aria-describedby="fsg-e-authorUrl"><span class="fsg-err" id="fsg-e-authorUrl" aria-live="polite"></span></div>
+<div class="fsg-field"><label for="fsg-art-publisherName">Publisher name</label><input id="fsg-art-publisherName" data-k="publisherName" type="text" autocomplete="off" aria-describedby="fsg-e-publisherName"><span class="fsg-err" id="fsg-e-publisherName" aria-live="polite"></span></div>
+<div class="fsg-field"><label for="fsg-art-logoUrl">Logo URL (optional)</label><input id="fsg-art-logoUrl" data-k="logoUrl" type="url" inputmode="url" autocomplete="off" aria-describedby="fsg-e-logoUrl"><span class="fsg-err" id="fsg-e-logoUrl" aria-live="polite"></span></div>
+<div class="fsg-field"><label for="fsg-art-imageUrl">Image URL</label><input id="fsg-art-imageUrl" data-k="imageUrl" type="url" inputmode="url" autocomplete="off" aria-describedby="fsg-e-imageUrl"><span class="fsg-err" id="fsg-e-imageUrl" aria-live="polite"></span></div>
+<div class="fsg-field"><label for="fsg-art-pageUrl">Page URL</label><input id="fsg-art-pageUrl" data-k="pageUrl" type="url" inputmode="url" autocomplete="off" aria-describedby="fsg-e-pageUrl"><span class="fsg-err" id="fsg-e-pageUrl" aria-live="polite"></span></div>
+<div class="fsg-pair">
+<div class="fsg-field"><label for="fsg-art-datePublished">Date published</label><input id="fsg-art-datePublished" data-k="datePublished" type="text" autocomplete="off" spellcheck="false" aria-describedby="fsg-h-date fsg-e-datePublished"><span class="fsg-err" id="fsg-e-datePublished" aria-live="polite"></span></div>
+<div class="fsg-field"><label for="fsg-art-dateModified">Date modified</label><input id="fsg-art-dateModified" data-k="dateModified" type="text" autocomplete="off" spellcheck="false" aria-describedby="fsg-h-date fsg-e-dateModified"><span class="fsg-err" id="fsg-e-dateModified" aria-live="polite"></span></div>
+</div>
+<p class="fsg-hint" id="fsg-h-date">Example: 2026-03-14 or 2026-03-14T09:30:00+00:00</p>
+</div>
+<div class="fsg-bar">
+<button type="button" class="btn btn-ghost fsg-btn" id="fsg-example">Try an example</button>
+<button type="button" class="btn btn-ghost fsg-btn" id="fsg-clear">Clear</button>
+</div>
+</div>
+<div class="fsg-out">
+<div class="fsg-outbox">
+<p class="fsg-outtitle" id="fsg-outlabel">JSON-LD output</p>
+<p class="fsg-status" id="fsg-status" aria-live="polite"></p>
+<pre class="fsg-code" id="fsg-code" tabindex="0" aria-labelledby="fsg-outlabel" hidden></pre>
+<div class="fsg-bar" style="margin-top:0">
+<button type="button" class="btn btn-mint fsg-btn" id="fsg-copy">Copy</button>
+<button type="button" class="btn btn-ghost fsg-btn" id="fsg-dl">Download .json</button>
+</div>
+</div>
+<p class="fsg-note">Good to know: since 2023 Google shows FAQ rich results only for a limited set of well known government and health sites. The markup is still valid schema.org and can help other search and AI systems understand your page. Read the <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" rel="noopener">Google Search Central structured data documentation</a> and the <a href="https://schema.org/FAQPage" rel="noopener">schema.org FAQPage type</a>.</p>
+</div>
+</div>
+<div class="fsg-sr" id="fsg-live" aria-live="polite"></div>
+<script>
+(function(){
+var root=document.getElementById('fsg-root');if(!root)return;
+var $=function(id){return document.getElementById(id);};
+var MAX=20,mode='faq',seq=0,attempted=false,touched={},timer=null;
+var rowsEl=$('fsg-rows'),addBtn=$('fsg-add'),codeEl=$('fsg-code'),statusEl=$('fsg-status'),liveEl=$('fsg-live'),copyBtn=$('fsg-copy');
+var AK=['headline','description','authorType','authorName','authorUrl','publisherName','logoUrl','imageUrl','pageUrl','datePublished','dateModified'];
+function live(m){liveEl.textContent='';setTimeout(function(){liveEl.textContent=m;},30);}
+function rows(){return Array.prototype.slice.call(rowsEl.children);}
+
+/* FAQ rows */
+function makeRow(){
+ var n=++seq,d=document.createElement('div');d.className='fsg-row';d.setAttribute('role','group');
+ d.innerHTML='<div class="fsg-field"><label for="fsg-q-'+n+'" class="fsg-ql"></label><input id="fsg-q-'+n+'" class="fsg-q" type="text" autocomplete="off" aria-describedby="fsg-qe-'+n+'"><span class="fsg-err" id="fsg-qe-'+n+'" aria-live="polite"></span></div>'+
+ '<div class="fsg-field"><label for="fsg-ans-'+n+'" class="fsg-al"></label><textarea id="fsg-ans-'+n+'" class="fsg-a" autocomplete="off" aria-describedby="fsg-ae-'+n+'"></textarea><span class="fsg-err" id="fsg-ae-'+n+'" aria-live="polite"></span></div>'+
+ '<button type="button" class="fsg-rm">Remove</button>';
+ return d;
+}
+function renumber(){
+ var r=rows();
+ r.forEach(function(d,i){
+  var k=i+1;
+  d.setAttribute('aria-label','FAQ item '+k);
+  d.querySelector('.fsg-ql').textContent='Question '+k;
+  d.querySelector('.fsg-al').textContent='Answer '+k;
+  var b=d.querySelector('.fsg-rm');b.setAttribute('aria-label','Remove question '+k);b.disabled=r.length===1;
+ });
+ addBtn.disabled=r.length>=MAX;
+ $('fsg-addhint').textContent=r.length>=MAX?'Maximum of 20 questions reached.':'Between 1 and 20 questions. '+r.length+' added.';
+}
+function addRow(q,a,focus){
+ if(rows().length>=MAX)return null;
+ var d=makeRow();rowsEl.appendChild(d);
+ if(q!=null)d.querySelector('.fsg-q').value=q;
+ if(a!=null)d.querySelector('.fsg-a').value=a;
+ renumber();
+ if(focus){d.querySelector('.fsg-q').focus();live('Question '+rows().length+' added.');}
+ return d;
+}
+function removeRow(d){
+ var r=rows();if(r.length<=1)return;
+ var i=r.indexOf(d);d.remove();renumber();
+ var r2=rows(),t=r2[Math.min(i,r2.length-1)];
+ t.querySelector('.fsg-q').focus();
+ live('Question removed. '+r2.length+' left.');
+ schedule();
+}
+rowsEl.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.fsg-rm');if(b&&!b.disabled)removeRow(b.parentNode);});
+rowsEl.addEventListener('keydown',function(e){
+ if(e.key==='Enter'&&e.target.classList.contains('fsg-q')){e.preventDefault();e.target.parentNode.parentNode.querySelector('.fsg-a').focus();}
+});
+addBtn.addEventListener('click',function(){addRow(null,null,true);schedule();});
+
+/* Validation helpers */
+function urlErr(v,label){
+ var u;
+ if(/\s/.test(v))return label+' cannot contain spaces.';
+ try{u=new URL(v);}catch(e){return label+' must be a full address starting with https:// or http://';}
+ if(u.protocol!=='https:'&&u.protocol!=='http:')return label+' must start with https:// or http://';
+ if(u.hostname.indexOf('.')<1||u.hostname.slice(-1)==='.')return label+' needs a real domain name, such as example.com.';
+ return '';
+}
+function parseDate(v){
+ var m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:\d{2})?)?$/.exec(v);
+ if(!m)return {err:'Use ISO 8601, such as 2026-03-14 or 2026-03-14T09:30:00+00:00.'};
+ var y=+m[1],mo=+m[2],d=+m[3],dt=new Date(Date.UTC(y,mo-1,d));
+ if(mo<1||mo>12||dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)return {err:'That calendar date does not exist.'};
+ if(m[4]!==undefined){
+  if(+m[4]>23||+m[5]>59||(m[6]!==undefined&&+m[6]>59))return {err:'That time is not valid. Use 00:00 to 23:59.'};
+  if(!m[7])return {err:'Add a timezone after the time, such as Z or +00:00.'};
+  if(m[7]!=='Z'&&(+m[7].slice(1,3)>23||+m[7].slice(4,6)>59))return {err:'That timezone offset is not valid.'};
+  var iso=m[1]+'-'+m[2]+'-'+m[3]+'T'+m[4]+':'+m[5]+':'+(m[6]||'00')+m[7];
+  return {ts:Date.parse(iso)};
+ }
+ return {ts:dt.getTime()};
+}
+
+/* Build output per mode */
+function buildFaq(){
+ var errs={},items=[],bad=0,blank=0;
+ rows().forEach(function(d,i){
+  var q=d.querySelector('.fsg-q'),a=d.querySelector('.fsg-a'),qv=q.value.trim(),av=a.value.trim(),n=i+1;
+  if(!qv){errs[q.id]='Enter question '+n+'.';bad++;}
+  if(!av){errs[a.id]='Enter an answer for question '+n+'.';}
+  if(!qv&&!av)blank++;
+  if(qv&&av)items.push({'@type':'Question','name':qv,'acceptedAnswer':{'@type':'Answer','text':av}});
+ });
+ var total=rows().length,ok=Object.keys(errs).length===0;
+ return {errs:errs,obj:ok?{'@context':'https://schema.org','@type':'FAQPage','mainEntity':items}:null,count:items.length,total:total,blank:blank,
+  empty:'Add at least one question and answer to see your JSON-LD here. Try an example to see how it looks.'};
+}
+function buildArt(){
+ var v={},errs={},g=function(k){return $('fsg-art-'+k);},any=false;
+ AK.forEach(function(k){v[k]=g(k).value.trim();if(k!=='authorType'&&v[k])any=true;});
+ function req(k,msg){if(!v[k])errs['fsg-art-'+k]=msg;}
+ req('headline','Enter the headline.');req('description','Enter a short description.');
+ req('authorName','Enter the author name.');req('publisherName','Enter the publisher name.');
+ [['imageUrl','Image URL',1],['pageUrl','Page URL',1],['authorUrl','Author URL',0],['logoUrl','Logo URL',0]].forEach(function(u){
+  var k=u[0];if(!v[k]){if(u[2])errs['fsg-art-'+k]='Enter the '+u[1]+'.';return;}
+  var e=urlErr(v[k],u[1]);if(e)errs['fsg-art-'+k]=e;
+ });
+ var pd=null,md=null;
+ if(!v.datePublished)errs['fsg-art-datePublished']='Enter the publish date.';
+ else{pd=parseDate(v.datePublished);if(pd.err){errs['fsg-art-datePublished']=pd.err;pd=null;}}
+ if(!v.dateModified)errs['fsg-art-dateModified']='Enter the modified date.';
+ else{md=parseDate(v.dateModified);if(md.err){errs['fsg-art-dateModified']=md.err;md=null;}}
+ if(pd&&md&&md.ts<pd.ts)errs['fsg-art-dateModified']='The modified date cannot be earlier than the publish date.';
+ var ok=Object.keys(errs).length===0,obj=null;
+ if(ok){
+  var author={'@type':v.authorType,'name':v.authorName};if(v.authorUrl)author.url=v.authorUrl;
+  var pub={'@type':'Organization','name':v.publisherName};if(v.logoUrl)pub.logo={'@type':'ImageObject','url':v.logoUrl};
+  obj={'@context':'https://schema.org','@type':'Article','mainEntityOfPage':{'@type':'WebPage','@id':v.pageUrl},'headline':v.headline,'description':v.description,
+   'image':[v.imageUrl],'author':author,'publisher':pub,'datePublished':v.datePublished,'dateModified':v.dateModified};
+ }
+ return {errs:errs,obj:obj,count:0,any:any,empty:'Fill in the fields to see your Article JSON-LD here. Try an example to see how it looks.'};
+}
+function safeJson(obj){
+ return JSON.stringify(obj,null,2).replace(/<\//g,'<\\/').replace(/\x3c!--/g,'\x3c\\u0021--').replace(/ /g,'\\u2028').replace(/ /g,'\\u2029');
+}
+
+/* Render */
+var current={obj:null,json:'',script:''};
+function showErrors(errs,ids){
+ ids.forEach(function(id){
+  var el=$(id);if(!el)return;
+  var eid=el.getAttribute('aria-describedby').split(' ').filter(function(s){return /(^|-)(e|qe|ae)-/.test(s);})[0];
+  var span=$(eid),msg=errs[id]&&(attempted||touched[id])?errs[id]:'';
+  if(span)span.textContent=msg;
+  if(msg)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');
+ });
+}
+function update(){
+ var r=mode==='faq'?buildFaq():buildArt();
+ var ids=mode==='faq'?rows().reduce(function(a,d){a.push(d.querySelector('.fsg-q').id,d.querySelector('.fsg-a').id);return a;},[]):AK.filter(function(k){return k!=='authorType';}).map(function(k){return 'fsg-art-'+k;});
+ showErrors(r.errs,ids);
+ current.errs=r.errs;current.ids=ids;
+ var nerr=Object.keys(r.errs).length;
+ if(r.obj){
+  var json=safeJson(r.obj),script='\x3cscript type="application/ld+json">\n'+json+'\n\x3c/script>',good=false;
+  try{good=JSON.stringify(JSON.parse(json))===JSON.stringify(r.obj);}catch(e){good=false;}
+  if(good){
+   current.obj=r.obj;current.json=json;current.script=script;
+   codeEl.textContent=script;codeEl.hidden=false;
+   statusEl.textContent='Ready. '+(mode==='faq'?r.count+(r.count===1?' question':' questions')+' included. ':'')+'The output parses as valid JSON.';
+   return;
+  }
+ }
+ current.obj=null;codeEl.hidden=true;codeEl.textContent='';
+ var empty=mode==='faq'?(r.blank===r.total&&!attempted&&!Object.keys(touched).length):(!r.any&&!attempted);
+ statusEl.textContent=empty?r.empty:nerr+(nerr===1?' field needs':' fields need')+' attention before the JSON-LD can be generated.';
+}
+function schedule(){clearTimeout(timer);timer=setTimeout(update,150);}
+root.addEventListener('input',function(e){if(e.target.id&&e.target.matches('input,textarea,select'))schedule();});
+root.addEventListener('focusout',function(e){var t=e.target;if(t.id&&t.matches&&t.matches('input,textarea')){touched[t.id]=true;update();}});
+root.addEventListener('change',function(e){if(e.target.tagName==='SELECT')schedule();});
+
+/* Actions */
+function blockedByErrors(){
+ if(current.obj)return false;
+ attempted=true;update();
+ var first=(current.ids||[]).filter(function(id){return current.errs[id];})[0];
+ if(first)$(first).focus();
+ live('Fix the highlighted fields first.');
+ return true;
+}
+function selectCode(){
+ try{var rg=document.createRange();rg.selectNodeContents(codeEl);var s=window.getSelection();s.removeAllRanges();s.addRange(rg);}catch(e){}
+}
+function flash(m){
+ copyBtn.textContent=m==='Copied'?'Copied':'Copy';live(m);
+ statusEl.textContent=m==='Copied'?'Copied to your clipboard.':m;
+ setTimeout(function(){copyBtn.textContent='Copy';if(current.obj)update();},2200);
+}
+copyBtn.addEventListener('click',function(){
+ if(blockedByErrors())return;
+ var text=current.script;
+ function fallback(){
+  selectCode();
+  var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  flash(ok?'Copied':'Copy was blocked. The text is selected, press Ctrl+C or Cmd+C.');
+ }
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){flash('Copied');},fallback);}
+  else fallback();
+ }catch(e){fallback();}
+});
+$('fsg-dl').addEventListener('click',function(){
+ if(blockedByErrors())return;
+ try{
+  var blob=new Blob([current.json+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=mode==='faq'?'faq-schema.json':'article-schema.json';document.body.appendChild(a);a.click();
+  setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},400);
+  live('Download started.');
+ }catch(e){statusEl.textContent='Download is blocked in this browser. Use Copy instead.';}
+});
+function resetState(){attempted=false;touched={};}
+function clearAll(){
+ resetState();
+ if(mode==='faq'){rowsEl.innerHTML='';addRow(null,null,false);}
+ else{AK.forEach(function(k){var el=$('fsg-art-'+k);el.value=k==='authorType'?'Person':'';});}
+ update();live('Cleared.');
+}
+$('fsg-clear').addEventListener('click',clearAll);
+$('fsg-example').addEventListener('click',function(){
+ resetState();
+ if(mode==='faq'){
+  rowsEl.innerHTML='';
+  [['What is technical SEO?','Technical SEO is the work that helps search engines crawl, render and index your site. It covers site speed, structure, redirects and structured data.'],
+   ['How long does an SEO audit take?','A focused audit of a small site often takes a few days. Larger sites with many templates take longer.'],
+   ['Do I need a developer to add schema markup?','Not always. You can paste a JSON-LD block into most page editors or tag managers without changing your design.']
+  ].forEach(function(p){addRow(p[0],p[1],false);});
+ }else{
+  var ex={headline:'How to Run a Technical SEO Audit for a SaaS Site',description:'A step by step guide to crawling your site, fixing indexing problems and tracking the results.',authorType:'Person',authorName:'Alex Morgan',authorUrl:'https://example.com/authors/alex-morgan',publisherName:'Example Co',logoUrl:'https://example.com/images/logo.png',imageUrl:'https://example.com/images/technical-seo-audit.jpg',pageUrl:'https://example.com/blog/technical-seo-audit',datePublished:'2026-03-14',dateModified:'2026-04-02T09:30:00+00:00'};
+  AK.forEach(function(k){$('fsg-art-'+k).value=ex[k];});
+ }
+ update();live('Example loaded.');
+});
+
+/* Tabs */
+var tabs=[$('fsg-tab-faq'),$('fsg-tab-art')],panels=[$('fsg-panel-faq'),$('fsg-panel-art')];
+function setMode(i,focus){
+ mode=i===0?'faq':'art';
+ tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false');t.tabIndex=j===i?0:-1;panels[j].hidden=j!==i;});
+ if(focus)tabs[i].focus();
+ update();
+}
+tabs.forEach(function(t,i){
+ t.addEventListener('click',function(){setMode(i,false);});
+ t.addEventListener('keydown',function(e){
+  var n=null;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%2;
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i+1)%2;
+  else if(e.key==='Home')n=0;else if(e.key==='End')n=1;
+  if(n!==null){e.preventDefault();setMode(n,true);}
+ });
+});
+addRow(null,null,false);update();
+})();
+</script>
+</div>

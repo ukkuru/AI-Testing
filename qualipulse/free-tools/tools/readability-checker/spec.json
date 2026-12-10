@@ -1,0 +1,71 @@
+{
+ "slug": "readability-checker",
+ "breadcrumb": "Readability Checker",
+ "eyebrow": "Free SEO tool",
+ "h1_html": "Readability Checker <span>and Keyword Density Tool</span>",
+ "lede": "Paste your draft into this free readability checker to see word count, reading time, Flesch scores, long sentences and your most used phrases. It works in your browser as you type.",
+ "meta_title": "Readability Checker and Keyword Density Tool | QualiPulse",
+ "meta_description": "Free readability checker with Flesch scores, reading time, long sentence flags, passive voice estimate and a keyword density checker. Runs in your browser.",
+ "focus_keyword": "readability checker",
+ "secondary_keywords": [
+  "keyword density checker"
+ ],
+ "sections": [
+  {
+   "h2": "How to use the readability checker",
+   "html": "<ol><li>Paste your text into the box, or press Try an example.</li><li>Watch the numbers update as you type.</li><li>Scroll down to find long sentences. They are marked inside your text.</li><li>Optional: type a target keyword to see how often it appears.</li><li>Press Copy report to save the results.</li></ol>"
+  },
+  {
+   "h2": "What the readability checker numbers mean",
+   "html": "<p>Flesch Reading Ease runs from 0 to 100. Higher is easier. A score near 60 to 70 reads as plain English for most adults. Flesch Kincaid grade level gives a rough school grade. Short sentences and short words push both scores the right way.</p><p>These scores are for English only. The syllable count is a rule of thumb, so treat results as a guide. Reading time assumes 200 words per minute.</p><p>The passive voice figure is a rough estimate. It looks for a form of be plus a past participle, and it will miss some cases.</p>"
+  },
+  {
+   "h2": "Keyword density, without the myths",
+   "html": "<p>This page also works as a keyword density checker. Density is a phrase count divided by total words. It is a rough sanity check, not a ranking factor, and there is no magic percentage. If the text reads naturally, you are in good shape. Our <a href=\"https://qualipulse.tech/ai-seo-services/\">AI SEO services</a> page explains how we approach content for search and AI answers.</p>"
+  },
+  {
+   "h2": "Tips for clearer writing",
+   "html": "<ul><li>Aim for sentences under 25 words. Split the long ones.</li><li>Prefer short, common words.</li><li>Use active verbs. Say who did what.</li><li>Read the page aloud before you publish.</li></ul><p>Run each draft through a readability checker before it goes live. Clear writing helps readers first, and it helps SaaS pages convert. See our <a href=\"https://qualipulse.tech/seo-for-saas-startups/\">SEO for SaaS startups</a> guide for more.</p>"
+  }
+ ],
+ "faq": [
+  [
+   "What is a good Flesch Reading Ease score?",
+   "For general web content, 60 to 70 is a sensible target. Technical or legal pages can score lower and still work for their readers."
+  ],
+  [
+   "Is this readability checker accurate?",
+   "It applies the standard Flesch formulas, but the syllable count is an approximation. Expect small differences from other tools. Watch the trend as you edit."
+  ],
+  [
+   "What keyword density should I aim for?",
+   "There is no required percentage. Google does not publish one. Use density only to catch obvious repetition, and write for the reader first."
+  ],
+  [
+   "Does it work for languages other than English?",
+   "Word and sentence counts work for most languages. The Flesch scores and passive voice estimate are built for English, so ignore them elsewhere."
+  ],
+  [
+   "Is my text stored or sent anywhere?",
+   "No. Everything runs in your browser and nothing is sent to any server."
+  ]
+ ],
+ "related": [
+  {
+   "slug": "meta-description-length-checker",
+   "label": "Meta Description Length Checker"
+  },
+  {
+   "slug": "faq-schema-generator",
+   "label": "FAQ Schema Generator"
+  },
+  {
+   "slug": "seo-cost-calculator",
+   "label": "SEO Cost Calculator"
+  },
+  {
+   "slug": "utm-builder",
+   "label": "UTM Builder"
+  }
+ ]
+}
