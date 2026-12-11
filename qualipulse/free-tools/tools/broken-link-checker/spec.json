@@ -1,0 +1,72 @@
+{
+ "slug": "broken-link-checker",
+ "breadcrumb": "Broken Link Checker",
+ "eyebrow": "Free SEO tool",
+ "h1_html": "Broken Link Checker <span>for WordPress Sites</span>",
+ "lede": "Paste a page address and this free broken link checker for WordPress sites tests every link on it. You see which links work, which redirect and which are dead, with a fix for each.",
+ "meta_title": "Broken Link Checker for WordPress Sites: Free and Fast",
+ "meta_description": "Free broken link checker for WordPress sites. Test the links on any page, spot 404 errors and redirects, then copy the list or download a CSV. No sign up.",
+ "focus_keyword": "broken link checker",
+ "secondary_keywords": [
+  "wordpress broken link checker plugin",
+  "find broken links"
+ ],
+ "sections": [
+  {
+   "h2": "How to use this broken link checker",
+   "html": "<ol><li>Enter the full address of one page. A sample is filled in.</li><li>Choose all, internal or external links. Add image links if you want them tested.</li><li>Press the check button. A progress bar follows each batch of 20 links, and you can cancel.</li><li>Filter to Broken, fix each link, then copy the list or download the CSV.</li></ol>"
+  },
+  {
+   "h2": "How to read the results",
+   "html": "<p>Every row has a status code and a plain label, so colour is never the only clue.</p><ul><li><strong>2xx:</strong> the link works.</li><li><strong>3xx:</strong> it works but points to an old address. Update it.</li><li><strong>404 and 410:</strong> the page is gone. Fix or remove the link.</li><li><strong>403, 429 and 999:</strong> often a site blocking automated checks. Open the link in a browser first.</li><li><strong>5xx or could not connect:</strong> the other site had a problem. Retry later.</li></ul>"
+  },
+  {
+   "h2": "This tool vs a WordPress broken link checker plugin",
+   "html": "<p>A plugin scans your whole site on a schedule and keeps a running list. It also runs on your own server, so it uses your hosting resources. This tool checks one page at a time, installs nothing and works on any public site. Use it after an edit, launch or migration. Choose a plugin for constant monitoring.</p>"
+  },
+  {
+   "h2": "Tips and common mistakes",
+   "html": "<ul><li>Start with your home page, pricing page and best posts.</li><li>Fix redirects on internal links too. They add a hop for no reason.</li><li>Do not delete a 403 or 429 link before you open it.</li><li>Check menus and widgets. One dead link there repeats on every page.</li></ul><p>Links are one small part of a <a href=\"https://qualipulse.tech/saas-technical-seo-checklist/\">SaaS technical SEO checklist</a>.</p>"
+  }
+ ],
+ "faq": [
+  [
+   "Does this broken link checker crawl my whole WordPress site?",
+   "No. It tests the links on the one page you enter, up to 60 unique links per run. To cover more of your site, run it on each important page."
+  ],
+  [
+   "How can I find broken links on my own site?",
+   "Run the tool on your key pages, then fix everything under the Broken filter. Start with the home page and top posts, since those get the most visits."
+  ],
+  [
+   "Why does a link show 403 or 429 when it works in my browser?",
+   "Some sites refuse automated checks. The link is probably fine, so open it yourself before you change it."
+  ],
+  [
+   "Does this broken link checker store my page address?",
+   "The address is sent to QualiPulse's server so it can fetch the page. Nothing is stored and your results are not saved."
+  ],
+  [
+   "Should I fix redirects?",
+   "Yes, where you can. For a 301, link straight to the new address. Our <a href=\"https://qualipulse.tech/seo-for-saas-startups/\">SEO for SaaS startups</a> guide shows where this fits."
+  ]
+ ],
+ "related": [
+  {
+   "slug": "redirect-checker",
+   "label": "Redirect Checker"
+  },
+  {
+   "slug": "robots-txt-tester",
+   "label": "Robots.txt Tester"
+  },
+  {
+   "slug": "meta-description-length-checker",
+   "label": "Meta Description Length Checker"
+  },
+  {
+   "slug": "faq-schema-generator",
+   "label": "FAQ Schema Generator"
+  }
+ ]
+}

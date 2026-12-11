@@ -1,0 +1,42 @@
+{
+ "slug": "redirect-checker",
+ "breadcrumb": "Redirect Checker",
+ "eyebrow": "Free SEO tool",
+ "h1_html": "Redirect Checker <span>for 301, 302 and Redirect Chains</span>",
+ "lede": "Use this free redirect checker to follow a link hop by hop. See every 301 and 302, the status code at each step, and the page where it finally lands.",
+ "meta_title": "Redirect Checker: Trace 301, 302 and Redirect Chains",
+ "meta_description": "Free redirect checker. Trace any URL hop by hop, see each 301 or 302 status code, spot loops and long chains, and get a plain English verdict. No sign up.",
+ "focus_keyword": "redirect checker",
+ "secondary_keywords": ["301 redirect checker", "http status code checker", "redirect chain"],
+ "sections": [
+  {
+   "h2": "How to use this redirect checker",
+   "html": "<ol><li>Paste the address into the box. A bare domain is fine.</li><li>Choose Desktop or Mobile.</li><li>Press Check redirects, or hit Enter.</li><li>Read the verdict first, then the steps below it.</li></ol>"
+  },
+  {
+   "h2": "How to read the results",
+   "html": "<p>The top card gives a verdict. Good means no redirect or one permanent hop. Okay means it works but deserves a look. Needs work means a loop, a long redirect chain, an error at the end, or a temporary redirect that seems permanent.</p><p>Each step shows its status code, the address and the response time. Times come from our server, so treat them as a guide. It works as a 301 redirect checker and an HTTP status code checker in one view.</p>"
+  },
+  {
+   "h2": "What status codes mean",
+   "html": "<table class=\"rdc-ref\"><thead><tr><th scope=\"col\">Code</th><th scope=\"col\">Meaning</th></tr></thead><tbody><tr><td>301</td><td>Moved permanently. Use it for lasting moves.</td></tr><tr><td>302</td><td>Found. A temporary move.</td></tr><tr><td>303</td><td>See other. Sends a form post to a result page.</td></tr><tr><td>307</td><td>Temporary redirect that keeps the request method.</td></tr><tr><td>308</td><td>Permanent redirect that keeps the request method.</td></tr><tr><td>404</td><td>Not found. The page is missing.</td></tr><tr><td>410</td><td>Gone on purpose.</td></tr><tr><td>500</td><td>Server error. The site failed.</td></tr><tr><td>503</td><td>Service unavailable, often a short outage.</td></tr></tbody></table>"
+  },
+  {
+   "h2": "Tips and common mistakes",
+   "html": "<ul><li>Redirect old pages straight to the final address. Googlebot can follow up to 10 hops, but <a href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\" rel=\"noopener\">Google advises against chaining</a>.</li><li>Use 301 for permanent moves. A 302 can leave the old address in search results.</li><li>Update internal links so they skip the hop.</li><li>Test Mobile too. Some sites redirect phones elsewhere.</li><li>Run this after a migration. Our <a href=\"https://qualipulse.tech/saas-technical-seo-checklist/\">SaaS technical SEO checklist</a> lists what else to verify.</li></ul>"
+  }
+ ],
+ "faq": [
+  ["What is a redirect checker?", "It follows a web address and reports every redirect on the way to the final page. You see each status code, the address at each step and how long it took."],
+  ["How many redirects are too many?", "Aim for one. Googlebot follows up to 10 hops, but each extra hop slows visitors and adds risk, so a redirect chain of more than two is worth fixing."],
+  ["Should I use a 301 or a 302?", "Use a 301 or 308 when a page has moved for good, and a 302 or 307 when the move is temporary. A temporary code on a lasting move can confuse search engines."],
+  ["Does this tool store the addresses I enter?", "No. Your address is sent to QualiPulse's server so it can fetch the page, then it is forgotten. Results are not saved. Each visitor gets 60 checks an hour."],
+  ["Why does a page work in my browser but fail here?", "Some sites block automated requests, or only redirect certain visitors. Try Mobile as well. For help with a tricky case, see our <a href=\"https://qualipulse.tech/seo-pricing/\">SEO services pricing</a>."]
+ ],
+ "related": [
+  {"slug": "broken-link-checker", "label": "Broken Link Checker"},
+  {"slug": "robots-txt-tester", "label": "Robots.txt Tester"},
+  {"slug": "meta-description-length-checker", "label": "Meta Description Length Checker"},
+  {"slug": "utm-builder", "label": "UTM Builder"}
+ ]
+}

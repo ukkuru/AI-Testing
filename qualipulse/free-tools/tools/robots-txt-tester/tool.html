@@ -1,0 +1,703 @@
+<div class="card rtt-card" id="rtt-root">
+<style>
+.rtt-card{padding:clamp(18px,4vw,32px);color:var(--body);font-family:var(--f-body)}
+.rtt-card *{box-sizing:border-box}
+.rtt-note{font-size:14px;color:var(--muted);margin:0 0 16px;line-height:1.5}
+.rtt-card button{font:inherit;cursor:pointer;min-height:48px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:600}
+.rtt-card button:hover{border-color:var(--teal)}
+.rtt-card button.rtt-primary{background:var(--mint);border-color:var(--mint);color:var(--navy);font-weight:700}
+.rtt-card button[disabled]{opacity:.6;cursor:not-allowed}
+.rtt-card :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.rtt-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.rtt-card .rtt-tabs button[role=tab]{border-radius:14px;border:1.5px solid #8896A6;padding:10px 16px;font-size:15px;line-height:1.25}
+.rtt-card .rtt-tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.rtt-panel[hidden]{display:none}
+.rtt-f{min-width:0;margin:0 0 16px}
+.rtt-f label.rtt-l{display:block;font-weight:700;color:var(--navy);font-size:15px;margin-bottom:4px}
+.rtt-f input[type=text],.rtt-oth input,.rtt-card textarea{width:100%;min-height:48px;border:1px solid #8896A6;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;color:var(--navy)}
+.rtt-card textarea{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;min-height:180px;resize:vertical}
+.rtt-f input[aria-invalid="true"]{border-color:var(--rust);border-width:2px}
+.rtt-h{font-size:13px;color:var(--muted);margin:3px 0 0;line-height:1.4}
+.rtt-e{font-size:13px;color:var(--rust);font-weight:600;margin:4px 0 0}
+.rtt-e:empty{display:none}
+.rtt-q{margin:0 0 16px;padding:0;border:0;min-width:0}
+.rtt-q legend{font-weight:700;color:var(--navy);font-size:15px;padding:0;margin-bottom:6px}
+.rtt-seg{display:flex;flex-wrap:wrap;gap:8px}
+.rtt-seg label{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:8px 16px;border:1.5px solid #8896A6;border-radius:14px;background:#fff;color:var(--navy);font-weight:600;font-size:15px;cursor:pointer;line-height:1.25}
+.rtt-seg input[type=radio]{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.rtt-seg label:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+.rtt-seg label:has(input:focus-visible){outline:2px solid var(--teal);outline-offset:2px}
+.rtt-seg label:hover{border-color:var(--teal)}
+.rtt-oth{margin-top:10px;max-width:380px}
+.rtt-oth[hidden]{display:none}
+.rtt-oth label{display:block;font-weight:600;color:var(--navy);font-size:14px;margin-bottom:4px}
+.rtt-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 0}
+.rtt-status{margin:12px 0 0;font-size:15px;font-weight:600;color:var(--navy);min-height:22px}
+.rtt-res{margin-top:20px}
+.rtt-res h3{font-family:var(--f-head);color:var(--navy);font-size:19px;margin:22px 0 8px}
+.rtt-empty{background:var(--teal-bg);border-radius:14px;padding:16px;color:var(--navy);line-height:1.5}
+.rtt-verdict{display:flex;gap:14px;align-items:flex-start;border-radius:16px;padding:16px;border:2px solid var(--line)}
+.rtt-verdict.rtt-ok{background:#EAF6EF;border-color:var(--pass)}
+.rtt-verdict.rtt-bad{background:#FBEDE6;border-color:var(--rust)}
+.rtt-verdict.rtt-mid{background:#FFF7E0;border-color:#8A6100}
+.rtt-ic{flex:0 0 40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#fff;background:var(--navy)}
+.rtt-ok .rtt-ic{background:var(--pass)}
+.rtt-bad .rtt-ic{background:var(--rust)}
+.rtt-mid .rtt-ic{background:#8A6100}
+.rtt-verdict strong{display:block;font-family:var(--f-head);font-size:20px;color:var(--navy)}
+.rtt-verdict p{margin:6px 0 0;color:var(--navy);line-height:1.5;overflow-wrap:anywhere}
+.rtt-kv{display:grid;grid-template-columns:1fr;gap:4px 14px;margin:0;font-size:14px}
+@media(min-width:560px){.rtt-kv{grid-template-columns:150px 1fr}}
+.rtt-kv dt{font-weight:700;color:var(--navy)}
+.rtt-kv dd{margin:0;overflow-wrap:anywhere}
+.rtt-grp{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;background:#fff}
+.rtt-grp.rtt-used{border-color:var(--teal);background:var(--teal-bg)}
+.rtt-grp h4{margin:0 0 6px;font-size:15px;color:var(--navy);overflow-wrap:anywhere}
+.rtt-badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;background:var(--navy);color:#fff;white-space:nowrap}
+.rtt-badge.rtt-b2{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.rtt-badge.rtt-bw{background:var(--pass)}
+.rtt-badge.rtt-bl{background:var(--rust)}
+.rtt-rules{list-style:none;margin:0;padding:0;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.rtt-rules li{padding:4px 6px;border-radius:8px;overflow-wrap:anywhere}
+.rtt-rules li.rtt-win{background:#FFE9A8;color:#2B2100;outline:2px solid #8A6100}
+.rtt-rules li.rtt-hit{background:#fff;outline:1px dashed #8896A6}
+.rtt-ln{color:var(--muted);margin-right:8px}
+.rtt-issues{list-style:none;margin:0;padding:0}
+.rtt-issues li{padding:8px 10px;border-left:4px solid var(--line);background:var(--mist);border-radius:8px;margin:0 0 8px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.rtt-issues li.rtt-err{border-left-color:var(--rust)}
+.rtt-issues li.rtt-wrn{border-left-color:#8A6100}
+.rtt-issues li.rtt-inf{border-left-color:var(--teal)}
+.rtt-issues b{color:var(--navy)}
+.rtt-issues code,.rtt-sm code{font:12px ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
+.rtt-tw{overflow-x:auto}
+.rtt-t{width:100%;border-collapse:collapse;font-size:14px}
+.rtt-t th,.rtt-t td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.rtt-t thead th{background:var(--mist);color:var(--navy)}
+.rtt-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.rtt-chips button{min-height:44px;font-size:14px;padding:8px 14px;overflow-wrap:anywhere;text-align:left;border-radius:14px}
+.rtt-sm{display:flex;flex-direction:column;gap:8px;margin:0 0 8px}
+.rtt-sm div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.rtt-sm span{overflow-wrap:anywhere;min-width:0;flex:1 1 220px;font-size:14px}
+.rtt-fallback{margin-top:10px}
+.rtt-fallback[hidden]{display:none}
+.rtt-fallback textarea{min-height:90px}
+.rtt-prog{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:8px}
+.rtt-prog i{display:block;height:100%;width:40%;background:var(--teal);animation:rtt-slide 1.1s ease-in-out infinite alternate}
+@keyframes rtt-slide{from{margin-left:0}to{margin-left:60%}}
+.rtt-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){.rtt-card *{transition:none!important;animation:none!important}}
+</style>
+<p class="rtt-note" id="rtt-priv">The address you enter is sent to QualiPulse's server so it can fetch the robots.txt file or sitemap. Nothing is stored and results are not saved. Matching and checks run in your browser. Each fetch uses one of 60 server calls per hour. Public http or https addresses on ports 80 and 443 only.</p>
+
+<div class="rtt-tabs" role="tablist" aria-label="Robots.txt and sitemap tools">
+<button type="button" role="tab" id="rtt-tab1" aria-selected="true" aria-controls="rtt-p1" tabindex="0">Test a URL against robots.txt</button>
+<button type="button" role="tab" id="rtt-tab2" aria-selected="false" aria-controls="rtt-p2" tabindex="-1">Validate a sitemap</button>
+</div>
+
+<div class="rtt-panel" id="rtt-p1" role="tabpanel" aria-labelledby="rtt-tab1">
+<div class="rtt-f"><label class="rtt-l" for="rtt-url">Website or page address</label>
+<input type="text" id="rtt-url" value="https://www.example.com/blog/post" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="rtt-url-h rtt-url-e">
+<p class="rtt-h" id="rtt-url-h">We read robots.txt from the site root and test the path and query of this page.</p><p class="rtt-e" id="rtt-url-e" role="alert"></p></div>
+<fieldset class="rtt-q"><legend>Which crawler should we test?</legend>
+<div class="rtt-seg"><label><input type="radio" name="rtt-ua" value="googlebot" checked>Googlebot</label><label><input type="radio" name="rtt-ua" value="bingbot">Bingbot</label><label><input type="radio" name="rtt-ua" value="*">Any crawler (*)</label><label><input type="radio" name="rtt-ua" value="other">Other</label></div>
+<div class="rtt-oth" id="rtt-ua-oth" hidden><label for="rtt-ua-n">Crawler name</label><input type="text" id="rtt-ua-n" autocomplete="off" spellcheck="false" aria-describedby="rtt-ua-e"><p class="rtt-h">The name used in User-agent lines, such as Googlebot-Image.</p><p class="rtt-e" id="rtt-ua-e" role="alert"></p></div></fieldset>
+<div class="rtt-btns"><button type="button" class="rtt-primary" id="rtt-go1">Fetch and test robots.txt</button><button type="button" id="rtt-cancel1" hidden>Cancel</button><button type="button" id="rtt-reset1">Reset to starting choices</button></div>
+<div class="rtt-status" id="rtt-st1" aria-live="polite"></div>
+<div class="rtt-res" id="rtt-r1" aria-live="polite"><div class="rtt-empty">Press Fetch and test robots.txt. We load the file, pick the group for your crawler, and show whether the page is allowed, with the rule that decided it. You can then edit the rules and retest without another fetch.</div></div>
+</div>
+
+<div class="rtt-panel" id="rtt-p2" role="tabpanel" aria-labelledby="rtt-tab2" hidden>
+<div class="rtt-f"><label class="rtt-l" for="rtt-sm">Sitemap address</label>
+<input type="text" id="rtt-sm" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="rtt-sm-h rtt-sm-e">
+<p class="rtt-h" id="rtt-sm-h">Filled from the first Sitemap line in robots.txt, or the site root plus /sitemap.xml. Edit it freely.</p><p class="rtt-e" id="rtt-sm-e" role="alert"></p></div>
+<div class="rtt-btns"><button type="button" class="rtt-primary" id="rtt-go2">Fetch and validate sitemap</button><button type="button" id="rtt-cancel2" hidden>Cancel</button><button type="button" id="rtt-reset2">Reset to starting choices</button></div>
+<div class="rtt-status" id="rtt-st2" aria-live="polite"></div>
+<div class="rtt-res" id="rtt-r2" aria-live="polite"><div class="rtt-empty">Press Fetch and validate sitemap. We check the XML, namespace, URLs, dates, priorities and size limits, and we list any child sitemaps if it is an index.</div></div>
+</div>
+<div class="rtt-fallback" id="rtt-fb" hidden><label class="rtt-l" for="rtt-fbt">Copy blocked by the browser. The text is selected, press Ctrl or Cmd plus C.</label><textarea id="rtt-fbt" readonly></textarea></div>
+</div>
+<script>
+(function(){
+'use strict';
+var API='https://qualipulse.tech/wp-json/qpc/v1/';
+var SM_NS='http://www.sitemaps.org/schemas/sitemap/0.9';
+var GOOGLE_LIMIT=500*1024;
+var DEFAULT_URL='https://www.example.com/blog/post';
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function plural(n,w){return n+' '+w+(n===1?'':'s');}
+
+/* ---------- network layer (the only place that calls fetch) ---------- */
+function ApiError(msg,status,cancelled){this.message=msg;this.status=status||0;this.cancelled=!!cancelled;}
+function api(endpoint,payload,signal){
+  var opts={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)};
+  if(signal){opts.signal=signal;}
+  var p;
+  try{p=fetch(API+endpoint,opts);}catch(e){return Promise.reject(new ApiError('This browser could not start the request.'));}
+  return p.then(function(res){
+    return res.text().then(function(txt){
+      var data=null;
+      try{data=JSON.parse(txt);}catch(e){data=null;}
+      if(data===null||typeof data!=='object'){
+        throw new ApiError('The server sent a reply this tool could not read. Please try again in a moment.',res.status);
+      }
+      if(!res.ok){
+        var m=(typeof data.message==='string'&&data.message)?data.message:'The server could not complete the request.';
+        if(res.status===429){m+=' This is the hourly limit of 60 server calls. Nothing is wrong with your site. Wait a while, then try again.';}
+        throw new ApiError(m,res.status);
+      }
+      return data;
+    });
+  },function(err){
+    if(err&&err.name==='AbortError'){throw new ApiError('Cancelled.',0,true);}
+    throw new ApiError('Could not reach the QualiPulse server. Check that you are online and that no blocker is stopping the request, then try again.');
+  });
+}
+
+/* ---------- robots.txt parsing and matching ---------- */
+function uaToken(v){
+  v=String(v||'').trim().toLowerCase();
+  if(v==='*'){return '*';}
+  var m=v.match(/^[a-z0-9_-]+/);
+  return m?m[0]:v;
+}
+function parseRobots(text){
+  var lines=String(text).replace(/^﻿/,'').split(/\r\n|\r|\n/);
+  var groups=[],cur=null,uaRun=false,sitemaps=[],warns=[],i;
+  for(i=0;i<lines.length;i+=1){
+    var raw=lines[i],ln=i+1,h=raw.indexOf('#');
+    var line=(h>=0?raw.slice(0,h):raw).trim();
+    if(!line){continue;}
+    var c=line.indexOf(':');
+    if(c<0){warns.push({line:ln,raw:raw,msg:'No colon found. Google ignores lines that are not in the form field: value.'});continue;}
+    var field=line.slice(0,c).trim().toLowerCase(),val=line.slice(c+1).trim();
+    if(field==='user-agent'){
+      if(!cur||!uaRun){cur={agents:[],rules:[],line:ln};groups.push(cur);}
+      uaRun=true;
+      if(!val){warns.push({line:ln,raw:raw,msg:'The User-agent value is empty, so this line names no crawler.'});}
+      cur.agents.push({raw:val,token:uaToken(val),line:ln});
+    }else if(field==='allow'||field==='disallow'){
+      uaRun=false;
+      if(!cur){warns.push({line:ln,raw:raw,msg:'This rule comes before any User-agent line, so it belongs to no group and is ignored.'});continue;}
+      cur.rules.push({type:field,path:val,line:ln});
+      if(val&&val.charAt(0)!=='/'&&val.charAt(0)!=='*'){warns.push({line:ln,raw:raw,msg:'The path should start with / or *. A path like this will not match normal URLs.'});}
+    }else if(field==='sitemap'){
+      sitemaps.push({url:val,line:ln});
+      if(!/^https?:\/\/[^\s\/]+/i.test(val)){warns.push({line:ln,raw:raw,msg:'A Sitemap line needs a full address that starts with http:// or https://.'});}
+    }else if(field==='crawl-delay'){
+      uaRun=false;
+      warns.push({line:ln,raw:raw,msg:'Google does not support Crawl-delay and ignores it. Some other crawlers may honour it.'});
+    }else{
+      uaRun=false;
+      warns.push({line:ln,raw:raw,msg:'Unknown directive "'+field+'". Google supports only user-agent, allow, disallow and sitemap, so it ignores this line.'});
+    }
+  }
+  return {groups:groups,sitemaps:sitemaps,warnings:warns};
+}
+function normPath(s){
+  var out=String(s).replace(/[^\x00-\x7f]/g,function(ch){try{return encodeURIComponent(ch);}catch(e){return ch;}});
+  return out.replace(/%[0-9a-fA-F]{2}/g,function(m){return m.toUpperCase();});
+}
+var reCache={};
+function compile(p){
+  if(reCache[p]){return reCache[p];}
+  var q=p,anchored=false;
+  if(q.length&&q.charAt(q.length-1)==='$'){anchored=true;q=q.slice(0,-1);}
+  q=q.replace(/\*+/g,'*');
+  var re=new RegExp('^'+q.split('*').map(function(x){return x.replace(/[.+?^${}()|[\]\\]/g,'\\$&');}).join('.*')+(anchored?'$':''));
+  reCache[p]=re;return re;
+}
+function selectGroups(groups,token){
+  var hit=[],i,j;
+  function has(g,t){for(j=0;j<g.agents.length;j+=1){if(g.agents[j].token===t){return true;}}return false;}
+  if(token!=='*'){for(i=0;i<groups.length;i+=1){if(has(groups[i],token)){hit.push(groups[i]);}}}
+  if(hit.length){return {by:'specific',groups:hit};}
+  for(i=0;i<groups.length;i+=1){if(has(groups[i],'*')){hit.push(groups[i]);}}
+  if(hit.length){return {by:'wildcard',groups:hit};}
+  return {by:'none',groups:[]};
+}
+function decide(parsed,token,target){
+  var sel=selectGroups(parsed.groups,token),rules=[],matched=[],i,g,r,best=null;
+  for(i=0;i<sel.groups.length;i+=1){for(g=0;g<sel.groups[i].rules.length;g+=1){rules.push(sel.groups[i].rules[g]);}}
+  for(i=0;i<rules.length;i+=1){
+    r=rules[i];
+    if(!r.path){continue;}
+    var np=normPath(r.path);
+    if(compile(np).test(target)){
+      var m={rule:r,len:np.length};matched.push(m);
+      if(!best||m.len>best.len||(m.len===best.len&&r.type==='allow'&&best.rule.type==='disallow')){best=m;}
+    }
+  }
+  var tie=false;
+  if(best){for(i=0;i<matched.length;i+=1){if(matched[i]!==best&&matched[i].len===best.len&&matched[i].rule.type!==best.rule.type){tie=true;}}}
+  return {by:sel.by,groups:sel.groups,rules:rules,matched:matched,winner:best,tie:tie,allowed:!best||best.rule.type==='allow'};
+}
+
+/* ---------- address handling ---------- */
+function parseAddr(v){
+  v=String(v||'').trim();
+  if(!v){return {ok:false,msg:'Enter a website or page address, for example https://www.example.com/blog/post.'};}
+  if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(v)){v='https://'+v;}
+  var u;
+  try{u=new URL(v);}catch(e){return {ok:false,msg:'That does not look like a web address. Try something like https://www.example.com/page.'};}
+  if(u.protocol!=='http:'&&u.protocol!=='https:'){return {ok:false,msg:'Only http and https addresses can be tested.'};}
+  if(u.hostname.indexOf('.')<0){return {ok:false,msg:'Use a full public host name such as www.example.com.'};}
+  if(u.port&&u.port!=='80'&&u.port!=='443'){return {ok:false,msg:'Only the standard ports 80 and 443 are supported.'};}
+  return {ok:true,url:u,origin:u.origin,target:u.pathname+u.search};
+}
+
+/* ---------- shared UI helpers ---------- */
+var state={f:null,origin:'',smDirty:false,smFromRobots:false,sm:null,busy:{1:false,2:false},ctl:{1:null,2:null},seq:{1:0,2:0},summary:{1:'',2:''}};
+function setErr(id,msg,input){
+  $(id).textContent=msg||'';
+  if(input){if(msg){input.setAttribute('aria-invalid','true');}else{input.removeAttribute('aria-invalid');}}
+}
+function setBusy(n,on,msg){
+  state.busy[n]=on;
+  $('rtt-go'+n).disabled=on;
+  $('rtt-cancel'+n).hidden=!on;
+  $('rtt-st'+n).innerHTML=on?esc(msg||'Working')+'<div class="rtt-prog" aria-hidden="true"><i></i></div>':'';
+}
+function copyText(text,btn){
+  var done=function(){var o=btn.getAttribute('data-l')||btn.textContent;btn.setAttribute('data-l',o);btn.textContent='Copied';setTimeout(function(){btn.textContent=o;},1800);};
+  var fallback=function(){
+    var box=$('rtt-fb'),ta=$('rtt-fbt');
+    box.hidden=false;ta.value=text;ta.focus();ta.select();
+    try{if(document.execCommand('copy')){box.hidden=true;done();}}catch(e){}
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}
+}
+function kib(n){return (n/1024).toFixed(1)+' KiB';}
+
+/* ---------- tabs ---------- */
+function selectTab(n,focus){
+  [1,2].forEach(function(k){
+    var on=(k===n);
+    $('rtt-tab'+k).setAttribute('aria-selected',on?'true':'false');
+    $('rtt-tab'+k).tabIndex=on?0:-1;
+    $('rtt-p'+k).hidden=!on;
+  });
+  if(focus){$('rtt-tab'+n).focus();}
+}
+$('rtt-tab1').addEventListener('click',function(){selectTab(1);});
+$('rtt-tab2').addEventListener('click',function(){selectTab(2);});
+document.querySelector('.rtt-tabs').addEventListener('keydown',function(e){
+  var cur=$('rtt-tab1').getAttribute('aria-selected')==='true'?1:2,next=null;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'){next=cur===1?2:1;}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){next=cur===1?2:1;}
+  else if(e.key==='Home'){next=1;}
+  else if(e.key==='End'){next=2;}
+  if(next){e.preventDefault();selectTab(next,true);}
+});
+
+/* ---------- tab 1: test a URL ---------- */
+var uaLabels={googlebot:'Googlebot',bingbot:'Bingbot','*':'any crawler (*)'};
+function getUA(){
+  var v=document.querySelector('input[name="rtt-ua"]:checked').value;
+  $('rtt-ua-oth').hidden=(v!=='other');
+  if(v!=='other'){setErr('rtt-ua-e','',$('rtt-ua-n'));return {token:v,label:uaLabels[v]};}
+  var t=uaToken($('rtt-ua-n').value);
+  if(!t||t==='*'){setErr('rtt-ua-e','Type a crawler name such as Googlebot-Image or GPTBot.',$('rtt-ua-n'));return null;}
+  setErr('rtt-ua-e','',$('rtt-ua-n'));
+  return {token:t,label:t};
+}
+function classify(d){
+  var st=typeof d.status==='number'?d.status:0;
+  if(d.error&&!st){return {kind:'neterror',note:String(d.error)};}
+  if(!st){return {kind:'neterror',note:'The server did not report a status code.'};}
+  if(d.binary){return {kind:'neterror',note:'The file looks like binary data, not text.'};}
+  if(st>=200&&st<300){return {kind:'ok'};}
+  if(st>=300&&st<400){return {kind:'none',note:'The redirects did not end at a file. Google treats a robots.txt redirect that fails after about five hops as a 404.'};}
+  if(st===429||st>=500){return {kind:'blocked'};}
+  if(st>=400){return {kind:'none'};}
+  return {kind:'neterror',note:'Unexpected status code '+st+'.'};
+}
+function limitedText(text){
+  var enc=new TextEncoder().encode(text);
+  if(enc.length<=GOOGLE_LIMIT){return text;}
+  return new TextDecoder().decode(enc.slice(0,GOOGLE_LIMIT));
+}
+function verdictHtml(cls,icon,title,body){
+  return '<div class="rtt-verdict '+cls+'"><span class="rtt-ic" aria-hidden="true">'+icon+'</span><div><strong>'+esc(title)+'</strong>'+body+'</div></div>';
+}
+function ruleText(r){return (r.type==='allow'?'Allow: ':'Disallow: ')+r.path;}
+
+function groupsHtml(parsed,r){
+  if(!parsed.groups.length){return '<p class="rtt-h">No User-agent groups were found, so no rules apply.</p>';}
+  var used={},hits=[];
+  r.groups.forEach(function(g){used[g.line]=true;});
+  r.matched.forEach(function(m){hits.push(m.rule);});
+  return parsed.groups.map(function(g,idx){
+    var on=!!used[g.line];
+    var names=g.agents.map(function(x){return esc(x.raw||'(empty)');}).join(', ');
+    var rl=g.rules.length?'<ul class="rtt-rules">'+g.rules.map(function(x){
+      var cls='',tag='';
+      if(r.winner&&r.winner.rule===x){cls=' class="rtt-win"';tag='<span class="rtt-badge '+(x.type==='allow'?'rtt-bw':'rtt-bl')+'">Winning rule</span>';}
+      else if(hits.indexOf(x)>=0){cls=' class="rtt-hit"';tag='<span class="rtt-badge rtt-b2">Also matches</span>';}
+      return '<li'+cls+'><span class="rtt-ln">line '+x.line+'</span>'+esc(x.type==='allow'?'Allow':'Disallow')+': '+esc(x.path||'(empty, allows all)')+' '+tag+'</li>';
+    }).join('')+'</ul>':'<p class="rtt-h">No rules in this group.</p>';
+    return '<div class="rtt-grp'+(on?' rtt-used':'')+'"><h4>Group '+(idx+1)+': User-agent '+names+' <small>(line '+g.line+')</small>'+(on?'<span class="rtt-badge">Used for this crawler</span>':'')+'</h4>'+rl+'</div>';
+  }).join('');
+}
+function warnHtml(w,f,edited,text){
+  var items=[];
+  var bytes=new TextEncoder().encode(text).length;
+  if(bytes>GOOGLE_LIMIT){items.push('<li class="rtt-err"><b>File too large.</b> This file is '+kib(bytes)+'. Google enforces a limit of 500 KiB and ignores everything after it, so this tool also tests only the first 500 KiB.</li>');}
+  else if(bytes>400*1024){items.push('<li class="rtt-wrn"><b>Close to the size limit.</b> This file is '+kib(bytes)+'. Google ignores content after 500 KiB.</li>');}
+  if(!edited&&f.truncated){items.push('<li class="rtt-wrn"><b>Fetch was cut short.</b> The file was larger than the read limit, so only the start was read and the result may be incomplete.</li>');}
+  if(/^\s*<(!doctype|html|head|body)/i.test(text)){items.push('<li class="rtt-err"><b>This looks like an HTML page.</b> A robots.txt file should be plain text. Google tries to extract rules and ignores the rest.</li>');}
+  w.slice(0,60).forEach(function(x){items.push('<li class="rtt-wrn"><b>Line '+x.line+'.</b> '+esc(x.msg)+' <code>'+esc(x.raw.length>120?x.raw.slice(0,120)+'...':x.raw)+'</code></li>');});
+  if(w.length>60){items.push('<li class="rtt-inf">'+(w.length-60)+' more warnings not shown.</li>');}
+  if(!items.length){return '<p class="rtt-h">No syntax problems found.</p>';}
+  return '<ul class="rtt-issues">'+items.join('')+'</ul>';
+}
+function infoHtml(f,edited,text){
+  var rows=[['Robots.txt address',f.reqUrl],['Final address',f.finalUrl||f.reqUrl],['HTTP status',String(f.status)],['Content type',f.ctype||'not reported'],['Size',kib(new TextEncoder().encode(text).length)]];
+  if(edited){rows.push(['Source','Your edited text, not the live file']);}
+  return '<dl class="rtt-kv">'+rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>';}).join('')+'</dl>';
+}
+
+/* Fill the verdict and the detail sections from the current inputs. No network. */
+function update(){
+  var f=state.f,top=$('rtt-top'),rest=$('rtt-rest'),ed=$('rtt-edit');
+  if(!f||!top||!ed){return;}
+  var ua=getUA(),addr=parseAddr($('rtt-url').value);
+  if(!addr.ok){setErr('rtt-url-e',addr.msg,$('rtt-url'));top.innerHTML='';rest.innerHTML='';return;}
+  setErr('rtt-url-e','',$('rtt-url'));
+  if(!ua){top.innerHTML='<div class="rtt-empty">Choose a crawler above to see the verdict.</div>';rest.innerHTML='';return;}
+  if(addr.origin!==state.origin){
+    top.innerHTML='<div class="rtt-empty">This address is on a different site from the robots.txt loaded below. Press Fetch and test robots.txt to load the file for '+esc(addr.origin)+'.</div>';
+    rest.innerHTML='';return;
+  }
+  var text=ed.value,edited=(text!==f.body),kind=edited?'ok':f.kind;
+  var who=ua.label,pageTxt=addr.origin+addr.target,h='',r='',summary='';
+  if(kind==='neterror'){
+    top.innerHTML='<div role="alert">'+verdictHtml('rtt-mid','!','Could not read robots.txt','<p>'+esc(f.note||'The fetch failed.')+' Check the address and try again. If the site blocks automated requests, paste its rules into the box below to test them here.</p>')+'</div>';
+    rest.innerHTML='';state.summary[1]='';return;
+  }
+  if(kind==='none'){
+    h=verdictHtml('rtt-ok','✓','Allowed for '+who,'<p>'+(f.status>=300&&f.status<400?esc(f.note):'The server returned '+f.status+' for robots.txt. Google treats a 4xx status (other than 429) as if no robots.txt file exists, so there are no crawl restrictions.')+' Type rules in the box below to test them anyway.</p><p>Page tested: '+esc(pageTxt)+'</p>');
+    summary='Allowed for '+who+': robots.txt returned '+f.status+', so no restrictions. Page: '+pageTxt;
+    r='<h3>About the fetch</h3>'+infoHtml(f,false,text);
+  }else if(kind==='blocked'){
+    h=verdictHtml('rtt-bad','✕','Blocked for now (server error '+f.status+')','<p>Google follows this behaviour for 5xx and 429 replies: it stops crawling the site for the first 12 hours while it keeps retrying. It then uses its last good copy of robots.txt for up to 30 days. With no saved copy, crawling stays stopped. After about 30 days of errors it acts as if there is no file, if the site is otherwise available.</p><p>Page tested: '+esc(pageTxt)+'</p>');
+    summary='Blocked for now for '+who+': robots.txt returned '+f.status+'. Page: '+pageTxt;
+    r='<h3>About the fetch</h3>'+infoHtml(f,false,text);
+  }else{
+    var parsed=parseRobots(limitedText(text)),res=decide(parsed,ua.token,addr.target),why='';
+    if(res.winner){
+      var w=res.winner.rule;
+      why='Winning rule: <code>'+esc(ruleText(w))+'</code> on line '+w.line+', '+res.winner.len+' characters long. ';
+      why+=res.tie?'An Allow and a Disallow tied on length, and Google uses the least restrictive rule, so Allow wins. ':'The longest matching path wins. ';
+      var others=res.matched.filter(function(m){return m!==res.winner;});
+      if(others.length){why+='Also matched, but lost: '+others.map(function(m){return '<code>'+esc(ruleText(m.rule))+'</code> (line '+m.rule.line+', '+m.len+')';}).join(', ')+'.';}
+    }else if(res.by==='none'){
+      why='No group in the file names '+esc(who)+' and there is no User-agent: * group, so nothing restricts this crawler.';
+    }else{
+      var empty=res.rules.length>0&&res.rules.every(function(x){return !x.path;});
+      why=(res.by==='wildcard'?'No group names this crawler, so the User-agent: * group applies. ':'The group for this crawler applies. ')+(empty?'It has only an empty rule, which allows everything.':'No rule in it matches this path, so crawling is allowed.');
+    }
+    var gtxt=res.groups.length?'<p>Group used: '+(res.by==='wildcard'?'User-agent: *':'User-agent: '+esc(ua.token))+' (line '+res.groups.map(function(g){return g.line;}).join(' and ')+'). Only one group applies to a crawler, and the most specific name wins.</p>':'';
+    h=verdictHtml(res.allowed?'rtt-ok':'rtt-bad',res.allowed?'✓':'✕',(res.allowed?'Allowed':'Blocked')+' for '+who,'<p>'+why+'</p>'+gtxt+'<p>Path and query tested: <code>'+esc(addr.target)+'</code></p>');
+    summary=(res.allowed?'Allowed':'Blocked')+' for '+who+'. '+why.replace(/<[^>]+>/g,'')+' Page: '+pageTxt;
+    r='<h3>Parsed groups</h3>'+groupsHtml(parsed,res)+'<h3>Sitemap lines found</h3>';
+    var sm=parsed.sitemaps;state.parsedSm=sm;
+    if(sm.length){r+='<div class="rtt-sm">'+sm.slice(0,10).map(function(s,i){return '<div><span>'+esc(s.url)+' (line '+s.line+')</span><button type="button" data-sm="'+i+'">Use in sitemap validator</button></div>';}).join('')+'</div>'+(sm.length>10?'<p class="rtt-h">Showing the first 10 of '+sm.length+'.</p>':'');}
+    else{r+='<p class="rtt-h">None. A Sitemap line helps crawlers find your sitemap.</p>';}
+    r+='<h3>Syntax warnings</h3>'+warnHtml(parsed.warnings,f,edited,text)+'<h3>About the fetch</h3>'+infoHtml(f,edited,text);
+  }
+  state.summary[1]=summary;
+  top.innerHTML=h+'<div class="rtt-btns"><button type="button" id="rtt-copy1">Copy result summary</button></div>';
+  rest.innerHTML=r;
+  $('rtt-copy1').addEventListener('click',function(){copyText(state.summary[1],$('rtt-copy1'));});
+  Array.prototype.forEach.call(rest.querySelectorAll('button[data-sm]'),function(btn){btn.addEventListener('click',function(){
+    var s=state.parsedSm[+btn.getAttribute('data-sm')];
+    if(s){$('rtt-sm').value=s.url;state.smDirty=true;setErr('rtt-sm-e','',$('rtt-sm'));selectTab(2,true);}
+  });});
+}
+function buildResultShell(){
+  $('rtt-r1').innerHTML='<div id="rtt-top"></div><h3>Edit the rules and retest</h3><div class="rtt-f"><label class="rtt-l" for="rtt-edit">Fetched robots.txt (editable)</label><textarea id="rtt-edit" spellcheck="false" autocomplete="off" aria-describedby="rtt-edit-h"></textarea><p class="rtt-h" id="rtt-edit-h">Change anything here. The verdict above updates as you type, with no new fetch.</p></div><div class="rtt-btns"><button type="button" id="rtt-retest">Test with my edits</button><button type="button" id="rtt-restore">Restore fetched text</button></div><div id="rtt-rest"></div>';
+  var ed=$('rtt-edit');
+  ed.value=state.f.body;
+  ['input','keyup','change','paste'].forEach(function(ev){ed.addEventListener(ev,function(){update();});});
+  $('rtt-retest').addEventListener('click',update);
+  $('rtt-restore').addEventListener('click',function(){ed.value=state.f.body;update();});
+}
+function reflectSitemapDefault(){
+  if(state.smDirty){return;}
+  var a=parseAddr($('rtt-url').value),inp=$('rtt-sm');
+  if(state.smFromRobots&&state.smFromRobots.origin===(a.ok?a.origin:'')){inp.value=state.smFromRobots.url;return;}
+  inp.value=a.ok?a.origin+'/sitemap.xml':'';
+}
+
+async function runFetch(){
+  if(state.busy[1]){return;}
+  var addr=parseAddr($('rtt-url').value);
+  if(!addr.ok){setErr('rtt-url-e',addr.msg,$('rtt-url'));$('rtt-url').focus();return;}
+  if(!getUA()){$('rtt-ua-n').focus();return;}
+  setErr('rtt-url-e','',$('rtt-url'));
+  var my=state.seq[1]+=1,ctl=new AbortController();state.ctl[1]=ctl;
+  setBusy(1,true,'Fetching robots.txt for '+addr.origin);
+  try{
+    var d=await api('fetch',{url:addr.origin+'/robots.txt',max_kb:1024},ctl.signal);
+    if(my!==state.seq[1]){return;}
+    var c=classify(d);
+    var hd=(d&&typeof d.headers==='object'&&d.headers)||{};
+    var body=(typeof d.body==='string'&&c.kind==='ok')?d.body:'';
+    state.f={kind:c.kind,note:c.note||'',status:typeof d.status==='number'?d.status:0,body:body,truncated:!!d.truncated,
+      reqUrl:addr.origin+'/robots.txt',finalUrl:typeof d.final_url==='string'?d.final_url:'',ctype:typeof hd['content-type']==='string'?hd['content-type']:''};
+    state.origin=addr.origin;
+    var first=null;
+    if(c.kind==='ok'){var p=parseRobots(limitedText(body));if(p.sitemaps.length&&/^https?:\/\//i.test(p.sitemaps[0].url)){first=p.sitemaps[0].url;}}
+    state.smFromRobots={origin:addr.origin,url:first||addr.origin+'/sitemap.xml'};
+    state.smDirty=false;state.smHint=first?'Filled from the first Sitemap line in robots.txt.':'No Sitemap line found, so this is the site root plus /sitemap.xml.';
+    reflectSitemapDefault();
+    $('rtt-sm-h').textContent=state.smHint+' Edit it freely.';
+    buildResultShell();update();
+    $('rtt-r1').scrollIntoView({block:'nearest'});
+  }catch(err){
+    if(my!==state.seq[1]){return;}
+    state.f=null;
+    if(err&&err.cancelled){$('rtt-r1').innerHTML='<div class="rtt-empty">Fetch cancelled. Press Fetch and test robots.txt to try again.</div>';}
+    else{$('rtt-r1').innerHTML='<div role="alert">'+verdictHtml('rtt-mid','!','Could not fetch robots.txt','<p>'+esc(err&&err.message?err.message:'Something went wrong. Please try again.')+'</p>')+'</div>';}
+  }finally{
+    if(my===state.seq[1]){setBusy(1,false);}
+  }
+}
+function resetOne(){
+  if(state.ctl[1]){state.ctl[1].abort();}
+  state.seq[1]+=1;state.f=null;state.origin='';
+  $('rtt-url').value=DEFAULT_URL;
+  document.querySelector('input[name="rtt-ua"][value="googlebot"]').checked=true;
+  $('rtt-ua-n').value='';getUA();
+  setErr('rtt-url-e','',$('rtt-url'));
+  setBusy(1,false);
+  $('rtt-r1').innerHTML='<div class="rtt-empty">Press Fetch and test robots.txt. We load the file, pick the group for your crawler, and show whether the page is allowed, with the rule that decided it. You can then edit the rules and retest without another fetch.</div>';
+  state.smDirty=false;state.smFromRobots=null;reflectSitemapDefault();
+  $('rtt-sm-h').textContent='Filled from the first Sitemap line in robots.txt, or the site root plus /sitemap.xml. Edit it freely.';
+}
+$('rtt-go1').addEventListener('click',runFetch);
+$('rtt-cancel1').addEventListener('click',function(){if(state.ctl[1]){state.ctl[1].abort();}});
+$('rtt-reset1').addEventListener('click',resetOne);
+$('rtt-url').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();runFetch();}});
+['input','keyup','change','paste'].forEach(function(ev){
+  $('rtt-url').addEventListener(ev,function(){reflectSitemapDefault();update();});
+  $('rtt-ua-n').addEventListener(ev,function(){update();});
+});
+Array.prototype.forEach.call(document.querySelectorAll('input[name="rtt-ua"]'),function(r){r.addEventListener('change',function(){getUA();update();});});
+
+/* ---------- tab 2: sitemap validator ---------- */
+var CHANGEFREQ=['always','hourly','daily','weekly','monthly','yearly','never'];
+function childEl(el,name){var k=el.children,i;for(i=0;i<k.length;i+=1){if(k[i].localName===name){return k[i];}}return null;}
+function childText(el,name){var c=childEl(el,name);return c===null?null:(c.textContent||'').trim();}
+function daysIn(y,m){return new Date(Date.UTC(y,m,0)).getUTCDate();}
+function checkLastmod(v){
+  var m=/^(\d{4})(?:-(\d{2})(?:-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:\d{2})?)?)?)?$/.exec(v);
+  if(!m){return {ok:false,msg:'is not a W3C date. Use YYYY-MM-DD or a full date and time such as 2025-03-01T09:30:00+00:00'};}
+  var y=+m[1],mo=m[2]?+m[2]:1,d=m[3]?+m[3]:1;
+  if(mo<1||mo>12||d<1||d>daysIn(y,mo)){return {ok:false,msg:'is not a real calendar date'};}
+  if(m[4]!==undefined){
+    if(+m[4]>23||+m[5]>59||(m[6]!==undefined&&+m[6]>59)){return {ok:false,msg:'has an impossible time'};}
+    if(m[7]===undefined){return {ok:false,msg:'has a time but no time zone. Add Z or an offset such as +00:00'};}
+  }
+  if(!m[3]){return {ok:true,warn:'is valid W3C but only has a year or month. Prefer YYYY-MM-DD.',day:v};}
+  return {ok:true,day:v.slice(0,10)};
+}
+function validateSitemap(text,smUrl,opts){
+  opts=opts||{};
+  var res={issues:{},order:[],type:'',entries:[],children:[],partial:false,fatal:false,count:0};
+  function add(sev,key,msg,ex){
+    var k=sev+'|'+key;
+    if(!res.issues[k]){res.issues[k]={sev:sev,msg:msg,n:0,ex:[]};res.order.push(k);}
+    res.issues[k].n+=1;
+    if(ex!==undefined&&res.issues[k].ex.length<5){res.issues[k].ex.push(ex);}
+  }
+  text=String(text||'').replace(/^﻿/,'');
+  var bytes=new TextEncoder().encode(text).length;res.bytes=bytes;
+  if(opts.truncated){res.partial=true;add('warn','trunc','The file was too large to read fully, so these results are partial. Size and count limits cannot be confirmed.');}
+  if(bytes>52428800){add('err','size','The file is larger than the 50 MB limit for an uncompressed sitemap ('+(bytes/1048576).toFixed(1)+' MB).');}
+  if(!text.trim()){res.fatal=true;add('err','empty','The file is empty. A sitemap needs an XML document with a urlset or sitemapindex root.');return res;}
+  var doc=new DOMParser().parseFromString(text,'application/xml');
+  var pe=doc.getElementsByTagName('parsererror')[0];
+  if(pe&&opts.truncated){
+    var cut=Math.max(text.lastIndexOf('</url>'),text.lastIndexOf('</sitemap>'));
+    if(cut>0){
+      var end=text.indexOf('</',cut)>=0?cut:cut;
+      var isIdx=/<sitemapindex[\s>]/.test(text);
+      var tail=text.slice(0,cut)+(text.lastIndexOf('</url>')===cut?'</url>':'</sitemap>')+(isIdx?'</sitemapindex>':'</urlset>');
+      var d2=new DOMParser().parseFromString(tail,'application/xml');
+      if(!d2.getElementsByTagName('parsererror')[0]){doc=d2;pe=null;}
+    }
+  }
+  if(pe){
+    var msg=(pe.textContent||'').replace(/\s+/g,' ').replace(/^This page contains the following errors:/i,'').trim();
+    msg=msg.replace(/Below is a rendering of the page up to the first error\.?/i,'').trim();
+    res.fatal=true;
+    add('err','xml','The file is not well formed XML. The parser said: '+(msg.slice(0,220)||'unknown error')+'. Check for unescaped & characters, unclosed tags and stray text before the first tag.');
+    return res;
+  }
+  var root=doc.documentElement,rn=root.localName;
+  if(rn!=='urlset'&&rn!=='sitemapindex'){res.fatal=true;add('err','root','The root element is <'+rn+'>. A sitemap must start with <urlset>, and a sitemap index with <sitemapindex>.');return res;}
+  res.type=rn;
+  if(root.namespaceURI!==SM_NS){add('err','ns','The root element has namespace "'+(root.namespaceURI||'none')+'". It must be '+SM_NS+' (xmlns="'+SM_NS+'").');}
+  var smHost='',smProto='';
+  try{var su=new URL(smUrl);smHost=su.hostname.toLowerCase();smProto=su.protocol;}catch(e){}
+  var itemName=rn==='urlset'?'url':'sitemap',items=[],k=root.children,i;
+  for(i=0;i<k.length;i+=1){if(k[i].localName===itemName){items.push(k[i]);}else{add('warn','child','Unexpected <'+k[i].localName+'> element directly inside <'+rn+'>.',k[i].localName);}}
+  res.count=items.length;
+  var limit=50000;
+  if(items.length>limit&&!opts.truncated){add('err','limit','This '+(rn==='urlset'?'sitemap lists ':'index lists ')+items.length+' entries. The limit is 50,000.');}
+  if(items.length===0){add('warn','none','No <'+itemName+'> entries were found.');}
+  var seen={},dup=0,minD=null,maxD=null,withLast=0;
+  items.forEach(function(it,idx){
+    var loc=childText(it,'loc'),n=idx+1;
+    if(loc===null||loc===''){add('err','noloc','An entry has no <loc> or an empty one.','entry number '+n);return;}
+    var okUrl=true,u=null;
+    if(!/^https?:\/\//i.test(loc)){okUrl=false;add('err','abs','The <loc> is not an absolute http or https address.',loc);}
+    else{try{u=new URL(loc);}catch(e){okUrl=false;add('err','bad','The <loc> is not a valid address.',loc);}}
+    if(loc.length>=2048){add('err','len','A <loc> is 2,048 characters or longer. It must be under 2,048.',loc.slice(0,80)+'...');}
+    if(okUrl&&u){
+      if(smHost&&u.hostname.toLowerCase()!==smHost){add('err','host','The <loc> is on a different host from the sitemap ('+smHost+').',loc);}
+      else if(smProto&&u.protocol!==smProto){add('warn','proto','The <loc> uses a different protocol from the sitemap. The protocol says they should match.',loc);}
+    }
+    if(seen[loc]){dup+=1;add('warn','dup','Duplicate address listed more than once.',loc);}else{seen[loc]=true;}
+    var lm=childText(it,'lastmod');
+    if(lm!==null){
+      var r=checkLastmod(lm);
+      if(!r.ok){add('err','lm','A <lastmod> '+r.msg+'.',lm+' for '+loc);}
+      else{
+        withLast+=1;
+        if(r.warn){add('warn','lmw','A <lastmod> '+r.warn,lm);}
+        if(minD===null||r.day<minD){minD=r.day;}
+        if(maxD===null||r.day>maxD){maxD=r.day;}
+      }
+    }
+    if(rn==='urlset'){
+      var pr=childText(it,'priority');
+      if(pr!==null){var pv=/^\d+(\.\d+)?$/.test(pr)?parseFloat(pr):NaN;if(isNaN(pv)||pv<0||pv>1){add('err','pri','A <priority> is outside 0.0 to 1.0.',pr+' for '+loc);}}
+      var cf=childText(it,'changefreq');
+      if(cf!==null&&CHANGEFREQ.indexOf(cf)<0){add('err','cf','A <changefreq> value is not allowed. Use one of: '+CHANGEFREQ.join(', ')+'.',cf+' for '+loc);}
+      res.entries.push(loc);
+    }else{res.children.push(loc);}
+  });
+  res.dups=dup;res.minD=minD;res.maxD=maxD;res.withLast=withLast;
+  return res;
+}
+function sitemapReport(res,smUrl){
+  var errs=0,warns=0;
+  res.order.forEach(function(k){var x=res.issues[k];if(x.sev==='err'){errs+=x.n;}else{warns+=x.n;}});
+  var cls,title;
+  if(errs){cls='rtt-bad';title='Problems found';}else if(warns){cls='rtt-mid';title='Valid, with warnings';}else{cls='rtt-ok';title='Valid sitemap';}
+  var icon=errs?'✕':(warns?'!':'✓');
+  var what=res.type==='sitemapindex'?'sitemap index':(res.type==='urlset'?'URL sitemap':'file');
+  var sum=title+': '+plural(errs,'error')+', '+plural(warns,'warning')+'. Type: '+what+(res.type?', '+plural(res.count,res.type==='urlset'?'URL':'child sitemap'):'')+'.';
+  var h=verdictHtml(cls,icon,title,'<p>'+esc(sum)+(res.partial?' Results are partial because the file was too large to read fully.':'')+'</p>');
+  var text=sum+'\nSitemap: '+smUrl+'\n';
+  if(res.type){
+    var rows=[['Type',what],[res.type==='urlset'?'URLs':'Child sitemaps',String(res.count)],['Size',kib(res.bytes)+' read']];
+    if(res.type==='urlset'){rows.push(['Duplicate URLs',String(res.dups||0)]);}
+    rows.push(['lastmod range',res.minD?res.minD+' to '+res.maxD+' ('+res.withLast+' entries have lastmod)':'No lastmod values found']);
+    h+='<h3>Summary</h3><dl class="rtt-kv">'+rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>';}).join('')+'</dl>';
+  }
+  if(res.order.length){
+    h+='<h3>Findings</h3><ul class="rtt-issues">'+res.order.map(function(k){
+      var x=res.issues[k];
+      text+=(x.sev==='err'?'Error: ':'Warning: ')+x.msg+(x.n>1?' ('+x.n+' times)':'')+'\n';
+      return '<li class="'+(x.sev==='err'?'rtt-err':'rtt-wrn')+'"><b>'+(x.sev==='err'?'Error':'Warning')+(x.n>1?' ('+x.n+' times)':'')+'.</b> '+esc(x.msg)+(x.ex.length?'<br>Examples: '+x.ex.map(function(e){return '<code>'+esc(e)+'</code>';}).join(' '):'')+'</li>';
+    }).join('')+'</ul>';
+  }else if(res.type){h+='<h3>Findings</h3><p class="rtt-h">No problems found.</p>';}
+  if(res.type==='sitemapindex'&&res.children.length){
+    h+='<h3>Child sitemaps</h3><p class="rtt-h">Validating a child costs one server call. Buttons are offered for the first 3.</p><div class="rtt-sm">'+
+      res.children.slice(0,10).map(function(c,i){return '<div><span>'+esc(c)+'</span>'+(i<3?'<button type="button" data-child="'+i+'">Validate this sitemap</button>':'')+'</div>';}).join('')+'</div>'+
+      (res.children.length>10?'<p class="rtt-h">And '+(res.children.length-10)+' more not listed.</p>':'');
+  }
+  if(res.type==='urlset'&&res.entries.length){
+    h+='<h3>Spot check</h3><p class="rtt-h">Checks the first 20 absolute URLs with one server call. Redirects are reported, not followed.</p><div class="rtt-btns"><button type="button" id="rtt-chk">Check the first 20 URLs for HTTP status</button></div><div id="rtt-chk-out" aria-live="polite"></div>';
+  }
+  h+='<div class="rtt-btns"><button type="button" id="rtt-copy2">Copy report</button></div>';
+  return {html:h,text:text};
+}
+async function runSitemap(urlOverride){
+  if(state.busy[2]){return;}
+  var raw=typeof urlOverride==='string'?urlOverride:$('rtt-sm').value;
+  var a=parseAddr(raw);
+  if(!a.ok){setErr('rtt-sm-e',a.msg,$('rtt-sm'));$('rtt-sm').focus();return;}
+  var smUrl=a.url.href;
+  setErr('rtt-sm-e','',$('rtt-sm'));
+  var my=state.seq[2]+=1,ctl=new AbortController();state.ctl[2]=ctl;
+  setBusy(2,true,'Fetching and checking '+smUrl);
+  try{
+    var d=await api('fetch',{url:smUrl,max_kb:1024},ctl.signal);
+    if(my!==state.seq[2]){return;}
+    var st=typeof d.status==='number'?d.status:0,box=$('rtt-r2');
+    if(d.error&&!st){box.innerHTML='<div role="alert">'+verdictHtml('rtt-mid','!','Could not fetch the sitemap','<p>'+esc(String(d.error))+'</p>')+'</div>';return;}
+    if(st<200||st>=300){box.innerHTML='<div role="alert">'+verdictHtml('rtt-bad','✕','Sitemap not found','<p>The server returned HTTP '+st+' for '+esc(smUrl)+'. A sitemap must return 200 with XML.</p>')+'</div>';return;}
+    if(d.binary){box.innerHTML='<div role="alert">'+verdictHtml('rtt-bad','✕','Not readable','<p>The file looks like binary data, not XML.</p>')+'</div>';return;}
+    var final=(typeof d.final_url==='string'&&d.final_url)?d.final_url:smUrl;
+    var res=validateSitemap(typeof d.body==='string'?d.body:'',final,{truncated:!!d.truncated});
+    var rep=sitemapReport(res,smUrl);
+    state.sm=res;state.summary[2]=rep.text;
+    box.innerHTML=rep.html;
+    bindSitemap(res);
+  }catch(err){
+    if(my!==state.seq[2]){return;}
+    if(err&&err.cancelled){$('rtt-r2').innerHTML='<div class="rtt-empty">Cancelled. Press Fetch and validate sitemap to try again.</div>';}
+    else{$('rtt-r2').innerHTML='<div role="alert">'+verdictHtml('rtt-mid','!','Could not fetch the sitemap','<p>'+esc(err&&err.message?err.message:'Something went wrong. Please try again.')+'</p>')+'</div>';}
+  }finally{
+    if(my===state.seq[2]){setBusy(2,false);}
+  }
+}
+function bindSitemap(res){
+  if($('rtt-copy2')){$('rtt-copy2').addEventListener('click',function(){copyText(state.summary[2],$('rtt-copy2'));});}
+  Array.prototype.forEach.call($('rtt-r2').querySelectorAll('button[data-child]'),function(b){
+    b.addEventListener('click',function(){var u=res.children[+b.getAttribute('data-child')];$('rtt-sm').value=u;state.smDirty=true;runSitemap(u);});
+  });
+  if($('rtt-chk')){$('rtt-chk').addEventListener('click',function(){runStatus(res);});}
+}
+async function runStatus(res){
+  if(state.busy[2]){return;}
+  var urls=res.entries.filter(function(u){return /^https?:\/\//i.test(u);}).slice(0,20);
+  if(!urls.length){return;}
+  var out=$('rtt-chk-out'),my=state.seq[2]+=1,ctl=new AbortController();state.ctl[2]=ctl;
+  setBusy(2,true,'Checking '+plural(urls.length,'URL'));
+  try{
+    var d=await api('status',{urls:urls},ctl.signal);
+    if(my!==state.seq[2]){return;}
+    var list=Array.isArray(d.results)?d.results:[];
+    if(!list.length){out.innerHTML='<p class="rtt-h">The server returned no results.</p>';return;}
+    var ok=0,redir=0,bad=0;
+    var rows=list.map(function(r){
+      var s=typeof r.status==='number'?r.status:0,note='';
+      if(s>=200&&s<300){ok+=1;note='OK';}
+      else if(s>=300&&s<400){redir+=1;note='Redirect to '+(r.location||'unknown');}
+      else{bad+=1;note=r.error?String(r.error):(s?'Not OK':'No reply');}
+      return '<tr><td>'+esc(r.url||'')+'</td><td>'+(s||'none')+'</td><td>'+esc(note)+'</td></tr>';
+    }).join('');
+    out.innerHTML='<p><b>'+ok+' OK, '+redir+' redirect, '+bad+' error</b> out of '+list.length+' checked.</p><div class="rtt-tw"><table class="rtt-t"><thead><tr><th>URL</th><th>Status</th><th>Note</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    state.summary[2]+='Status check of first '+list.length+': '+ok+' OK, '+redir+' redirect, '+bad+' error.\n';
+  }catch(err){
+    if(my!==state.seq[2]){return;}
+    out.innerHTML='<p class="rtt-e" role="alert">'+esc(err&&err.cancelled?'Cancelled.':(err&&err.message)||'Something went wrong.')+'</p>';
+  }finally{
+    if(my===state.seq[2]){setBusy(2,false);}
+  }
+}
+function resetTwo(){
+  if(state.ctl[2]){state.ctl[2].abort();}
+  state.seq[2]+=1;state.smDirty=false;
+  reflectSitemapDefault();setErr('rtt-sm-e','',$('rtt-sm'));setBusy(2,false);
+  $('rtt-r2').innerHTML='<div class="rtt-empty">Press Fetch and validate sitemap. We check the XML, namespace, URLs, dates, priorities and size limits, and we list any child sitemaps if it is an index.</div>';
+}
+$('rtt-go2').addEventListener('click',function(){runSitemap();});
+$('rtt-cancel2').addEventListener('click',function(){if(state.ctl[2]){state.ctl[2].abort();}});
+$('rtt-reset2').addEventListener('click',resetTwo);
+$('rtt-sm').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();runSitemap();}});
+['input','keyup','change','paste'].forEach(function(ev){$('rtt-sm').addEventListener(ev,function(){state.smDirty=true;});});
+
+reflectSitemapDefault();
+getUA();
+window.rttApi={parseRobots:parseRobots,decide:decide,normPath:normPath,validateSitemap:validateSitemap,checkLastmod:checkLastmod,
+  test:function(txt,agent,url){var a=parseAddr(url);var r=decide(parseRobots(txt),uaToken(agent),a.target);return {allowed:r.allowed,line:r.winner?r.winner.rule.line:0,len:r.winner?r.winner.len:0,by:r.by};}};
+})();
+</script>
+</div>

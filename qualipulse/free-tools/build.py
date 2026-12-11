@@ -25,6 +25,9 @@ def main_html(spec, tool_html):
             'seo-cost-calculator':'Compare two SEO setups for ROI and payback.',
             'readability-checker':'Score your text and check keyword density.',
             'utm-builder':'Create clean GA4 campaign links, single or bulk.',
+            'redirect-checker':'Trace 301 and 302 chains one hop at a time.',
+            'robots-txt-tester':'Test a URL against robots.txt and validate a sitemap.',
+            'broken-link-checker':'Find broken links on a page and export a CSV.',
             'cold-email-calculator':'Work out domains, mailboxes and emails per day.',
             'linkedin-post-formatter':'Format a post, preview the cut and check your draft.'}
     rel = ('<section class="wrap ft-sec ft-rel"><h2>More free tools to try</h2><div class="ft-relgrid">' +
@@ -48,8 +51,11 @@ def visible_text(main):
     t = re.sub(r'<[^>]+>', ' ', t)
     return html.unescape(re.sub(r'\s+', ' ', t)).strip()
 
+def _norm(s):
+    return re.sub(r'(?<=\w)\.(?=\w)', ' ', s.lower())
+
 def count(text, phrase):
-    return len(re.findall(r'(?<![\w-])' + re.escape(phrase.lower()) + r'(?![\w-])', text.lower()))
+    return len(re.findall(r'(?<![\w-])' + re.escape(_norm(phrase)) + r'(?![\w-])', _norm(text)))
 
 def build(slug):
     d = ROOT / 'tools' / slug

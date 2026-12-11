@@ -1,0 +1,589 @@
+<div class="card blc-card" id="blc-root">
+<style>
+.blc-card{padding:clamp(18px,4vw,32px);color:var(--body);font-family:var(--f-body)}
+.blc-card *{box-sizing:border-box}
+.blc-note{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.5}
+.blc-card button{font:inherit;cursor:pointer;min-height:48px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:600}
+.blc-card button.blc-primary{background:var(--mint);border-color:var(--mint);color:var(--navy);font-weight:700}
+.blc-card button:hover:not(:disabled){border-color:var(--teal)}
+.blc-card button:disabled{opacity:.55;cursor:not-allowed}
+.blc-card :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.blc-f{min-width:0;margin:0 0 18px}
+.blc-f>label{display:block;font-weight:700;color:var(--navy);font-size:15px;margin-bottom:6px}
+.blc-f input[type=text]{width:100%;min-height:48px;border:1px solid #8896A6;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;color:var(--navy)}
+.blc-f input[aria-invalid="true"]{border-color:var(--rust);border-width:2px}
+.blc-h{font-size:13px;color:var(--muted);margin:4px 0 0;line-height:1.4}
+.blc-e{font-size:14px;color:var(--rust);font-weight:600;margin:6px 0 0}
+.blc-e:empty{display:none}
+.blc-q{margin:0 0 18px;padding:0;border:0;min-width:0}
+.blc-q legend{font-weight:700;color:var(--navy);font-size:15px;padding:0;margin-bottom:6px}
+.blc-seg{display:flex;flex-wrap:wrap;gap:8px}
+.blc-seg label{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:8px 16px;border:1.5px solid #8896A6;border-radius:14px;background:#fff;color:var(--navy);font-weight:600;font-size:15px;cursor:pointer;line-height:1.25}
+.blc-seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.blc-seg label:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+.blc-seg label:has(input:focus-visible){outline:2px solid var(--teal);outline-offset:2px}
+.blc-seg label:hover{border-color:var(--teal)}
+.blc-seg label:has(input:disabled){opacity:.6;cursor:not-allowed}
+.blc-opts{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.blc-opts{grid-template-columns:1fr 1fr}}
+.blc-chk{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--mist);min-height:48px}
+.blc-chk input{width:22px;height:22px;margin:2px 0 0;flex:0 0 22px;accent-color:var(--teal)}
+.blc-chk label{font-weight:600;color:var(--navy);font-size:15px;cursor:pointer}
+.blc-chk .blc-h{margin:2px 0 0}
+.blc-top{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:900px){.blc-top{grid-template-columns:1fr 1fr;column-gap:32px}}
+.blc-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 8px}
+.blc-msg{margin:12px 0 0;padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.5;border:1px solid var(--line);background:var(--mist);color:var(--navy)}
+.blc-msg[hidden]{display:none}
+.blc-msg.blc-bad{border-color:var(--rust);background:#FDF1EC;color:#7A2A0A}
+.blc-prog{margin:16px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px}
+.blc-prog[hidden]{display:none}
+.blc-prog-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.blc-prog-label{font-weight:700;color:var(--navy);font-size:15px}
+.blc-bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:10px 0 8px}
+.blc-bar-fill{height:100%;width:0;background:var(--teal);transition:width .25s}
+.blc-prog-counts{font-size:14px;color:var(--body);margin:0}
+.blc-empty{margin:20px 0 0;padding:18px;border:1px dashed #8896A6;border-radius:14px;color:var(--body);background:var(--mist)}
+.blc-empty p{margin:0;font-size:15px;line-height:1.55}
+.blc-res{margin-top:24px}
+.blc-res[hidden],.blc-empty[hidden]{display:none}
+.blc-info{font-size:15px;line-height:1.55;margin:0 0 12px}
+.blc-info p{margin:0 0 6px}
+.blc-wp{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:var(--teal-bg);border:1px solid #B5DAD5;color:var(--navy)}
+.blc-wp[hidden]{display:none}
+.blc-wp strong{display:block;margin-bottom:4px}
+.blc-wp ul{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.55;color:var(--body)}
+.blc-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 18px}
+@media(min-width:760px){.blc-cards{grid-template-columns:repeat(6,1fr)}}
+.blc-sc{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;min-width:0}
+.blc-sc b{display:block;font-family:var(--f-head);font-size:26px;color:var(--navy);line-height:1.1}
+.blc-sc span{font-size:13px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
+.blc-sc.blc-s-broken{border-left:5px solid var(--rust)}
+.blc-sc.blc-s-redirect{border-left:5px solid #B7791F}
+.blc-sc.blc-s-ok{border-left:5px solid var(--pass)}
+.blc-sc.blc-s-none{border-left:5px solid #5C6B7D}
+.blc-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.blc-toolbar .blc-sp{flex:1 1 auto}
+.blc-tw{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.blc-tbl{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.blc-tbl th{text-align:left;background:var(--mist);color:var(--navy);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.blc-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;word-break:break-word;line-height:1.45}
+.blc-tbl tr:last-child td{border-bottom:0}
+.blc-tbl col.blc-c1{width:150px}.blc-tbl col.blc-c3{width:17%}.blc-tbl col.blc-c4{width:18%}.blc-tbl col.blc-c5{width:96px}.blc-tbl col.blc-c6{width:84px}
+.blc-tbl td a{color:var(--teal-ink);text-decoration:underline}
+.blc-fix{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+.blc-badge{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:999px;font-weight:700;font-size:13px;line-height:1.25}
+.blc-b-broken{background:#FDECE6;color:#8A2D0B}
+.blc-b-noconnect{background:#E9ECF0;color:#2F3B4A}
+.blc-b-redirect{background:#FFF1CC;color:#6B4200}
+.blc-b-ok{background:#E1F3E8;color:#0B5F34}
+.blc-b-skipped,.blc-b-pending{background:var(--mist);color:#4A5A6C;border:1px solid var(--line)}
+.blc-tag{display:inline-block;padding:2px 8px;border-radius:8px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--navy);background:#fff;margin:0 4px 4px 0}
+.blc-tbl button{min-height:40px;padding:6px 14px;font-size:13px}
+.blc-none{padding:18px;text-align:center;color:var(--muted);font-size:15px}
+.blc-none[hidden]{display:none}
+.blc-leg{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.blc-leg summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:44px;display:flex;align-items:center}
+.blc-leg ul{margin:4px 0 8px;padding-left:20px;font-size:14px;line-height:1.6}
+.blc-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.blc-fb{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:10px;font:13px/1.4 monospace;margin-top:10px}
+.blc-fb[hidden]{display:none}
+@media(max-width:759px){
+ .blc-tbl,.blc-tbl tbody,.blc-tbl tr,.blc-tbl td{display:block;width:100%}
+ .blc-tbl thead,.blc-tbl colgroup{display:none}
+ .blc-tbl tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+ .blc-tbl tr:last-child{border-bottom:0}
+ .blc-tbl td{border:0;padding:4px 0}
+ .blc-tbl td:empty{display:none}
+ .blc-tbl td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";font-weight:700;color:var(--navy)}
+}
+@media(prefers-reduced-motion:reduce){.blc-card *{transition:none!important;animation:none!important}}
+</style>
+<p class="blc-note" id="blc-priv">The page address you enter is sent to QualiPulse's server so it can fetch the page and test its links. Nothing is stored and results are not saved. Only public http and https addresses on ports 80 and 443 work. This broken link checker tests up to 60 unique links on one page, not a whole site.</p>
+<div class="blc-top">
+<div>
+<div class="blc-f"><label for="blc-url">Page address (URL)</label><input type="text" id="blc-url" value="https://wordpress.org/" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="blc-url-h blc-url-e"><p class="blc-h" id="blc-url-h">Include https://. The sample is a public page with plenty of links.</p><p class="blc-e" id="blc-url-e" role="alert"></p></div>
+<fieldset class="blc-q"><legend>What to check</legend><div class="blc-seg"><label><input type="radio" name="blc-scope" value="all" checked>All links</label><label><input type="radio" name="blc-scope" value="internal">Internal links only</label><label><input type="radio" name="blc-scope" value="external">External links only</label></div></fieldset>
+</div>
+<div>
+<fieldset class="blc-q"><legend>If the page has more than 60 links</legend><div class="blc-seg"><label><input type="radio" name="blc-cap" value="first" checked>Check the first 60</label><label><input type="radio" name="blc-cap" value="internal">Internal links first</label></div></fieldset>
+<div class="blc-opts"><div class="blc-chk"><input type="checkbox" id="blc-img"><div><label for="blc-img">Also check image links</label><p class="blc-h">Tests picture addresses too.</p></div></div><div class="blc-chk"><input type="checkbox" id="blc-skip" checked><div><label for="blc-skip">Skip mailto, tel and javascript links</label><p class="blc-h">Listed as skipped. Turn off to hide them.</p></div></div></div>
+</div>
+</div>
+<div class="blc-actions"><button type="button" class="blc-primary" id="blc-go">Check links on this page</button><button type="button" id="blc-cancel" hidden>Cancel</button><button type="button" id="blc-reset">Reset to starting choices</button></div>
+<div class="blc-msg" id="blc-msg" role="alert" hidden></div>
+<div class="blc-prog" id="blc-prog" hidden><div class="blc-prog-row"><span class="blc-prog-label" id="blc-prog-label" aria-live="polite">Working</span></div><div class="blc-bar" id="blc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="blc-prog-label"><div class="blc-bar-fill" id="blc-bar-fill"></div></div><p class="blc-prog-counts" id="blc-prog-counts" aria-live="polite"></p></div>
+<div class="blc-empty" id="blc-empty"><p>Press the check button to see counts, a filterable table and a fix for each problem link.</p></div>
+<div class="blc-res" id="blc-res" hidden>
+<div class="blc-info" id="blc-info" aria-live="polite"></div>
+<div class="blc-wp" id="blc-wp" hidden></div>
+<div class="blc-cards" id="blc-cards"></div>
+<fieldset class="blc-q"><legend>Show</legend><div class="blc-seg" id="blc-filter"><label><input type="radio" name="blc-f" value="all" checked><span data-k="all">All</span></label><label><input type="radio" name="blc-f" value="broken"><span data-k="broken">Broken</span></label><label><input type="radio" name="blc-f" value="redirect"><span data-k="redirect">Redirects</span></label><label><input type="radio" name="blc-f" value="ok"><span data-k="ok">OK</span></label><label><input type="radio" name="blc-f" value="skipped"><span data-k="skipped">Skipped</span></label></div></fieldset>
+<div class="blc-toolbar"><button type="button" id="blc-copy-broken">Copy broken links</button><button type="button" id="blc-csv">Download CSV</button><button type="button" id="blc-retry" hidden>Retry</button><span class="blc-sp"></span></div>
+<div class="blc-tw"><table class="blc-tbl" id="blc-tbl"><colgroup><col class="blc-c1"><col class="blc-c2"><col class="blc-c3"><col class="blc-c4"><col class="blc-c5"><col class="blc-c6"></colgroup><thead><tr><th scope="col">Status</th><th scope="col">Link URL</th><th scope="col">Anchor text</th><th scope="col">Redirects to</th><th scope="col">Type</th><th scope="col">Copy</th></tr></thead><tbody id="blc-tbody"></tbody></table><p class="blc-none" id="blc-none" hidden>No links match this filter.</p></div>
+<details class="blc-leg"><summary>What do the statuses mean?</summary><ul id="blc-legend"></ul></details>
+<textarea class="blc-fb" id="blc-fb" readonly hidden aria-label="Text to copy. Press Control and C."></textarea>
+</div>
+<div class="blc-vh" id="blc-live" aria-live="polite"></div>
+<script>
+(function(){
+var API='https://qualipulse.tech/wp-json/qpc/v1/';
+var MAXLINKS=60,BATCH=20,ROWCAP=300;
+var SAMPLE='https://wordpress.org/';
+var $=function(id){return document.getElementById(id)};
+var el={url:$('blc-url'),urlE:$('blc-url-e'),go:$('blc-go'),cancel:$('blc-cancel'),reset:$('blc-reset'),msg:$('blc-msg'),prog:$('blc-prog'),progLabel:$('blc-prog-label'),bar:$('blc-bar'),barFill:$('blc-bar-fill'),counts:$('blc-prog-counts'),empty:$('blc-empty'),res:$('blc-res'),info:$('blc-info'),wp:$('blc-wp'),cards:$('blc-cards'),tbody:$('blc-tbody'),none:$('blc-none'),copyB:$('blc-copy-broken'),csv:$('blc-csv'),retry:$('blc-retry'),legend:$('blc-legend'),fb:$('blc-fb'),live:$('blc-live'),img:$('blc-img'),skip:$('blc-skip')};
+var st={items:[],running:false,ctrl:null,cancelled:false,info:null,filter:'all',pageHost:''};
+
+var NAMES={200:'OK',201:'Created',202:'Accepted',204:'No content',206:'Partial content',301:'Moved permanently',302:'Found (temporary)',303:'See other',304:'Not modified',307:'Temporary redirect',308:'Permanent redirect',400:'Bad request',401:'Unauthorized',403:'Forbidden',404:'Not found',405:'Method not allowed',406:'Not acceptable',408:'Request timeout',410:'Gone',429:'Too many requests',451:'Unavailable for legal reasons',500:'Server error',501:'Not implemented',502:'Bad gateway',503:'Service unavailable',504:'Gateway timeout',999:'Blocked (non standard)'};
+function statusName(s){if(NAMES[s])return NAMES[s];if(s>=200&&s<300)return 'Success';if(s>=300&&s<400)return 'Redirect';if(s>=400&&s<500)return 'Client error';if(s>=500&&s<600)return 'Server error';return 'Unknown'}
+function show(n,v){n.hidden=!v}
+function say(t){el.live.textContent='';setTimeout(function(){el.live.textContent=t},30)}
+function setMsg(t,bad){if(!t){el.msg.hidden=true;el.msg.textContent='';return}el.msg.hidden=false;el.msg.textContent=t;el.msg.className='blc-msg'+(bad?' blc-bad':'')}
+function radio(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:''}
+function setRadio(name,v){var all=document.querySelectorAll('input[name="'+name+'"]');for(var i=0;i<all.length;i++)all[i].checked=(all[i].value===v)}
+
+/* network layer: the only place that talks to the server */
+function callApi(name,body,signal){
+  var p;
+  try{p=fetch(API+name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:signal})}catch(e){p=Promise.reject(e)}
+  return p.then(function(r){
+    return r.text().then(function(t){
+      var d=null;try{d=JSON.parse(t)}catch(e){d=null}
+      if(!r.ok){var er=new Error((d&&typeof d.message==='string'&&d.message)||('The server returned an error ('+r.status+').'));er.http=r.status;throw er}
+      if(!d||typeof d!=='object'){var e2=new Error('The server sent a reply this tool could not read. Please try again in a moment.');e2.http=0;throw e2}
+      return d;
+    });
+  },function(err){
+    if(err&&err.name==='AbortError')throw err;
+    var e3=new Error('Could not reach the QualiPulse server. Check your connection and try again. Some ad blockers also block this request.');e3.net=true;throw e3;
+  });
+}
+function friendly(err){
+  if(err&&err.http===429)return (err.message||'Too many requests.')+' You have used this hour\'s allowance of checks. Results so far are kept. Try again later.';
+  return (err&&err.message)||'Something went wrong. Please try again.';
+}
+
+/* helpers */
+function regDomain(h){
+  h=String(h||'').toLowerCase().replace(/\.$/,'').replace(/^www\./,'');
+  if(/^\d+(\.\d+){3}$/.test(h)||h.indexOf(':')>-1)return h;
+  var p=h.split('.');if(p.length<=2)return h;
+  var sld={co:1,com:1,org:1,net:1,gov:1,edu:1,ac:1};
+  if(p[p.length-1].length===2&&sld[p[p.length-2]])return p.slice(-3).join('.');
+  return p.slice(-2).join('.');
+}
+function clean(s){return String(s||'').replace(/\s+/g,' ').trim()}
+function trunc(s,n){return s.length>n?s.slice(0,n-1)+'…':s}
+function hdr(headers,name){if(!headers||typeof headers!=='object')return '';for(var k in headers){if(k.toLowerCase()===name)return String(headers[k]||'')}return ''}
+function tryURL(raw,base){try{return new URL(raw,base)}catch(e){return null}}
+
+function parseUrlInput(){
+  var raw=el.url.value.trim(),note='';
+  if(!raw)return {err:'Enter the address of the page you want to check.'};
+  if(/\s/.test(raw))return {err:'The address contains spaces. Remove them or encode them as %20.'};
+  if(!/^[a-z][a-z0-9+.\-]*:\/\//i.test(raw)){
+    if(/^(mailto|tel|javascript|data|ftp|file):/i.test(raw))return {err:'Only http and https addresses work.'};
+    raw='https://'+raw;note='Added https:// to the start of your address.';
+  }
+  var u=tryURL(raw);
+  if(!u)return {err:'That does not look like a web address. Try something like https://example.com/page/'};
+  if(u.protocol!=='http:'&&u.protocol!=='https:')return {err:'Only http and https addresses work.'};
+  if(u.port&&u.port!=='80'&&u.port!=='443')return {err:'Only ports 80 and 443 work. Remove the port number from the address.'};
+  if(u.hostname.indexOf('.')<0)return {err:'The address needs a full domain name, such as example.com.'};
+  return {url:u.href,note:note};
+}
+
+/* collect links from HTML */
+function collect(html,finalUrl,withImages,keepSkipped){
+  var doc=new DOMParser().parseFromString(html,'text/html');
+  var base=finalUrl;
+  var b=doc.querySelector('base[href]');
+  if(b){var bu=tryURL((b.getAttribute('href')||'').trim(),finalUrl);if(bu&&/^https?:$/.test(bu.protocol))base=bu.href}
+  var page=tryURL(finalUrl);var pageReg=regDomain(page?page.hostname:'');
+  var seen={},items=[],stats={fragments:0,dupes:0,empty:0};
+  function add(raw,anchor,kind){
+    raw=String(raw||'').trim();
+    if(!raw){stats.empty++;return}
+    if(raw.charAt(0)==='#'){stats.fragments++;return}
+    var key,it;
+    var sm=/^([a-z][a-z0-9+.\-]*):/i.exec(raw);
+    if(sm&&!/^https?$/i.test(sm[1])){
+      key='skip:'+raw;
+      if(seen[key]){seen[key].count++;stats.dupes++;return}
+      var sc=sm[1].toLowerCase();
+      it={url:raw,anchor:anchor,kind:kind,internal:null,skip:'scheme',reason:sc==='data'?'Data address, not a web link':(sc==='mailto'||sc==='tel'||sc==='javascript'||sc==='sms')?sc+' link, not tested':'Not a web link ('+sc+')',count:1};
+      seen[key]=it;items.push(it);return;
+    }
+    var u=tryURL(raw,base);
+    if(!u||(u.protocol!=='http:'&&u.protocol!=='https:')){
+      key='skip:'+raw;if(seen[key]){seen[key].count++;return}
+      it={url:raw,anchor:anchor,kind:kind,internal:null,skip:'invalid',reason:'Not a valid web address',count:1};seen[key]=it;items.push(it);return;
+    }
+    u.hash='';
+    var href=u.href;
+    if(seen[href]){seen[href].count++;stats.dupes++;if(kind==='a'&&seen[href].kind==='img'){seen[href].kind='a';seen[href].anchor=anchor}return}
+    it={url:href,anchor:anchor,kind:kind,internal:regDomain(u.hostname)===pageReg,skip:'',reason:'',count:1,status:null,location:'',error:''};
+    if(href.length>2000){it.skip='long';it.reason='Address too long to test'}
+    seen[href]=it;items.push(it);
+  }
+  var as=doc.querySelectorAll('a[href]');
+  for(var i=0;i<as.length;i++){
+    var a=as[i],t=clean(a.textContent);
+    if(!t){var im=a.querySelector('img');if(im&&clean(im.getAttribute('alt')))t='[image] '+clean(im.getAttribute('alt'));else if(im)t='[image]'}
+    if(!t)t=clean(a.getAttribute('aria-label')||a.getAttribute('title'));
+    add(a.getAttribute('href'),t||'(no text)','a');
+  }
+  if(withImages){
+    var ims=doc.querySelectorAll('img[src]');
+    for(var j=0;j<ims.length;j++){var al=clean(ims[j].getAttribute('alt'));add(ims[j].getAttribute('src'),al?'[image] '+al:'(no alt text)','img')}
+  }
+  var wp=false;
+  var gen=doc.querySelector('meta[name="generator"]');
+  if(gen&&/wordpress/i.test(gen.getAttribute('content')||''))wp=true;
+  if(/\/wp-(content|includes)\//i.test(html)||/\/wp-json\b/i.test(html)||doc.querySelector('link[rel="https://api.w.org/"]'))wp=true;
+  if(!keepSkipped)items=items.filter(function(x){return !x.skip||x.skip!=='scheme'});
+  return {items:items,stats:stats,wp:wp};
+}
+
+/* classification */
+function cls(it){
+  if(it.skip)return 'skipped';
+  if(it.status===null||it.status===undefined)return 'pending';
+  var s=it.status;
+  if(s>=200&&s<300)return 'ok';
+  if(s>=300&&s<400)return 'redirect';
+  if(s>=400&&s<600)return 'broken';
+  return 'noconnect';
+}
+function fixFor(it){
+  var c=cls(it),s=it.status;
+  if(c==='redirect'){
+    if(s===301||s===308)return 'Moved for good. Update the link to point straight to the new address.';
+    return 'Temporary redirect. Check the destination, and keep the link if the redirect is meant to be there.';
+  }
+  if(c==='broken'){
+    if(s===404||s===410)return 'The page is gone. Update the link to the right page, or remove the link.';
+    if(s===403||s===401||s===429||s===999)return 'Some sites block automated checks. Open the link in a browser before you change it.';
+    if(s>=500)return 'The other site had an error. Retry later. If it keeps failing, check the destination or remove the link.';
+    return 'The server refused the request. Open the link in a browser. If it works there, leave it.';
+  }
+  if(c==='noconnect')return 'The check could not connect'+(it.error?' ('+it.error+')':'')+'. Retry once. If it still fails, check the destination or remove the link.';
+  return '';
+}
+function badge(it){
+  var c=cls(it),t,sym;
+  if(c==='ok'){sym='✓';t=it.status+' '+statusName(it.status)}
+  else if(c==='redirect'){sym='→';t=it.status+' '+statusName(it.status)}
+  else if(c==='broken'){sym='×';t=it.status+' '+statusName(it.status)}
+  else if(c==='noconnect'){sym='!';t='Could not connect'}
+  else if(c==='pending'){sym='•';t='Not checked'}
+  else {sym='•';t=it.skip==='over'?'Not checked':'Skipped'}
+  return {c:c,text:t,sym:sym};
+}
+function rank(it){var c=cls(it);return {broken:0,noconnect:1,redirect:2,ok:3,pending:4,skipped:5}[c]}
+function counts(){
+  var n={ok:0,redirect:0,broken:0,noconnect:0,skipped:0,pending:0};
+  st.items.forEach(function(it){n[cls(it)]++});
+  n.found=st.items.length;n.checked=n.ok+n.redirect+n.broken+n.noconnect;
+  return n;
+}
+function filterMatch(it){
+  var c=cls(it),f=st.filter;
+  if(f==='all')return true;
+  if(f==='broken')return c==='broken'||c==='noconnect';
+  if(f==='skipped')return c==='skipped'||c==='pending';
+  return c===f;
+}
+
+/* rendering */
+function td(label){var c=document.createElement('td');if(label)c.setAttribute('data-l',label);return c}
+function renderTable(){
+  var n=counts();
+  var rows=st.items.map(function(it,i){return {it:it,i:i}});
+  rows.sort(function(a,b){return rank(a.it)-rank(b.it)||a.i-b.i});
+  rows=rows.filter(function(r){return filterMatch(r.it)});
+  var total=rows.length;
+  if(rows.length>ROWCAP)rows=rows.slice(0,ROWCAP);
+  el.tbody.textContent='';
+  rows.forEach(function(r){
+    var it=r.it,b=badge(it),tr=document.createElement('tr');
+    var c1=td('');var sp=document.createElement('span');sp.className='blc-badge blc-b-'+b.c;
+    var sy=document.createElement('span');sy.setAttribute('aria-hidden','true');sy.textContent=b.sym;sp.appendChild(sy);
+    sp.appendChild(document.createTextNode(b.text));c1.appendChild(sp);tr.appendChild(c1);
+    var c2=td('URL');
+    if(it.skip==='scheme'||it.skip==='invalid'){c2.appendChild(document.createTextNode(trunc(it.url,160)))}
+    else{var a=document.createElement('a');a.href=it.url;a.target='_blank';a.rel='noopener noreferrer nofollow';a.textContent=it.url;c2.appendChild(a)}
+    var fx=it.skip?it.reason:fixFor(it);
+    if(it.status===null&&!it.skip)fx='Waiting to be checked.';
+    if(fx){var f=document.createElement('span');f.className='blc-fix';f.textContent=fx;c2.appendChild(f)}
+    tr.appendChild(c2);
+    var c3=td('Anchor text');c3.textContent=trunc(it.anchor||'',60);if((it.anchor||'').length>60)c3.title=it.anchor;tr.appendChild(c3);
+    var c4=td('Redirects to');
+    if(it.location){var lu=tryURL(it.location,it.url);var la=document.createElement('a');la.href=lu?lu.href:'#';la.target='_blank';la.rel='noopener noreferrer nofollow';la.textContent=lu?lu.href:it.location;c4.appendChild(la)}
+    tr.appendChild(c4);
+    var c5=td('Type');
+    if(it.internal!==null){var t1=document.createElement('span');t1.className='blc-tag';t1.textContent=it.internal?'Internal':'External';c5.appendChild(t1)}
+    if(it.kind==='img'){var t2=document.createElement('span');t2.className='blc-tag';t2.textContent='Image';c5.appendChild(t2)}
+    if(it.count>1){var t3=document.createElement('span');t3.className='blc-tag';t3.textContent='Used '+it.count+' times';c5.appendChild(t3)}
+    tr.appendChild(c5);
+    var c6=td('');var bt=document.createElement('button');bt.type='button';bt.textContent='Copy URL';bt.setAttribute('data-copy',String(r.i));bt.setAttribute('aria-label','Copy URL '+it.url);c6.appendChild(bt);tr.appendChild(c6);
+    el.tbody.appendChild(tr);
+  });
+  if(total>ROWCAP){
+    var tr2=document.createElement('tr');var cc=td('');cc.colSpan=6;cc.textContent='Showing the first '+ROWCAP+' of '+total+' rows. The CSV has every row.';tr2.appendChild(cc);el.tbody.appendChild(tr2);
+  }
+  el.none.hidden=total>0;
+}
+function renderSummary(){
+  var n=counts();
+  var defs=[['Links found',n.found,'none'],['Checked',n.checked,'none'],['OK (2xx)',n.ok,'ok'],['Redirects (3xx)',n.redirect,'redirect'],['Broken (4xx, 5xx)',n.broken,'broken'],['Could not connect',n.noconnect,'none']];
+  el.cards.textContent='';
+  defs.forEach(function(d){var c=document.createElement('div');c.className='blc-sc blc-s-'+d[2];var b=document.createElement('b');b.textContent=String(d[1]);var s=document.createElement('span');s.textContent=d[0];c.appendChild(b);c.appendChild(s);el.cards.appendChild(c)});
+  var labs={all:'All ('+n.found+')',broken:'Broken ('+(n.broken+n.noconnect)+')',redirect:'Redirects ('+n.redirect+')',ok:'OK ('+n.ok+')',skipped:'Skipped ('+(n.skipped+n.pending)+')'};
+  var sp=document.querySelectorAll('#blc-filter span[data-k]');
+  for(var i=0;i<sp.length;i++)sp[i].textContent=labs[sp[i].getAttribute('data-k')];
+  var retryable=n.pending+n.noconnect;
+  el.retry.hidden=!(retryable>0)||st.running;
+  el.retry.textContent='Retry '+retryable+' link'+(retryable===1?'':'s')+' that did not finish';
+  el.copyB.disabled=(n.broken+n.noconnect)===0;
+  el.csv.disabled=n.found===0;
+}
+function renderAll(){renderSummary();renderTable()}
+function progress(done,total,label){
+  var pct=total?Math.round(100*done/total):0;
+  el.barFill.style.width=pct+'%';el.bar.setAttribute('aria-valuenow',String(pct));
+  el.progLabel.textContent=label;
+  var n=counts();
+  el.counts.textContent='OK '+n.ok+', redirects '+n.redirect+', broken '+n.broken+', could not connect '+n.noconnect+'.';
+}
+function fillLegend(){
+  var L=['2xx (OK): the link works.','3xx (redirect): the link works but sends visitors to another address. For a 301 or 308, link straight to the new address.','4xx (broken): 404 and 410 mean the page is gone, so update or remove the link. 403, 429 and 999 often mean the site blocks automated checks, so open it in a browser to be sure.','5xx (server error): the other site had a problem. Retry later.','Could not connect: the check timed out, the host was not found or the address was refused. Retry once, then check the destination.','Skipped or not checked: mailto, tel and javascript links, and links beyond the 60 link limit.'];
+  el.legend.textContent='';
+  L.forEach(function(t){var li=document.createElement('li');li.textContent=t;el.legend.appendChild(li)});
+}
+function renderInfo(){
+  var i=st.info;if(!i){el.info.textContent='';return}
+  el.info.textContent='';
+  function p(t){var e=document.createElement('p');e.textContent=t;el.info.appendChild(e)}
+  p('Page tested: '+i.finalUrl+' (status '+i.status+').');
+  if(i.note)p(i.note);
+  p(i.summary);
+  if(i.truncated)p('This page is very large and was cut at 1 MB. Links after the cut were not found and are not checked.');
+  if(i.capNote)p(i.capNote);
+}
+function renderWp(wp){
+  el.wp.textContent='';
+  if(!wp){el.wp.hidden=true;return}
+  el.wp.hidden=false;
+  var s=document.createElement('strong');s.textContent='This looks like a WordPress site';el.wp.appendChild(s);
+  var intro=document.createElement('span');intro.textContent='Practical ways to fix what you find:';el.wp.appendChild(intro);
+  var ul=document.createElement('ul');
+  ['Edit links in the block editor: open the post or page, click the link text, then change or unlink it.','Check Appearance, Menus and your widgets. A dead link in a menu or widget shows up on every page.','For an old address you cannot remove, add a redirect. A redirects plugin is easiest. A server rule is faster and lighter on your site.','On a page built with the classic editor, edit the link in the Visual or Text tab.'].forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+  el.wp.appendChild(ul);
+}
+
+/* busy state */
+function busy(on){
+  st.running=on;
+  el.go.disabled=on;el.reset.disabled=on;el.url.disabled=on;
+  var all=document.querySelectorAll('#blc-root input[type=radio][name="blc-scope"],#blc-root input[name="blc-cap"],#blc-img,#blc-skip');
+  for(var i=0;i<all.length;i++)all[i].disabled=on;
+  el.cancel.hidden=!on;
+  if(!on)el.prog.hidden=true;else el.prog.hidden=false;
+}
+
+/* checking */
+async function checkBatches(list,total,doneStart){
+  var done=doneStart;
+  for(var k=0;k<list.length;k+=BATCH){
+    if(st.cancelled)return 'cancelled';
+    var chunk=list.slice(k,k+BATCH);
+    progress(done,total,'Checking links: '+done+' of '+total);
+    var data;
+    try{data=await callApi('status',{urls:chunk.map(function(it){return it.url})},st.ctrl.signal)}
+    catch(err){
+      if(err&&err.name==='AbortError')return 'cancelled';
+      setMsg(friendly(err)+' '+(counts().checked)+' links were checked before this. You can retry the rest.',true);
+      return 'failed';
+    }
+    var res=Array.isArray(data.results)?data.results:[];
+    chunk.forEach(function(it,j){
+      var r=null;
+      if(res.length===chunk.length)r=res[j];
+      else{for(var q=0;q<res.length;q++){if(res[q]&&(res[q].url===it.url)){r=res[q];break}}}
+      if(!r||typeof r!=='object')return;
+      it.status=(typeof r.status==='number')?r.status:0;
+      it.location=typeof r.location==='string'?r.location:'';
+      it.error=typeof r.error==='string'?r.error:(it.status===0?'no reply':'');
+    });
+    done+=chunk.length;
+    progress(done,total,'Checking links: '+Math.min(done,total)+' of '+total);
+    renderAll();
+  }
+  return 'done';
+}
+function finishNote(outcome){
+  var n=counts();
+  if(outcome==='cancelled')setMsg('Cancelled. '+n.checked+' links were checked. The results below are partial.',false);
+  else if(outcome==='failed'){/* message already set */}
+  else{
+    setMsg('',false);
+    var b=n.broken+n.noconnect;
+    say('Check finished. '+b+' broken or unreachable links, '+n.redirect+' redirects, '+n.ok+' OK.');
+  }
+}
+
+async function runCheck(){
+  if(st.running)return;
+  var parsed=parseUrlInput();
+  el.urlE.textContent='';el.url.removeAttribute('aria-invalid');
+  if(parsed.err){el.urlE.textContent=parsed.err;el.url.setAttribute('aria-invalid','true');el.url.focus();return}
+  setMsg('',false);
+  st.ctrl=new AbortController();st.cancelled=false;
+  busy(true);
+  el.empty.hidden=true;
+  progress(0,0,'Fetching the page');
+  var outcome='done';
+  try{
+    var d;
+    try{d=await callApi('fetch',{url:parsed.url,max_kb:1024},st.ctrl.signal)}
+    catch(err){
+      if(err&&err.name==='AbortError'){setMsg('Cancelled before the page was fetched.',false);el.empty.hidden=!!st.items.length;return}
+      setMsg(friendly(err),true);el.empty.hidden=!!st.items.length;return;
+    }
+    var status=typeof d.status==='number'?d.status:0;
+    var finalUrl=(typeof d.final_url==='string'&&d.final_url)||parsed.url;
+    if(d.error&&!d.body){setMsg('The page could not be fetched: '+d.error,true);el.empty.hidden=!!st.items.length;return}
+    if(status===0||status>=400){
+      var why=status===0?'no reply came back':'it returned '+status+(NAMES[status]?' ('+NAMES[status]+')':'');
+      var extra=(status===403||status===401||status===429)?' Some sites refuse automated requests. Open the page in a browser to check it is really blocked.':'';
+      setMsg('The page itself failed: '+why+'. Fix or choose another page first. Links on an error page are not worth testing.'+extra,true);
+      el.empty.hidden=!!st.items.length;return;
+    }
+    if(status>=300){setMsg('The page kept redirecting and never settled. Try the final address, or check the chain with a redirect checker.',true);el.empty.hidden=!!st.items.length;return}
+    var ct=hdr(d.headers,'content-type');
+    if(d.binary||(ct&&!/html/i.test(ct))){setMsg('This address is not a web page'+(ct?' (content type '+ct.split(';')[0]+')':'')+'. Enter the address of an HTML page to check its links.',true);el.empty.hidden=!!st.items.length;return}
+    var body=typeof d.body==='string'?d.body:'';
+    if(!body.trim()){setMsg('The page came back empty, so there are no links to check.',true);el.empty.hidden=!!st.items.length;return}
+    var pu=tryURL(finalUrl);st.pageHost=pu?pu.hostname:'';
+    var col=collect(body,finalUrl,el.img.checked,el.skip.checked);
+    var scope=radio('blc-scope');
+    var all=col.items;
+    var totalUnique=all.filter(function(x){return !x.skip||x.skip==='long'||x.skip==='invalid'}).length;
+    var scoped=all.filter(function(it){
+      if(it.skip==='scheme')return scope==='all';
+      if(scope==='internal')return it.internal===true;
+      if(scope==='external')return it.internal===false;
+      return true;
+    });
+    var web=scoped.filter(function(it){return !it.skip});
+    var outside=all.filter(function(it){return !it.skip}).length-web.length;
+    var order=web.slice();
+    if(radio('blc-cap')==='internal'){order=order.filter(function(x){return x.internal}).concat(order.filter(function(x){return !x.internal}))}
+    var tocheck=order.slice(0,MAXLINKS);
+    var over=order.slice(MAXLINKS);
+    over.forEach(function(it){it.skip='over';it.reason='Not checked: over the '+MAXLINKS+' link limit for one run'});
+    st.items=scoped;
+    var infoSum=totalUnique+' unique link'+(totalUnique===1?'':'s')+' found on the page.';
+    var skippedN=scoped.filter(function(x){return x.skip==='scheme'}).length;
+    if(skippedN)infoSum+=' '+skippedN+' mailto, tel or similar link'+(skippedN===1?' is':'s are')+' listed as skipped.';
+    if(col.stats.fragments)infoSum+=' '+col.stats.fragments+' same page anchor link'+(col.stats.fragments===1?' was':'s were')+' ignored.';
+    if(col.stats.dupes)infoSum+=' '+col.stats.dupes+' duplicate'+(col.stats.dupes===1?' was':'s were')+' merged.';
+    if(outside>0)infoSum+=' '+outside+' link'+(outside===1?' is':'s are')+' outside your "'+(scope==='internal'?'internal links only':'external links only')+'" choice and left out.';
+    var capNote='';
+    if(over.length)capNote=over.length+' link'+(over.length===1?' was':'s were')+' not checked because each run tests up to '+MAXLINKS+' links to protect the free service. Run it again with "Internal links only" or "External links only" to cover the rest.';
+    st.info={finalUrl:finalUrl,status:status,note:parsed.note,summary:infoSum,truncated:!!d.truncated,capNote:capNote};
+    st.filter='all';setRadio('blc-f','all');
+    el.res.hidden=false;renderInfo();renderWp(col.wp);renderAll();
+    if(!tocheck.length){
+      setMsg(web.length===0&&all.length===0?'No links were found on this page.':'There are no web links to test with these choices. Try "All links".',false);
+      return;
+    }
+    outcome=await checkBatches(tocheck,tocheck.length,0);
+    finishNote(outcome);
+  }catch(e){
+    setMsg('Something unexpected went wrong. Please try again.',true);
+  }finally{
+    busy(false);renderAll();
+  }
+}
+async function retry(){
+  if(st.running)return;
+  var list=st.items.filter(function(it){return !it.skip&&(it.status===null||it.status===0||cls(it)==='noconnect')});
+  if(!list.length)return;
+  list.forEach(function(it){it.status=null;it.error='';it.location=''});
+  st.ctrl=new AbortController();st.cancelled=false;
+  setMsg('',false);busy(true);
+  try{var o=await checkBatches(list,list.length,0);finishNote(o)}
+  catch(e){setMsg('Something unexpected went wrong. Please try again.',true)}
+  finally{busy(false);renderAll()}
+}
+function cancel(){st.cancelled=true;if(st.ctrl)st.ctrl.abort()}
+
+/* copy and csv */
+function copyText(text,btn){
+  var orig=btn.textContent;
+  function ok(){btn.textContent='Copied';say('Copied');setTimeout(function(){btn.textContent=orig},1600)}
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    var done=false;try{done=document.execCommand('copy')}catch(e){done=false}
+    document.body.removeChild(ta);
+    if(done){ok();return}
+    el.fb.hidden=false;el.fb.value=text;el.fb.focus();el.fb.select();say('Copy was blocked. The text is selected, press Control and C.');
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback)}else fallback();
+}
+function brokenText(){
+  return st.items.filter(function(it){var c=cls(it);return c==='broken'||c==='noconnect'}).map(function(it){var b=badge(it);return it.url+' ('+b.text+')'}).join('\n');
+}
+function csvCell(v){
+  var s=String(v===null||v===undefined?'':v);
+  if(/^[=+\-@\t\r]/.test(s))s="'"+s;
+  return '"'+s.replace(/"/g,'""')+'"';
+}
+function csvText(){
+  var head=['Status code','Status','Link URL','Anchor text','Redirects to','Type','Kind','Suggested fix'];
+  var rows=st.items.map(function(it,i){return {it:it,i:i}});
+  rows.sort(function(a,b){return rank(a.it)-rank(b.it)||a.i-b.i});
+  var lines=[head.map(csvCell).join(',')];
+  rows.forEach(function(r){
+    var it=r.it,b=badge(it);
+    lines.push([(it.status===null||it.status===undefined)?'':it.status,b.text,it.url,it.anchor||'',it.location||'',it.internal===null?'':(it.internal?'Internal':'External'),it.kind==='img'?'Image':'Link',it.skip?it.reason:fixFor(it)].map(csvCell).join(','));
+  });
+  return lines.join('\r\n');
+}
+function downloadCsv(){
+  var blob=new Blob(['﻿'+csvText()],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a');a.download='broken-links.csv';
+  try{
+    var u=URL.createObjectURL(blob);a.href=u;document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(u)},2000);say('CSV downloaded');
+  }catch(e){setMsg('Your browser blocked the download. Use Copy broken links instead.',true)}
+}
+
+function resetAll(){
+  if(st.running)return;
+  el.url.value=SAMPLE;el.urlE.textContent='';el.url.removeAttribute('aria-invalid');
+  setRadio('blc-scope','all');setRadio('blc-cap','first');el.img.checked=false;el.skip.checked=true;
+  st.items=[];st.info=null;st.filter='all';setRadio('blc-f','all');
+  setMsg('',false);el.res.hidden=true;el.empty.hidden=false;el.fb.hidden=true;el.tbody.textContent='';
+}
+
+/* events */
+el.go.addEventListener('click',runCheck);
+el.cancel.addEventListener('click',cancel);
+el.reset.addEventListener('click',resetAll);
+el.retry.addEventListener('click',retry);
+el.url.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();runCheck()}});
+el.url.addEventListener('input',function(){if(el.urlE.textContent){el.urlE.textContent='';el.url.removeAttribute('aria-invalid')}});
+el.copyB.addEventListener('click',function(){copyText(brokenText(),el.copyB)});
+el.csv.addEventListener('click',downloadCsv);
+el.tbody.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('button[data-copy]'):null;if(!b)return;
+  var it=st.items[parseInt(b.getAttribute('data-copy'),10)];if(it)copyText(it.url,b);
+});
+document.querySelectorAll('input[name="blc-f"]').forEach(function(r){r.addEventListener('change',function(){st.filter=radio('blc-f');renderTable()})});
+fillLegend();
+})();
+</script>
+</div>

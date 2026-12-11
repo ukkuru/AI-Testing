@@ -1,0 +1,463 @@
+<div class="card rdc-card" id="rdc-root">
+<style>
+.rdc-card{padding:clamp(18px,4vw,32px);color:var(--body);font-family:var(--f-body)}
+.rdc-card *{box-sizing:border-box}
+.rdc-note{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.5}
+.rdc-form{display:grid;grid-template-columns:1fr;gap:16px}
+.rdc-f{min-width:0}
+.rdc-f label,.rdc-q legend{display:block;font-weight:700;color:var(--navy);font-size:15px;margin:0 0 4px;padding:0}
+.rdc-f input[type=text]{width:100%;min-height:52px;border:1.5px solid #8896A6;border-radius:12px;padding:10px 14px;font:inherit;font-size:16px;background:#fff;color:var(--navy)}
+.rdc-f input[aria-invalid="true"]{border-color:var(--rust);border-width:2px}
+.rdc-h{font-size:13px;color:var(--muted);margin:4px 0 0;line-height:1.4}
+.rdc-e{font-size:14px;color:var(--rust);font-weight:600;margin:6px 0 0;line-height:1.4}
+.rdc-e:empty{display:none}
+.rdc-q{margin:0;padding:0;border:0;min-width:0}
+.rdc-seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rdc-seg label{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:112px;padding:8px 20px;border:1.5px solid #8896A6;border-radius:14px;background:#fff;color:var(--navy);font-weight:600;font-size:15px;cursor:pointer;margin:0}
+.rdc-seg input[type=radio]{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.rdc-seg label:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+.rdc-seg label:has(input:focus-visible){outline:2px solid var(--teal);outline-offset:2px}
+.rdc-seg label:hover{border-color:var(--teal)}
+.rdc-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rdc-card button{font:inherit;cursor:pointer;min-height:48px;padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:600}
+.rdc-card button.rdc-primary{background:var(--mint);border-color:var(--mint);color:var(--navy);font-weight:700}
+.rdc-card button:hover{border-color:var(--teal)}
+.rdc-card button[disabled]{opacity:.6;cursor:not-allowed}
+.rdc-card button[hidden]{display:none}
+.rdc-card :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.rdc-status{margin:14px 0 0;font-weight:600;color:var(--navy);min-height:0;display:flex;align-items:center;gap:10px}
+.rdc-status:empty{display:none}
+.rdc-spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--teal);border-radius:50%;animation:rdc-rot .8s linear infinite;flex:none}
+@keyframes rdc-rot{to{transform:rotate(360deg)}}
+.rdc-err{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#FDEDE5;color:var(--rust);font-weight:600;line-height:1.5;border:1px solid #F0C4AE}
+.rdc-err:empty{display:none}
+.rdc-err small{display:block;font-weight:400;color:var(--navy);margin-top:4px;font-size:14px}
+.rdc-res{margin-top:22px}
+.rdc-empty{background:var(--teal-bg);border-radius:14px;padding:16px;color:var(--navy);line-height:1.5}
+.rdc-verdict{border-radius:16px;padding:16px 18px;border:1.5px solid}
+.rdc-verdict h3{font-family:var(--f-head);font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rdc-verdict p{margin:0;line-height:1.55;color:var(--navy)}
+.rdc-v-good{background:#E3F4EA;border-color:#8CCBA5}
+.rdc-v-good h3{color:var(--pass)}
+.rdc-v-okay{background:#FFF4DB;border-color:#E6C46C}
+.rdc-v-okay h3{color:#7A4B00}
+.rdc-v-bad{background:#FDEDE5;border-color:#E9AE92}
+.rdc-v-bad h3{color:var(--rust)}
+.rdc-ico{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:currentColor;flex:none}
+.rdc-ico i{font-style:normal;color:#fff;font-size:15px;line-height:1;font-weight:700}
+.rdc-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(min-width:900px){.rdc-stats{grid-template-columns:repeat(4,1fr)}}
+.rdc-stat{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--mist);min-width:0}
+.rdc-stat dt{font-size:13px;color:var(--muted);margin:0 0 4px}
+.rdc-stat dd{margin:0;font-weight:700;color:var(--navy);font-size:17px;overflow-wrap:anywhere}
+.rdc-stat.rdc-wide{grid-column:1/-1}
+.rdc-stat .rdc-urlrow{margin-top:0}
+.rdc-stat .rdc-u{font-size:15px;font-weight:600}
+.rdc-sub{font-family:var(--f-head);color:var(--navy);font-size:19px;margin:24px 0 10px}
+.rdc-iss{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rdc-iss li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;border-left-width:5px}
+.rdc-iss li.rdc-l-good{border-left-color:var(--pass)}
+.rdc-iss li.rdc-l-info{border-left-color:var(--teal)}
+.rdc-iss li.rdc-l-warn{border-left-color:#C28A00}
+.rdc-iss li.rdc-l-bad{border-left-color:var(--rust)}
+.rdc-lv{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-right:8px;vertical-align:1px}
+.rdc-l-good .rdc-lv{background:#E3F4EA;color:var(--pass)}
+.rdc-l-info .rdc-lv{background:var(--teal-bg);color:var(--teal-ink)}
+.rdc-l-warn .rdc-lv{background:#FFF4DB;color:#7A4B00}
+.rdc-l-bad .rdc-lv{background:#FDEDE5;color:var(--rust)}
+.rdc-iss strong{color:var(--navy)}
+.rdc-iss p{margin:6px 0 0;line-height:1.55;font-size:15px}
+.rdc-tl{list-style:none;margin:0;padding:0;position:relative}
+.rdc-hop{position:relative;padding:0 0 0 46px}
+.rdc-hop:before{content:"";position:absolute;left:15px;top:32px;bottom:-4px;width:2px;background:var(--line)}
+.rdc-hop:last-child:before{display:none}
+.rdc-num{position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.rdc-hb{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;min-width:0}
+.rdc-hh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.rdc-step{font-weight:700;color:var(--navy)}
+.rdc-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:14px;line-height:1.4}
+.rdc-s2{background:#E3F4EA;color:var(--pass)}
+.rdc-s3{background:#E8EEF7;color:var(--navy)}
+.rdc-s4{background:#FDEDE5;color:var(--rust)}
+.rdc-ms{font-size:14px;color:var(--muted)}
+.rdc-urlrow{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+.rdc-u{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:break-word;color:var(--navy);font-size:15px;line-height:1.45}
+.rdc-card button.rdc-cp{min-height:44px;min-width:76px;padding:6px 14px;font-size:14px;flex:none}
+.rdc-meta{font-size:13px;color:var(--muted);margin:6px 0 0;overflow-wrap:anywhere}
+.rdc-hm{font-size:14px;color:var(--rust);font-weight:600;margin:6px 0 0;overflow-wrap:anywhere}
+.rdc-arrow{margin:8px 0 8px;font-size:14px;color:var(--teal-ink);font-weight:600}
+.rdc-arrow span{font-size:18px;margin-right:6px}
+.rdc-hop+.rdc-hop{margin-top:0}
+.rdc-gap{height:4px}
+.rdc-copyrow{margin-top:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rdc-cs{font-weight:600;color:var(--pass)}
+.rdc-sum{width:100%;min-height:140px;border:1px solid var(--line);border-radius:12px;padding:10px;font:13px/1.4 monospace;margin-top:10px;color:var(--navy)}
+.rdc-fine{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+.rdc-ref{width:100%;border-collapse:collapse;font-size:15px}
+.rdc-ref th,.rdc-ref td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+.rdc-ref th{color:var(--navy);background:var(--mist)}
+.rdc-ref td:first-child,.rdc-ref th:first-child{white-space:nowrap;font-weight:700;color:var(--navy);padding-right:12px}
+@media(prefers-reduced-motion:reduce){.rdc-card *{transition:none!important;animation:none!important}}
+</style>
+<p class="rdc-note" id="rdc-priv">The address you enter is sent to QualiPulse's server so it can fetch the page for you. Nothing is stored and results are not saved. Each check uses one server call, and each visitor gets 60 calls an hour.</p>
+<div class="rdc-form">
+<div class="rdc-f"><label for="rdc-url">Web address to check</label>
+<input type="text" id="rdc-url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="http://wikipedia.org" aria-describedby="rdc-url-h rdc-url-e">
+<p class="rdc-h" id="rdc-url-h">Paste a full link or just the domain. Public http and https addresses on the standard ports only. One address per check.</p>
+<p class="rdc-e" id="rdc-url-e" role="alert"></p></div>
+<fieldset class="rdc-q"><legend>Browser type</legend><p class="rdc-h">Some sites send phones to a different address. Choose the visitor you want to test.</p>
+<div class="rdc-seg"><label><input type="radio" name="rdc-ua" value="default" checked>Desktop</label><label><input type="radio" name="rdc-ua" value="mobile">Mobile</label></div></fieldset>
+<div class="rdc-actions"><button type="button" class="rdc-primary" id="rdc-go">Check redirects</button><button type="button" id="rdc-cancel" hidden>Cancel check</button><button type="button" id="rdc-reset">Reset to starting choices</button></div>
+</div>
+<p class="rdc-status" id="rdc-status" role="status"></p>
+<div class="rdc-err" id="rdc-err" role="alert"></div>
+<div class="rdc-res" id="rdc-res"><div class="rdc-empty">Press Check redirects to trace the sample address, or type your own. You will get every hop, its status code and a plain English verdict.</div></div>
+<textarea class="rdc-sum" id="rdc-sum" readonly hidden aria-label="Report text to copy"></textarea>
+<script>
+(function(){
+var API='https://qualipulse.tech/wp-json/qpc/v1/';
+var SAMPLE='http://wikipedia.org';
+var NAMES={200:'OK',201:'Created',202:'Accepted',204:'No Content',206:'Partial Content',300:'Multiple Choices',301:'Moved Permanently',302:'Found',303:'See Other',304:'Not Modified',305:'Use Proxy',307:'Temporary Redirect',308:'Permanent Redirect',400:'Bad Request',401:'Unauthorized',403:'Forbidden',404:'Not Found',405:'Method Not Allowed',406:'Not Acceptable',408:'Request Timeout',410:'Gone',429:'Too Many Requests',451:'Unavailable For Legal Reasons',500:'Server Error',501:'Not Implemented',502:'Bad Gateway',503:'Service Unavailable',504:'Gateway Timeout'};
+var $=function(id){return document.getElementById(id)};
+var urlEl=$('rdc-url'),goEl=$('rdc-go'),cancelEl=$('rdc-cancel'),resetEl=$('rdc-reset');
+var statusEl=$('rdc-status'),errEl=$('rdc-err'),resEl=$('rdc-res'),fieldErr=$('rdc-url-e'),sumEl=$('rdc-sum');
+var EMPTY=resEl.innerHTML;
+var running=false,seq=0,ctrl=null,cancelled=false,timedOut=false,timer=null,last=null;
+
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function isNum(n){return typeof n==='number'&&isFinite(n)}
+function str(v){return typeof v==='string'?v:''}
+function codeName(s){
+ if(s===0)return 'No response';
+ if(NAMES[s])return NAMES[s];
+ if(s>=200&&s<300)return 'Success';
+ if(s>=300&&s<400)return 'Redirect';
+ if(s>=400&&s<500)return 'Client Error';
+ if(s>=500&&s<600)return 'Server Error';
+ return 'Unexpected status';
+}
+function codeLabel(s){return s===0?'No response':s+' '+codeName(s)}
+function badgeCls(s){return s>=200&&s<300?'rdc-s2':(s>=300&&s<400?'rdc-s3':'rdc-s4')}
+function ms(n){return isNum(n)?Math.round(n).toLocaleString('en-US')+' ms':'time unknown'}
+function uaValue(){var r=document.querySelector('input[name="rdc-ua"]:checked');return r&&r.value==='mobile'?'mobile':'default'}
+function uaLabel(){return uaValue()==='mobile'?'Mobile':'Desktop'}
+
+/* Input checks happen in the browser first so mistakes get a specific message without a server call. */
+function normalize(raw){
+ var s=String(raw==null?'':raw).trim(),note='';
+ if(!s)return {err:'Enter a web address to check, for example example.com/old-page.'};
+ if(/\s/.test(s))return {err:'Remove the spaces inside the address. Check one address at a time.'};
+ var m=/^([a-z][a-z0-9+.\-]*):\/\//i.exec(s);
+ if(m){
+  if(!/^https?$/i.test(m[1]))return {err:'Only http and https addresses can be checked. This one starts with "'+m[1]+'://".'};
+ }else if(/^(mailto|tel|javascript|data|ftp|file):/i.test(s)){
+  return {err:'Only http and https web addresses can be checked.'};
+ }else{
+  s='https://'+s;note='The address had no scheme, so https:// was added.';
+ }
+ var u;
+ try{u=new URL(s)}catch(e){return {err:'That does not look like a valid web address. Try something like https://example.com/page.'}}
+ var h=u.hostname;
+ if(!h||(h.indexOf('.')<0&&h.indexOf(':')<0)||/^localhost$/i.test(h))return {err:'Use a public domain such as example.com. Local and internal names cannot be checked.'};
+ if(u.port&&u.port!=='80'&&u.port!=='443')return {err:'Only the standard ports 80 and 443 can be checked. Remove ":'+u.port+'" from the address.'};
+ return {url:s,note:note};
+}
+
+/* Network layer: the only place that talks to the server. */
+function post(path,body,signal){
+ var opts={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)};
+ if(signal)opts.signal=signal;
+ return fetch(API+path,opts).then(function(r){
+  return r.text().then(function(t){
+   var j=null;try{j=JSON.parse(t)}catch(e){}
+   return {ok:r.ok,status:r.status,json:j};
+  });
+ });
+}
+
+function normChain(d){
+ if(!d||typeof d!=='object'||!Array.isArray(d.hops))return null;
+ var hops=[];
+ d.hops.forEach(function(h){
+  if(!h||typeof h!=='object')return;
+  var st=Number(h.status);
+  hops.push({url:str(h.url),status:isFinite(st)?Math.round(st):0,ms:isNum(h.ms)?h.ms:null,server:str(h.server),ctype:str(h.content_type),
+   location:str(h.location),meta:h.meta_refresh?(typeof h.meta_refresh==='string'?h.meta_refresh:'yes'):'',error:str(h.error),blocked:!!h.blocked});
+ });
+ if(!hops.length)return null;
+ var total=isNum(d.total_ms)?d.total_ms:null;
+ if(total==null){var t=0,any=false;hops.forEach(function(h){if(h.ms!=null){t+=h.ms;any=true}});total=any?t:null}
+ return {requested:str(d.requested)||hops[0].url,hops:hops,loop:!!d.loop,truncated:!!d.truncated,total:total};
+}
+
+function parts(u){
+ try{var p=new URL(u);return {proto:p.protocol,host:p.hostname.toLowerCase(),bare:p.hostname.toLowerCase().replace(/^www\./,''),path:p.pathname,search:p.search}}catch(e){return null}
+}
+function isRedir(h){return h.status>=300&&h.status<400}
+function short(u){return u.length>70?u.slice(0,67)+'...':u}
+
+function analyse(c){
+ var hops=c.hops,n=hops.length,lastHop=hops[n-1],issues=[],redirects=0,tempLooksPerm=false,permOnly=true,anyTemp=false,cross=false,meta=false;
+ hops.forEach(function(h){if(isRedir(h)&&h.location)redirects++});
+ var anyBlocked=hops.some(function(h){return h.blocked});
+ var lastRedirects=isRedir(lastHop)&&!!lastHop.location;
+ var reached=!c.loop&&!c.truncated&&!anyBlocked&&!lastRedirects;
+ var finalErr=reached&&(lastHop.status===0||lastHop.status>=400);
+
+ for(var i=0;i<n;i++){
+  var h=hops[i];
+  if(!isRedir(h)||!h.location)continue;
+  var to=h.location||(hops[i+1]&&hops[i+1].url)||'';
+  var a=parts(h.url),b=parts(to),step=i+1,temp=(h.status===302||h.status===307);
+  if(h.status!==301&&h.status!==308)permOnly=false;
+  if(temp)anyTemp=true;
+  var kinds=[];
+  if(a&&b){
+   var sameHost=a.host===b.host;
+   if(a.proto==='http:'&&b.proto==='https:'&&sameHost){kinds.push('https');
+    issues.push({level:'good',title:'Step '+step+': http to https on the same host',text:'This sends visitors to the secure version of the page. That is what you want.',fix:'No fix needed. Make sure your internal links and sitemap use the https address.'});}
+   if(a.bare===b.bare&&!sameHost){kinds.push('www');
+    issues.push({level:'info',title:'Step '+step+': '+(b.host.indexOf('www.')===0?'non www to www':'www to non www')+' redirect',text:'The address moves between the www and non www version of the same site. One version should win.',fix:'Pick one version, redirect the other to it, and use the chosen one in links, canonical tags and your sitemap.'});}
+   if(a.proto===b.proto&&sameHost&&a.search===b.search&&a.path!==b.path&&a.path.replace(/\/+$/,'')===b.path.replace(/\/+$/,'')){kinds.push('slash');
+    issues.push({level:'info',title:'Step '+step+': trailing slash only',text:'The address changes only by adding or removing a final slash.',fix:'Link to the final form directly so visitors and crawlers skip this hop.'});}
+   if(a.bare!==b.bare){cross=true;
+    issues.push({level:'info',title:'Step '+step+': moves to a different domain',text:'The redirect leaves '+a.host+' for '+b.host+'. That is normal for a planned site move or a short link.',fix:'If you did not plan this, check who controls the redirect. If you did, confirm every old URL maps to its closest new page.'});}
+  }
+  if(temp){
+   if(kinds.length){tempLooksPerm=true;
+    issues.push({level:'warn',title:'Step '+step+': '+h.status+' temporary redirect that looks permanent',text:'A '+h.status+' says the move is temporary, yet this redirect looks like a permanent clean up. Search engines may keep the old address in their index.',fix:'Check this is intended. If the move is permanent, change it to a 301 or 308.'});}
+   else issues.push({level:'info',title:'Step '+step+': '+h.status+' temporary redirect',text:'A '+h.status+' tells search engines the old address will come back. That suits a short promotion or a test, not a permanent move.',fix:'Check this is intended. If the move is permanent, use a 301 or 308.'});
+  }
+ }
+ if(!c.loop&&!c.truncated&&redirects>2)issues.unshift({level:'warn',title:'Redirect chain with '+redirects+' hops',text:'Googlebot can follow up to 10 hops, but each extra hop adds waiting time for visitors and some tools give up sooner. Google advises redirecting straight to the final destination.',fix:'Point the first address directly at the final URL. Then update internal links and your sitemap to use the final URL.'});
+ if(c.loop)issues.unshift({level:'bad',title:'Redirect loop',text:'The chain comes back to an address it already visited, so it never ends. Browsers show a "too many redirects" error and search engines drop the page.',fix:'Find the rule that sends the page back, often a conflict between an http to https rule, a www rule and a plugin or CDN setting. Remove one of them.'});
+ if(c.truncated&&!c.loop)issues.unshift({level:'warn',title:'Chain cut off',text:'The tool stopped following redirects after 10 hops, so the final page was not reached. That is far too many.',fix:'Shorten the chain so the first address redirects straight to the final page.'});
+ hops.forEach(function(h,i){
+  if(h.meta){meta=true;issues.push({level:'warn',title:'Step '+(i+1)+': meta refresh found',text:'This page sends visitors on with a meta refresh tag'+(h.meta!=='yes'?' ('+short(h.meta)+')':'')+', not a server redirect. It is slower and less clear for search engines.',fix:'Replace the meta refresh with a server side 301 redirect.'});}
+  if(h.blocked)issues.push({level:'bad',title:'Step '+(i+1)+': next address refused',text:'The redirect points somewhere this tool will not fetch, such as a private address or a non standard port.',fix:'Check the Location header. A public redirect should lead to a public https address on a standard port.'});
+  if(h.status===0)issues.push({level:'bad',title:'Step '+(i+1)+': no response',text:(h.error?'The server reported: '+h.error+'. ':'')+'This can mean the domain does not exist, the connection timed out, or the site refused the request.',fix:'Open the address in a browser, check the domain spelling and DNS, then run the check again.'});
+ });
+ if(lastRedirects&&!c.loop&&!c.truncated&&!anyBlocked)issues.push({level:'warn',title:'Chain ended on a redirect',text:'The last response was still a redirect, so the final page was not confirmed.',fix:'Run the check again. If it repeats, look for a redirect that points at itself or at a page that errors.'});
+ if(!lastRedirects&&isRedir(lastHop)&&!lastHop.location)issues.push({level:'warn',title:'Redirect without a destination',text:'The server answered '+lastHop.status+' but did not say where to go.',fix:'Make sure the redirect sends a Location header with the full target address.'});
+ if(finalErr&&lastHop.status>=400){
+  var s=lastHop.status,t='The chain ends on a '+codeLabel(s)+' response.',f='Redirect the old address to the closest live page, or restore the missing page.';
+  if(s===410){t='The chain ends on 410 Gone, which says the page was removed on purpose.';f='If that is intended, no change is needed. Otherwise redirect to a relevant page.'}
+  else if(s===403||s===401||s===429){t='The chain ends on '+codeLabel(s)+'. The site may be blocking automated checks, so a browser could still load it.';f='Open the address in a normal browser. If it loads there, the block only affects tools like this one.'}
+  else if(s>=500){t='The chain ends on '+codeLabel(s)+'. The server failed, which may be temporary.';f='Run the check again in a few minutes. If it repeats, check your server logs.'}
+  issues.push({level:'bad',title:'Final page returns '+codeLabel(s),text:t,fix:f});
+ }
+ if(!issues.length&&redirects===0&&reached&&lastHop.status>=200&&lastHop.status<300)issues.push({level:'good',title:'No redirects',text:'The address answers directly with '+codeLabel(lastHop.status)+'.',fix:'No fix needed.'});
+
+ var reasons=[],lv;
+ if(c.loop)reasons.push('the chain loops');
+ if(c.truncated&&!c.loop)reasons.push('the chain is far too long');
+ if(anyBlocked)reasons.push('a redirect points at an address this tool cannot follow');
+ if(finalErr)reasons.push('the chain ends on '+codeLabel(lastHop.status));
+ if(!c.loop&&!c.truncated&&redirects>2)reasons.push('there are '+redirects+' redirects in a row');
+ if(tempLooksPerm)reasons.push('a temporary redirect looks like it should be permanent');
+ var verdict;
+ if(reasons.length)verdict={level:'bad',label:'Needs work',text:'Fix this first: '+reasons.join(', ')+'.'};
+ else if(redirects===0&&reached&&lastHop.status>=200&&lastHop.status<300&&!meta)verdict={level:'good',label:'Good',text:'This address answers directly with no redirect.'};
+ else if(redirects===1&&permOnly&&reached&&lastHop.status>=200&&lastHop.status<300&&!meta)verdict={level:'good',label:'Good',text:'One permanent redirect leads straight to a working page.'};
+ else{
+  var why=[];
+  if(redirects===2)why.push('two redirects in a row, so it is worth shortening to one');
+  if(anyTemp)why.push('a temporary redirect, so check it is intended');
+  if(meta)why.push('a meta refresh, which a server redirect would replace');
+  if(cross)why.push('a move to another domain');
+  if(redirects===1&&permOnly&&!why.length)why.push('one redirect');
+  verdict={level:'okay',label:'Okay',text:'It works, but note '+(why.length?why.join(', '):'the details below')+'.'};
+ }
+ return {redirects:redirects,last:lastHop,reached:reached,issues:issues,verdict:verdict};
+}
+
+function reportText(c,a,note){
+ var L=[];
+ L.push('Redirect check report');
+ L.push('Address: '+c.requested);
+ L.push('Browser type: '+uaLabel());
+ L.push('Verdict: '+a.verdict.label+'. '+a.verdict.text);
+ L.push('Redirects: '+a.redirects);
+ L.push((a.reached?'Final URL: ':'Final URL: not reached. Last URL: ')+a.last.url);
+ L.push((a.reached?'Final status: ':'Last status: ')+codeLabel(a.last.status));
+ L.push('Total time: '+(c.total!=null?ms(c.total):'unknown')+' (measured from QualiPulse\'s server)');
+ L.push('');L.push('Steps:');
+ c.hops.forEach(function(h,i){
+  L.push((i+1)+'. '+codeLabel(h.status)+', '+ms(h.ms));
+  L.push('   '+h.url);
+  if(h.location)L.push('   Redirects to: '+h.location);
+  if(h.error)L.push('   Error: '+h.error);
+ });
+ if(a.issues.length){
+  L.push('');L.push('Notes:');
+  a.issues.forEach(function(x){L.push('* '+x.title+'. '+x.text+' Fix: '+x.fix)});
+ }
+ L.push('');L.push('Checked with the QualiPulse redirect checker: https://qualipulse.tech/redirect-checker/');
+ return L.join('\n');
+}
+
+/* Copy helpers with a visible confirmation and a select fallback. */
+function flash(btn,msg){
+ if(!btn)return;
+ if(btn.getAttribute('data-l')==null)btn.setAttribute('data-l',btn.textContent);
+ btn.textContent=msg;
+ var cs=$('rdc-cs');if(cs&&btn.id==='rdc-copy')cs.textContent=msg==='Copied'?'Copied to your clipboard.':'';
+ clearTimeout(btn._t);
+ btn._t=setTimeout(function(){btn.textContent=btn.getAttribute('data-l');if(cs)cs.textContent=''},1800);
+}
+function legacyCopy(text){
+ var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+ document.body.appendChild(ta);ta.select();var ok=false;
+ try{ok=document.execCommand('copy')}catch(e){ok=false}
+ document.body.removeChild(ta);return ok;
+}
+function copyText(text,btn){
+ var fb=function(){
+  if(legacyCopy(text)){flash(btn,'Copied');return}
+  sumEl.hidden=false;sumEl.value=text;sumEl.focus();sumEl.select();flash(btn,'Press Ctrl+C');
+ };
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){flash(btn,'Copied')},fb);return}
+ }catch(e){}
+ fb();
+}
+
+function urlRow(u,label){
+ var row=el('div','rdc-urlrow');
+ row.appendChild(el('span','rdc-u',u||'(no address returned)'));
+ var b=el('button','rdc-cp','Copy');b.type='button';b.setAttribute('aria-label',label);
+ b.addEventListener('click',function(){copyText(u,b)});
+ row.appendChild(b);return row;
+}
+
+function render(c,a,note){
+ resEl.textContent='';
+ var v=el('div','rdc-verdict rdc-v-'+a.verdict.level);
+ var h3=el('h3',null);
+ var ico=el('span','rdc-ico');ico.setAttribute('aria-hidden','true');ico.appendChild(el('i',null,a.verdict.level==='good'?'✓':(a.verdict.level==='okay'?'!':'×')));
+ h3.appendChild(ico);h3.appendChild(document.createTextNode('Verdict: '+a.verdict.label));
+ v.appendChild(h3);v.appendChild(el('p',null,a.verdict.text));
+ resEl.appendChild(v);
+ var dl=el('dl','rdc-stats');
+ function stat(k,node,wide){var d=el('div','rdc-stat'+(wide?' rdc-wide':''));d.appendChild(el('dt',null,k));var dd=el('dd');if(typeof node==='string')dd.textContent=node;else dd.appendChild(node);d.appendChild(dd);dl.appendChild(d)}
+ stat('Redirects',String(a.redirects));
+ var bd=el('span','rdc-badge '+badgeCls(a.last.status),codeLabel(a.last.status));
+ stat(a.reached?'Final status':'Last status',bd);
+ stat('Total time',c.total!=null?ms(c.total):'unknown');
+ stat('Browser type',uaLabel());
+ if(a.reached)stat('Final URL',urlRow(a.last.url,'Copy the final URL'),true);
+ else stat('Final URL','Not reached. Last URL: '+a.last.url,true);
+ resEl.appendChild(dl);
+ if(note)resEl.appendChild(el('p','rdc-fine',note));
+ if(a.issues.length){
+  resEl.appendChild(el('h3','rdc-sub','What we found'));
+  var ul=el('ul','rdc-iss');
+  var LV={good:'Good',info:'Note',warn:'Check',bad:'Problem'};
+  a.issues.forEach(function(x){
+   var li=el('li','rdc-l-'+x.level);
+   var p=el('div');p.appendChild(el('span','rdc-lv',LV[x.level]));p.appendChild(el('strong',null,x.title));li.appendChild(p);
+   li.appendChild(el('p',null,x.text));
+   var f=el('p');f.appendChild(el('strong',null,'Fix: '));f.appendChild(document.createTextNode(x.fix.replace(/^Fix:\s*/,'')));li.appendChild(f);
+   ul.appendChild(li);
+  });
+  resEl.appendChild(ul);
+ }
+ resEl.appendChild(el('h3','rdc-sub','Step by step'));
+ var ol=el('ol','rdc-tl');
+ c.hops.forEach(function(h,i){
+  var li=el('li','rdc-hop');
+  var num=el('span','rdc-num',String(i+1));num.setAttribute('aria-hidden','true');li.appendChild(num);
+  var b=el('div','rdc-hb');
+  var hh=el('div','rdc-hh');hh.appendChild(el('span','rdc-step','Step '+(i+1)));
+  hh.appendChild(el('span','rdc-badge '+badgeCls(h.status),codeLabel(h.status)));
+  hh.appendChild(el('span','rdc-ms',ms(h.ms)));b.appendChild(hh);
+  b.appendChild(urlRow(h.url,'Copy the URL for step '+(i+1)));
+  var meta=[];if(h.server)meta.push('Server: '+h.server);if(h.ctype)meta.push('Type: '+h.ctype);
+  if(meta.length)b.appendChild(el('p','rdc-meta',meta.join('  |  ')));
+  if(h.error)b.appendChild(el('p','rdc-hm','Error: '+h.error));
+  if(h.blocked)b.appendChild(el('p','rdc-hm','The next address was refused by the tool.'));
+  if(h.meta)b.appendChild(el('p','rdc-hm','Meta refresh found'+(h.meta!=='yes'?': '+h.meta:'')+'.'));
+  if(isRedir(h)&&h.location){
+   var ar=el('div','rdc-arrow');var g=el('span','','↓');g.setAttribute('aria-hidden','true');ar.appendChild(g);
+   ar.appendChild(document.createTextNode(i+1<c.hops.length?'Redirects to step '+(i+2):'Redirects to '+short(h.location)));b.appendChild(ar);
+  }
+  li.appendChild(b);ol.appendChild(li);
+  if(i<c.hops.length-1)ol.appendChild(el('li','rdc-gap'));
+ });
+ resEl.appendChild(ol);
+ var cr=el('div','rdc-copyrow');
+ var cb=el('button',null,'Copy report');cb.type='button';cb.id='rdc-copy';
+ var report=reportText(c,a,note);
+ cb.addEventListener('click',function(){copyText(report,cb)});
+ cr.appendChild(cb);var cs=el('span','rdc-cs');cs.id='rdc-cs';cs.setAttribute('role','status');cr.appendChild(cs);
+ resEl.appendChild(cr);
+ resEl.appendChild(el('p','rdc-fine','Times are measured from QualiPulse\'s server, so they are a guide and will differ from what your visitors see.'));
+ statusEl.textContent='Done. '+a.verdict.label+': '+a.redirects+' redirect'+(a.redirects===1?'':'s')+', '+(a.reached?'final':'last')+' status '+codeLabel(a.last.status)+'.';
+}
+
+function setBusy(b){
+ running=b;goEl.disabled=b;urlEl.readOnly=b;cancelEl.hidden=!b;
+ var radios=document.querySelectorAll('input[name="rdc-ua"]');for(var i=0;i<radios.length;i++)radios[i].disabled=b;
+}
+function showErr(msg,extra){
+ errEl.textContent='';errEl.appendChild(document.createTextNode(msg));
+ if(extra)errEl.appendChild(el('small',null,extra));
+}
+function clearMsgs(){errEl.textContent='';fieldErr.textContent='';urlEl.removeAttribute('aria-invalid')}
+
+function run(){
+ if(running)return;
+ clearMsgs();
+ var inp=normalize(urlEl.value);
+ if(inp.err){fieldErr.textContent=inp.err;urlEl.setAttribute('aria-invalid','true');urlEl.focus();return}
+ var id=++seq;cancelled=false;timedOut=false;
+ resEl.innerHTML=EMPTY;resEl.textContent='';
+ setBusy(true);
+ statusEl.textContent='';var sp=el('span','rdc-spin');sp.setAttribute('aria-hidden','true');statusEl.appendChild(sp);statusEl.appendChild(document.createTextNode('Checking '+short(inp.url)+' as '+uaLabel()+'. This can take a few seconds.'));
+ ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+ timer=setTimeout(function(){timedOut=true;if(ctrl)ctrl.abort();else finish(id)},35000);
+ var p;
+ try{p=post('chain',{url:inp.url,ua:uaValue()},ctrl?ctrl.signal:null)}catch(e){p=Promise.reject(e)}
+ p.then(function(r){
+  if(id!==seq)return;
+  statusEl.textContent='';
+  if(r.status===429){showErr((r.json&&str(r.json.message))||'You have reached the hourly limit for checks.','This is a fair use limit of 60 server calls an hour for each visitor, and nothing is wrong with your address. Wait a while and try again.');resEl.innerHTML=EMPTY;return}
+  if(!r.json||typeof r.json!=='object'){showErr('The server sent a reply this page could not read.','This can happen when a firewall, VPN or ad blocker interferes with the request. Try again, or pause blockers for this page.');resEl.innerHTML=EMPTY;return}
+  if(!r.ok){showErr(str(r.json.message)||('The check could not be completed (HTTP '+r.status+').'),'Check the address and try again. If it keeps happening, try again in a few minutes.');resEl.innerHTML=EMPTY;return}
+  var c=normChain(r.json);
+  if(!c){showErr('The server answered, but the reply had no redirect steps in it.','Try again in a moment.');resEl.innerHTML=EMPTY;return}
+  last=c;render(c,analyse(c),inp.note);
+ },function(e){
+  if(id!==seq)return;
+  statusEl.textContent='';resEl.innerHTML=EMPTY;
+  if(cancelled)showErr('Check cancelled.','Nothing was saved. Press Check redirects to run it again.');
+  else if(timedOut)showErr('The check took too long and was stopped.','The site may be very slow or blocking the request. Try again, or open the address in a browser to compare.');
+  else showErr('Could not reach QualiPulse\'s server.','Check your internet connection. A VPN, firewall or ad blocker can also block the request. Then try again.');
+ }).finally(function(){finish(id)});
+}
+function finish(id){
+ if(id!==seq)return;
+ clearTimeout(timer);ctrl=null;setBusy(false);
+}
+function cancel(){
+ if(!running)return;
+ cancelled=true;
+ if(ctrl){ctrl.abort()}else{seq++;clearTimeout(timer);setBusy(false);statusEl.textContent='';resEl.innerHTML=EMPTY;showErr('Check cancelled.','Nothing was saved. Press Check redirects to run it again.')}
+ goEl.focus();
+}
+function reset(){
+ if(running){cancelled=true;seq++;if(ctrl)ctrl.abort();clearTimeout(timer);ctrl=null;setBusy(false)}
+ urlEl.value=SAMPLE;
+ var d=document.querySelector('input[name="rdc-ua"][value="default"]');if(d)d.checked=true;
+ clearMsgs();statusEl.textContent='';sumEl.hidden=true;sumEl.value='';last=null;
+ resEl.innerHTML=EMPTY;
+}
+
+goEl.addEventListener('click',run);
+cancelEl.addEventListener('click',cancel);
+resetEl.addEventListener('click',reset);
+urlEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();run()}});
+['input','change','keyup','paste'].forEach(function(t){urlEl.addEventListener(t,function(){if(fieldErr.textContent){fieldErr.textContent='';urlEl.removeAttribute('aria-invalid')}})});
+})();
+</script>
+</div>
