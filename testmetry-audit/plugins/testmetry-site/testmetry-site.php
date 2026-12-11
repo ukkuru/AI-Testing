@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Testmetry Site
  * Description: Light logo-palette theme for the whole site: one shared header and footer, a restyled blog and archive layout, and light styling for posts and pages. Markup and CSS only; post content, URLs and SEO tags are untouched. While TMS_LIVE is false it shows only when ?tmsite=1 is in the address, for testing.
- * Version: 1.5.0
+ * Version: 1.5.1
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -138,6 +138,7 @@ function tms_footer_html() {
 <nav aria-label="Resources"><p>Resources</p><a href="<?php echo tms_u( '/daily-software-testing-jobs/' ); ?>">Testing jobs</a><a href="<?php echo tms_u( '/videos/' ); ?>">Videos</a><a href="<?php echo tms_u( '/about-us/test-in-production-e-book/' ); ?>">Free e-book</a><a href="<?php echo tms_u( '/software-testing-conferences/' ); ?>">Testing conferences</a><a href="<?php echo tms_u( '/chatgpt-for-software-testing/' ); ?>">ChatGPT for testing</a></nav>
 <nav aria-label="Company"><p>Company</p><a href="<?php echo tms_u( '/about-us/' ); ?>">About</a><a href="<?php echo tms_u( '/software-test-consulting-session/' ); ?>">Book a session</a><a href="<?php echo tms_u( '/guest-post/' ); ?>">Guest posts</a><a href="mailto:george@testmetry.com">Contact</a><a href="https://goo.gl/maps/xr2Ja1i2xT71pxjL6" target="_blank" rel="noopener">Our office on the map</a></nav>
 </div>
+<div class="tms-badges"><a href="https://trustedlaunches.com/projects/qualipulse?utm_source=badge" target="_blank" rel="noopener noreferrer"><img src="https://trustedlaunches.com/trustedlaunches/images/badges/featured-on-light.svg" alt="Featured on Trusted Launches" width="190" height="44" loading="lazy" style="height:44px;width:auto"/></a></div>
 <div class="tms-fbottom"><span>Copyright <?php echo esc_html( gmdate( 'Y' ) ); ?> TestMetry. All rights reserved.</span>
 <span class="tms-social"><a href="https://www.linkedin.com/in/ukkuru" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/automationhangout/" target="_blank" rel="noopener">Instagram</a><a href="https://twitter.com/testmetry" target="_blank" rel="noopener">X (Twitter)</a></span></div>
 </div>
@@ -221,7 +222,7 @@ function tms_chrome_css() {
 .tms-footer nav p{margin:0 0 8px;color:#fff;font-weight:600}
 .tms-footer nav a{display:block;color:#d3dbe8!important;text-decoration:none!important;padding:5px 0;font-size:15px}
 .tms-footer nav a:hover{color:#f6cf4b!important;text-decoration:underline!important}
-.tms-fbottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;border-top:1px solid #2a4a85;margin-top:40px;padding-top:22px;font-size:14px;color:#a8b4c9}
+.tms-badges{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}.tms-badges a{display:inline-block;background:#fff;border-radius:10px;padding:6px 8px;line-height:0}.tms-fbottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;border-top:1px solid #2a4a85;margin-top:40px;padding-top:22px;font-size:14px;color:#a8b4c9}
 .tms-social{display:flex;gap:20px;flex-wrap:wrap}
 .tms-social a{color:#d3dbe8!important;text-decoration:underline!important;text-underline-offset:3px}
 @media (max-width:900px){.tms-fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tms-fbrand{grid-column:1/-1}}
