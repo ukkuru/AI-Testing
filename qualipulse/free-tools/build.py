@@ -48,8 +48,12 @@ def build(slug):
     main = main_html(spec, tool_html)
     pre, post = rd(T / 'pre_main.html'), rd(T / 'post_main.html')
     body = pre + main + post
+    import base64
+    def enc(m):
+        return '<script src="data:text/javascript;base64,' + base64.b64encode(m.group(1).encode()).decode() + '"></script>'
+    wp_body = re.sub(r'<script>([\s\S]*?)</script>', enc, body)
     blocks = (f'<!-- wp:html -->\n{rd(T/"script0.html")}\n<!-- /wp:html -->\n\n<!-- wp:block {{"ref":1710}} /-->\n\n'
-              f'<!-- wp:html -->\n{body}\n<!-- /wp:html -->\n\n<!-- wp:block {{"ref":1713}} /-->\n\n'
+              f'<!-- wp:html -->\n{wp_body}\n<!-- /wp:html -->\n\n<!-- wp:block {{"ref":1713}} /-->\n\n'
               f'<!-- wp:html -->\n{rd(T/"script_after_footer.html")}\n<!-- /wp:html -->')
     out = ROOT / 'out'; out.mkdir(exist_ok=True)
     (out / f'{slug}.blocks.html').write_text(blocks)
