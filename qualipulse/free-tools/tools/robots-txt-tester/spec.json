@@ -1,0 +1,69 @@
+{
+ "slug": "robots-txt-tester",
+ "breadcrumb": "Robots.txt Tester",
+ "eyebrow": "Free SEO tool",
+ "h1_html": "Robots.txt Tester <span>and Sitemap Validator</span>",
+ "lede": "Use this free robots.txt tester to see whether Googlebot, Bingbot or any crawler may fetch a page. It shows the rule that decided, and it doubles as a sitemap validator.",
+ "meta_title": "Robots.txt Tester and Sitemap Validator | QualiPulse",
+ "meta_description": "Free robots.txt tester and sitemap validator. Check if Googlebot or Bingbot can crawl a URL, see the winning rule, edit the file and retest.",
+ "focus_keyword": "robots.txt tester",
+ "secondary_keywords": [
+  "robots.txt checker",
+  "sitemap validator",
+  "robots txt validator"
+ ],
+ "sections": [
+  {
+   "h2": "How to use this robots.txt tester",
+   "html": "<ol><li>Type the page address and choose a crawler. Pick Other for any name.</li><li>Press Fetch and test robots.txt.</li><li>Read the verdict and the winning rule. Groups, sitemap lines and warnings sit below.</li><li>Edit the rules in the box to try a fix. The verdict updates without a new fetch.</li><li>Open Validate a sitemap and press Fetch and validate sitemap.</li></ol>"
+  },
+  {
+   "h2": "How to read robots.txt tester results",
+   "html": "<p>Only one group applies to a crawler: the one with the most specific matching name. Inside it, the longest matching path wins, and Allow wins a tie. This follows <a href=\"https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt\" target=\"_blank\" rel=\"noopener\">Google's robots.txt documentation</a>.</p><p>A 404 means no restrictions. A 5xx or 429 means Google pauses crawling for now. In the sitemap validator, errors break the protocol and warnings are worth fixing.</p>"
+  },
+  {
+   "h2": "Common robots.txt mistakes",
+   "html": "<ul><li>Paths are case sensitive. /Blog/ and /blog/ differ.</li><li>Blocking a page does not remove it from search. Google may still index the address without a snippet.</li><li>Crawl-delay does nothing for Google, though other crawlers may follow it.</li><li>Run this robots.txt checker after every migration. Our <a href=\"https://qualipulse.tech/saas-technical-seo-checklist/\">SaaS technical SEO checklist</a> lists more to review.</li></ul>"
+  },
+  {
+   "h2": "Why crawl rules matter",
+   "html": "<p>One stray Disallow can hide a whole section. Teams also decide which AI crawlers may read their content, so choose Other and type a name. See our <a href=\"https://qualipulse.tech/ai-seo-services/\">AI SEO services</a>.</p>"
+  }
+ ],
+ "faq": [
+  [
+   "What does a robots.txt tester check?",
+   "It fetches the file, picks the group for your crawler and tests a URL path against its rules. It also works as a robots.txt validator, flagging syntax problems and listing Sitemap lines."
+  ],
+  [
+   "Does Google follow Crawl-delay?",
+   "No. Google supports only user-agent, allow, disallow and sitemap, so it ignores Crawl-delay. Some other crawlers may honour it, so the tool shows a note, not an error."
+  ],
+  [
+   "What if robots.txt returns 404 or 500?",
+   "Google treats a 4xx reply, other than 429, as no file, so nothing is restricted. A 5xx or 429 stops crawling for 12 hours, then Google uses its last good copy for up to 30 days."
+  ],
+  [
+   "Is this also a sitemap validator?",
+   "Yes. The second tab checks well formed XML, the namespace, absolute same host URLs, dates, priorities, and the limits of 50,000 URLs and 50 MB uncompressed."
+  ]
+ ],
+ "related": [
+  {
+   "slug": "redirect-checker",
+   "label": "Redirect Checker"
+  },
+  {
+   "slug": "broken-link-checker",
+   "label": "Broken Link Checker"
+  },
+  {
+   "slug": "meta-description-length-checker",
+   "label": "Meta Description Length Checker"
+  },
+  {
+   "slug": "faq-schema-generator",
+   "label": "FAQ Schema Generator"
+  }
+ ]
+}

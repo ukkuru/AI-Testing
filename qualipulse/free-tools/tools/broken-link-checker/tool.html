@@ -69,7 +69,7 @@
 .blc-tbl th{text-align:left;background:var(--mist);color:var(--navy);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
 .blc-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;word-break:break-word;line-height:1.45}
 .blc-tbl tr:last-child td{border-bottom:0}
-.blc-tbl col.blc-c1{width:150px}.blc-tbl col.blc-c3{width:17%}.blc-tbl col.blc-c4{width:18%}.blc-tbl col.blc-c5{width:96px}.blc-tbl col.blc-c6{width:84px}
+.blc-tbl col.blc-c1{width:150px}.blc-tbl col.blc-c3{width:17%}.blc-tbl col.blc-c4{width:18%}.blc-tbl col.blc-c5{width:96px}.blc-tbl col.blc-c6{width:112px}
 .blc-tbl td a{color:var(--teal-ink);text-decoration:underline}
 .blc-fix{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
 .blc-badge{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:999px;font-weight:700;font-size:13px;line-height:1.25}
@@ -79,7 +79,7 @@
 .blc-b-ok{background:#E1F3E8;color:#0B5F34}
 .blc-b-skipped,.blc-b-pending{background:var(--mist);color:#4A5A6C;border:1px solid var(--line)}
 .blc-tag{display:inline-block;padding:2px 8px;border-radius:8px;border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--navy);background:#fff;margin:0 4px 4px 0}
-.blc-tbl button{min-height:40px;padding:6px 14px;font-size:13px}
+.blc-tbl button{min-height:40px;padding:6px 12px;font-size:13px;white-space:nowrap}
 .blc-none{padding:18px;text-align:center;color:var(--muted);font-size:15px}
 .blc-none[hidden]{display:none}
 .blc-leg{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:10px 16px}
@@ -102,17 +102,17 @@
 <p class="blc-note" id="blc-priv">The page address you enter is sent to QualiPulse's server so it can fetch the page and test its links. Nothing is stored and results are not saved. Only public http and https addresses on ports 80 and 443 work. This broken link checker tests up to 60 unique links on one page, not a whole site.</p>
 <div class="blc-top">
 <div>
-<div class="blc-f"><label for="blc-url">Page address (URL)</label><input type="text" id="blc-url" value="https://wordpress.org/" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="blc-url-h blc-url-e"><p class="blc-h" id="blc-url-h">Include https://. The sample is a public page with plenty of links.</p><p class="blc-e" id="blc-url-e" role="alert"></p></div>
+<div class="blc-f"><label for="blc-url">Page address (URL)</label><input type="text" id="blc-url" value="https://wordpress.org/" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="blc-url-h blc-url-e"><p class="blc-h" id="blc-url-h">Include https://. The sample page has plenty of links.</p><p class="blc-e" id="blc-url-e" role="alert"></p></div>
 <fieldset class="blc-q"><legend>What to check</legend><div class="blc-seg"><label><input type="radio" name="blc-scope" value="all" checked>All links</label><label><input type="radio" name="blc-scope" value="internal">Internal links only</label><label><input type="radio" name="blc-scope" value="external">External links only</label></div></fieldset>
 </div>
 <div>
 <fieldset class="blc-q"><legend>If the page has more than 60 links</legend><div class="blc-seg"><label><input type="radio" name="blc-cap" value="first" checked>Check the first 60</label><label><input type="radio" name="blc-cap" value="internal">Internal links first</label></div></fieldset>
-<div class="blc-opts"><div class="blc-chk"><input type="checkbox" id="blc-img"><div><label for="blc-img">Also check image links</label><p class="blc-h">Tests picture addresses too.</p></div></div><div class="blc-chk"><input type="checkbox" id="blc-skip" checked><div><label for="blc-skip">Skip mailto, tel and javascript links</label><p class="blc-h">Listed as skipped. Turn off to hide them.</p></div></div></div>
+<div class="blc-opts"><div class="blc-chk"><input type="checkbox" id="blc-img"><div><label for="blc-img">Also check image links</label><p class="blc-h">Tests picture addresses.</p></div></div><div class="blc-chk"><input type="checkbox" id="blc-skip" checked><div><label for="blc-skip">Skip mailto, tel and javascript links</label><p class="blc-h">Listed as skipped. Turn off to hide them.</p></div></div></div>
 </div>
 </div>
 <div class="blc-actions"><button type="button" class="blc-primary" id="blc-go">Check links on this page</button><button type="button" id="blc-cancel" hidden>Cancel</button><button type="button" id="blc-reset">Reset to starting choices</button></div>
 <div class="blc-msg" id="blc-msg" role="alert" hidden></div>
-<div class="blc-prog" id="blc-prog" hidden><div class="blc-prog-row"><span class="blc-prog-label" id="blc-prog-label" aria-live="polite">Working</span></div><div class="blc-bar" id="blc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="blc-prog-label"><div class="blc-bar-fill" id="blc-bar-fill"></div></div><p class="blc-prog-counts" id="blc-prog-counts" aria-live="polite"></p></div>
+<div class="blc-prog" id="blc-prog" hidden><div class="blc-prog-row"><span class="blc-prog-label" id="blc-prog-label" aria-live="polite"></span></div><div class="blc-bar" id="blc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="blc-prog-label"><div class="blc-bar-fill" id="blc-bar-fill"></div></div><p class="blc-prog-counts" id="blc-prog-counts" aria-live="polite"></p></div>
 <div class="blc-empty" id="blc-empty"><p>Press the check button to see counts, a filterable table and a fix for each problem link.</p></div>
 <div class="blc-res" id="blc-res" hidden>
 <div class="blc-info" id="blc-info" aria-live="polite"></div>
@@ -149,7 +149,7 @@ function callApi(name,body,signal){
   return p.then(function(r){
     return r.text().then(function(t){
       var d=null;try{d=JSON.parse(t)}catch(e){d=null}
-      if(!r.ok){var er=new Error((d&&typeof d.message==='string'&&d.message)||('The server returned an error ('+r.status+').'));er.http=r.status;throw er}
+      if(!r.ok){var er=new Error((d&&typeof d.message==='string'&&d.message)||('The server returned an error ('+r.status+'). Please try again in a moment.'));er.http=r.status;throw er}
       if(!d||typeof d!=='object'){var e2=new Error('The server sent a reply this tool could not read. Please try again in a moment.');e2.http=0;throw e2}
       return d;
     });

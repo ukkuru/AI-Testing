@@ -26,7 +26,7 @@
   },
   {
    "h2": "Tips and common mistakes",
-   "html": "<ul><li>Start with your home page, pricing page and best posts.</li><li>Fix redirects on internal links too. They add a hop for no reason.</li><li>Do not delete a 403 or 429 link before you open it.</li><li>Check menus and widgets. One dead link there repeats on every page.</li></ul><p>Links are one small part of a <a href=\"https://qualipulse.tech/saas-technical-seo-checklist/\">SaaS technical SEO checklist</a>.</p>"
+   "html": "<ul><li>Start with your home page and best posts.</li><li>Fix redirects on internal links too. They add a hop for no reason.</li><li>Do not delete a 403 or 429 link before you open it.</li><li>Check menus and widgets. One dead link there repeats on every page.</li></ul><p>Links are one small part of a <a href=\"https://qualipulse.tech/saas-technical-seo-checklist/\">SaaS technical SEO checklist</a>.</p>"
   }
  ],
  "faq": [
@@ -36,7 +36,7 @@
   ],
   [
    "How can I find broken links on my own site?",
-   "Run the tool on your key pages, then fix everything under the Broken filter. Start with the home page and top posts, since those get the most visits."
+   "Run the tool on your key pages, then fix everything under the Broken filter. Start with the home page and top posts."
   ],
   [
    "Why does a link show 403 or 429 when it works in my browser?",

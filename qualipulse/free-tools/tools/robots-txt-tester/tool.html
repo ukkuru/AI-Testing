@@ -87,7 +87,7 @@
 .rtt-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:reduce){.rtt-card *{transition:none!important;animation:none!important}}
 </style>
-<p class="rtt-note" id="rtt-priv">The address you enter is sent to QualiPulse's server so it can fetch the robots.txt file or sitemap. Nothing is stored and results are not saved. Matching and checks run in your browser. Each fetch uses one of 60 server calls per hour. Public http or https addresses on ports 80 and 443 only.</p>
+<p class="rtt-note" id="rtt-priv">The address you enter is sent to QualiPulse's server so it can fetch the file. Nothing is stored and results are not saved. Matching and checks run in your browser. Each fetch uses one of 60 server calls per hour. Public http and https addresses on ports 80 and 443 only.</p>
 
 <div class="rtt-tabs" role="tablist" aria-label="Robots.txt and sitemap tools">
 <button type="button" role="tab" id="rtt-tab1" aria-selected="true" aria-controls="rtt-p1" tabindex="0">Test a URL against robots.txt</button>
@@ -97,24 +97,24 @@
 <div class="rtt-panel" id="rtt-p1" role="tabpanel" aria-labelledby="rtt-tab1">
 <div class="rtt-f"><label class="rtt-l" for="rtt-url">Website or page address</label>
 <input type="text" id="rtt-url" value="https://www.example.com/blog/post" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="rtt-url-h rtt-url-e">
-<p class="rtt-h" id="rtt-url-h">We read robots.txt from the site root and test the path and query of this page.</p><p class="rtt-e" id="rtt-url-e" role="alert"></p></div>
+<p class="rtt-h" id="rtt-url-h">We read the file from the site root and test this page's path.</p><p class="rtt-e" id="rtt-url-e" role="alert"></p></div>
 <fieldset class="rtt-q"><legend>Which crawler should we test?</legend>
 <div class="rtt-seg"><label><input type="radio" name="rtt-ua" value="googlebot" checked>Googlebot</label><label><input type="radio" name="rtt-ua" value="bingbot">Bingbot</label><label><input type="radio" name="rtt-ua" value="*">Any crawler (*)</label><label><input type="radio" name="rtt-ua" value="other">Other</label></div>
-<div class="rtt-oth" id="rtt-ua-oth" hidden><label for="rtt-ua-n">Crawler name</label><input type="text" id="rtt-ua-n" autocomplete="off" spellcheck="false" aria-describedby="rtt-ua-e"><p class="rtt-h">The name used in User-agent lines, such as Googlebot-Image.</p><p class="rtt-e" id="rtt-ua-e" role="alert"></p></div></fieldset>
+<div class="rtt-oth" id="rtt-ua-oth" hidden><label for="rtt-ua-n">Crawler name</label><input type="text" id="rtt-ua-n" autocomplete="off" spellcheck="false" aria-describedby="rtt-ua-e"><p class="rtt-h">As written in User-agent lines, such as Googlebot-Image.</p><p class="rtt-e" id="rtt-ua-e" role="alert"></p></div></fieldset>
 <div class="rtt-btns"><button type="button" class="rtt-primary" id="rtt-go1">Fetch and test robots.txt</button><button type="button" id="rtt-cancel1" hidden>Cancel</button><button type="button" id="rtt-reset1">Reset to starting choices</button></div>
 <div class="rtt-status" id="rtt-st1" aria-live="polite"></div>
-<div class="rtt-res" id="rtt-r1" aria-live="polite"><div class="rtt-empty">Press Fetch and test robots.txt. We load the file, pick the group for your crawler, and show whether the page is allowed, with the rule that decided it. You can then edit the rules and retest without another fetch.</div></div>
+<div class="rtt-res" id="rtt-r1" aria-live="polite"><div class="rtt-empty">Press Fetch and test robots.txt to see if the page is allowed and which rule decided. You can then edit the rules and retest.</div></div>
 </div>
 
 <div class="rtt-panel" id="rtt-p2" role="tabpanel" aria-labelledby="rtt-tab2" hidden>
 <div class="rtt-f"><label class="rtt-l" for="rtt-sm">Sitemap address</label>
 <input type="text" id="rtt-sm" inputmode="url" autocomplete="off" spellcheck="false" aria-describedby="rtt-sm-h rtt-sm-e">
-<p class="rtt-h" id="rtt-sm-h">Filled from the first Sitemap line in robots.txt, or the site root plus /sitemap.xml. Edit it freely.</p><p class="rtt-e" id="rtt-sm-e" role="alert"></p></div>
+<p class="rtt-h" id="rtt-sm-h">Taken from robots.txt or the site root. Edit it freely.</p><p class="rtt-e" id="rtt-sm-e" role="alert"></p></div>
 <div class="rtt-btns"><button type="button" class="rtt-primary" id="rtt-go2">Fetch and validate sitemap</button><button type="button" id="rtt-cancel2" hidden>Cancel</button><button type="button" id="rtt-reset2">Reset to starting choices</button></div>
 <div class="rtt-status" id="rtt-st2" aria-live="polite"></div>
-<div class="rtt-res" id="rtt-r2" aria-live="polite"><div class="rtt-empty">Press Fetch and validate sitemap. We check the XML, namespace, URLs, dates, priorities and size limits, and we list any child sitemaps if it is an index.</div></div>
+<div class="rtt-res" id="rtt-r2" aria-live="polite"><div class="rtt-empty">Press Fetch and validate sitemap to check the XML, URLs, dates and size limits.</div></div>
 </div>
-<div class="rtt-fallback" id="rtt-fb" hidden><label class="rtt-l" for="rtt-fbt">Copy blocked by the browser. The text is selected, press Ctrl or Cmd plus C.</label><textarea id="rtt-fbt" readonly></textarea></div>
+<div class="rtt-fallback" id="rtt-fb" hidden><label class="rtt-l" for="rtt-fbt">Copy blocked. Text selected, press Ctrl or Cmd plus C.</label><textarea id="rtt-fbt" readonly></textarea></div>
 </div>
 <script>
 (function(){
@@ -472,9 +472,9 @@ function resetOne(){
   $('rtt-ua-n').value='';getUA();
   setErr('rtt-url-e','',$('rtt-url'));
   setBusy(1,false);
-  $('rtt-r1').innerHTML='<div class="rtt-empty">Press Fetch and test robots.txt. We load the file, pick the group for your crawler, and show whether the page is allowed, with the rule that decided it. You can then edit the rules and retest without another fetch.</div>';
+  $('rtt-r1').innerHTML='<div class="rtt-empty">Press Fetch and test robots.txt to see if the page is allowed and which rule decided. You can then edit the rules and retest.</div>';
   state.smDirty=false;state.smFromRobots=null;reflectSitemapDefault();
-  $('rtt-sm-h').textContent='Filled from the first Sitemap line in robots.txt, or the site root plus /sitemap.xml. Edit it freely.';
+  $('rtt-sm-h').textContent='Taken from robots.txt or the site root. Edit it freely.';
 }
 $('rtt-go1').addEventListener('click',runFetch);
 $('rtt-cancel1').addEventListener('click',function(){if(state.ctl[1]){state.ctl[1].abort();}});
@@ -686,7 +686,7 @@ function resetTwo(){
   if(state.ctl[2]){state.ctl[2].abort();}
   state.seq[2]+=1;state.smDirty=false;
   reflectSitemapDefault();setErr('rtt-sm-e','',$('rtt-sm'));setBusy(2,false);
-  $('rtt-r2').innerHTML='<div class="rtt-empty">Press Fetch and validate sitemap. We check the XML, namespace, URLs, dates, priorities and size limits, and we list any child sitemaps if it is an index.</div>';
+  $('rtt-r2').innerHTML='<div class="rtt-empty">Press Fetch and validate sitemap to check the XML, URLs, dates and size limits.</div>';
 }
 $('rtt-go2').addEventListener('click',function(){runSitemap();});
 $('rtt-cancel2').addEventListener('click',function(){if(state.ctl[2]){state.ctl[2].abort();}});
