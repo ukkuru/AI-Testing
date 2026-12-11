@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""Copy built blocks and metadata into plugins/qualipulse-free-tools and write the zip for upload.
+"""Optional extra args list the only slugs to include (others are left alone on the site).
+Copy built blocks and metadata into plugins/qualipulse-free-tools and write the zip for upload.
 Usage: python3 package_plugin.py <version like 1.3.0> <slug suffix like 13>"""
 import json, re, sys, shutil, pathlib, html, subprocess
 ROOT = pathlib.Path(__file__).parent
 P = ROOT.parent / 'plugins' / 'qualipulse-free-tools'
 ver, suf = sys.argv[1], sys.argv[2]
+only = sys.argv[3:]
+shutil.rmtree(P / 'pages', ignore_errors=True)
 (P / 'pages').mkdir(exist_ok=True)
 meta = {}
 for d in sorted((ROOT / 'tools').iterdir()):
     spec = d / 'spec.json'; blocks = ROOT / 'out' / f'{d.name}.blocks.html'
     if not spec.exists() or not blocks.exists(): continue
+    if only and d.name not in only: continue
     s = json.loads(spec.read_text())
     title = html.unescape(re.sub(r'<[^>]+>', '', s['h1_html'])).strip()
     meta[d.name] = {'title': title, 'rm_title': s['meta_title'], 'rm_desc': s['meta_description'], 'rm_kw': s['focus_keyword']}
