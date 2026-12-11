@@ -1,0 +1,184 @@
+<div class="card cec-card" id="cec-root">
+<style>
+.cec-card{padding:clamp(18px,4vw,32px);color:var(--body);font-family:var(--f-body)}
+.cec-card *{box-sizing:border-box}
+.cec-card button{font:inherit;cursor:pointer;min-height:48px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:600}
+.cec-card button.cec-primary{background:var(--mint);border-color:var(--mint);color:var(--navy);font-weight:700}
+.cec-card button:hover{border-color:var(--teal)}
+.cec-card :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.cec-note{font-size:14px;color:var(--muted);margin:0 0 14px}
+.cec-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.cec-status{font-weight:600;color:var(--pass)}
+.cec-grid{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:1000px){.cec-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.cec-out{position:sticky;top:12px}}
+.cec-in,.cec-out{min-width:0}
+.cec-q{margin:0 0 16px;padding:0;border:0;min-width:0}
+.cec-q legend{font-weight:700;color:var(--navy);font-size:15px;padding:0;margin-bottom:6px}
+.cec-h{font-size:13px;color:var(--muted);margin:0 0 8px;line-height:1.4}
+.cec-h a,.cec-check a{color:var(--teal-ink);text-decoration:underline}
+.cec-seg{display:flex;flex-wrap:wrap;gap:8px}
+.cec-seg label{position:relative;display:inline-flex;flex-direction:column;justify-content:center;min-height:48px;padding:8px 16px;border:1.5px solid #8896A6;border-radius:14px;background:#fff;color:var(--navy);font-weight:600;font-size:15px;cursor:pointer;line-height:1.25}
+.cec-seg label small{font-weight:400;font-size:12px;color:var(--muted)}
+.cec-seg input[type=radio]{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.cec-seg label:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+.cec-seg label:has(input:checked) small{color:#cfe9e5}
+.cec-seg label:has(input:focus-visible){outline:2px solid var(--teal);outline-offset:2px}
+.cec-seg label:hover{border-color:var(--teal)}
+.cec-oth{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.cec-oth[hidden]{display:none}
+.cec-oth input{width:180px;max-width:100%;min-height:48px;border:1px solid #8896A6;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;color:var(--navy)}
+.cec-oth input[aria-invalid="true"]{border-color:var(--rust);border-width:2px}
+.cec-e{font-size:13px;color:var(--rust);font-weight:600}
+.cec-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cec-hero{background:var(--navy);color:#fff;border-radius:18px;padding:20px;margin-bottom:12px}
+.cec-hero .cec-k{font-size:14px;color:#cfe9e5;font-weight:600}
+.cec-hero .cec-big{font-family:var(--f-head);font-weight:700;font-size:clamp(40px,9vw,56px);line-height:1.05;margin:4px 0}
+.cec-hero p{margin:0;font-size:14px;color:#e6f4f2}
+.cec-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.cec-c{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--mist);min-width:0}
+.cec-c .cec-k{font-size:13px;color:var(--muted);font-weight:600}
+.cec-c .cec-v{font-family:var(--f-head);font-weight:700;color:var(--navy);font-size:clamp(20px,5vw,26px);line-height:1.15;margin-top:2px;overflow-wrap:anywhere}
+.cec-c small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.cec-empty{background:var(--teal-bg);border-radius:14px;padding:16px;color:var(--navy);font-weight:600}
+.cec-res h3,.cec-check h3{font-family:var(--f-head);color:var(--navy);font-size:18px;margin:16px 0 6px}
+.cec-tw{overflow-x:auto}
+.cec-t{width:100%;border-collapse:collapse;font-size:14px}
+.cec-t th,.cec-t td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+.cec-t th:first-child,.cec-t td:first-child{text-align:left}
+.cec-t thead th{background:var(--mist);color:var(--navy)}
+.cec-t tbody th{font-weight:600;color:var(--navy)}
+.cec-p{font-size:14px;margin:6px 0}
+.cec-check{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:4px 16px 12px}
+.cec-check ul{margin:0;padding-left:20px;font-size:14px;line-height:1.5}
+.cec-check li{margin:6px 0}
+.cec-sum{width:100%;min-height:140px;border:1px solid var(--line);border-radius:12px;padding:10px;font:13px/1.4 monospace;margin-top:12px}
+@media(prefers-reduced-motion:reduce){.cec-card *{transition:none!important;animation:none!important}}
+
+</style>
+<p class="cec-note" id="cec-priv">This cold email calculator updates as you pick. Everything runs in your browser and nothing is sent to any server. Results are estimates.</p>
+<div class="cec-top"><button type="button" id="cec-reset">Reset to starting choices</button><button type="button" class="cec-primary" id="cec-copy">Copy my plan</button><span class="cec-status" id="cec-cs" role="status"></span></div>
+<div class="cec-grid"><div class="cec-in"><fieldset class="cec-q"><legend>How many new prospects do you want to email each month?</legend><div class="cec-seg"><label><input type="radio" name="cec-pros" value="500">500</label><label><input type="radio" name="cec-pros" value="1000">1,000</label><label><input type="radio" name="cec-pros" value="2500" checked>2,500</label><label><input type="radio" name="cec-pros" value="5000">5,000</label><label><input type="radio" name="cec-pros" value="10000">10,000</label><label><input type="radio" name="cec-pros" value="other">Other</label></div><div class="cec-oth" hidden id="cec-pros-oth"><label for="cec-pros-n" class="cec-vh">Prospects per month, 1 to 1,000,000</label><input type="text" id="cec-pros-n" inputmode="decimal" autocomplete="off" aria-describedby="cec-pros-e"><span class="cec-e" id="cec-pros-e" aria-live="polite"></span></div></fieldset><fieldset class="cec-q"><legend>How many emails per prospect, including follow ups?</legend><div class="cec-seg"><label><input type="radio" name="cec-steps" value="1">1</label><label><input type="radio" name="cec-steps" value="2">2</label><label><input type="radio" name="cec-steps" value="3" checked>3</label><label><input type="radio" name="cec-steps" value="4">4</label></div></fieldset><fieldset class="cec-q"><legend>Which days do you send?</legend><div class="cec-seg"><label><input type="radio" name="cec-days" value="5" checked>Weekdays<small>5 days a week</small></label><label><input type="radio" name="cec-days" value="6">Six days<small>6 days a week</small></label><label><input type="radio" name="cec-days" value="7">Every day<small>7 days a week</small></label></div></fieldset><fieldset class="cec-q"><legend>How careful do you want to be per mailbox?</legend><p class="cec-h">Common practitioner rules of thumb, not guarantees. Your mailbox provider sets the real limits. See <a href="https://support.google.com/a/answer/166852" target="_blank" rel="noopener">Google Workspace sending limits</a> and <a href="https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits" target="_blank" rel="noopener">Exchange Online limits</a>.</p><div class="cec-seg"><label><input type="radio" name="cec-cap" value="20">Cautious<small>20 a day</small></label><label><input type="radio" name="cec-cap" value="30" checked>Standard<small>30 a day</small></label><label><input type="radio" name="cec-cap" value="50">Pushing it<small>50 a day</small></label></div></fieldset><fieldset class="cec-q"><legend>How many mailboxes per domain?</legend><p class="cec-h">Fewer per domain spreads the risk.</p><div class="cec-seg"><label><input type="radio" name="cec-mpd" value="2">2</label><label><input type="radio" name="cec-mpd" value="3" checked>3</label><label><input type="radio" name="cec-mpd" value="5">5</label></div></fieldset><fieldset class="cec-q"><legend>Warm up time before full volume</legend><div class="cec-seg"><label><input type="radio" name="cec-warm" value="2">2 weeks</label><label><input type="radio" name="cec-warm" value="3" checked>3 weeks</label><label><input type="radio" name="cec-warm" value="4">4 weeks</label></div></fieldset><fieldset class="cec-q"><legend>Currency</legend><div class="cec-seg"><label><input type="radio" name="cec-cur" value="$" checked>$</label><label><input type="radio" name="cec-cur" value="£">£</label><label><input type="radio" name="cec-cur" value="€">€</label><label><input type="radio" name="cec-cur" value="₹">₹</label></div></fieldset><fieldset class="cec-q"><legend>Domain price per year</legend><p class="cec-h">Placeholder prices. Enter what your registrar charges.</p><div class="cec-seg"><label><input type="radio" name="cec-dom" value="10"><span class="cec-amt" data-n="10"></span></label><label><input type="radio" name="cec-dom" value="12" checked><span class="cec-amt" data-n="12"></span></label><label><input type="radio" name="cec-dom" value="15"><span class="cec-amt" data-n="15"></span></label><label><input type="radio" name="cec-dom" value="other">Other</label></div><div class="cec-oth" hidden id="cec-dom-oth"><label for="cec-dom-n" class="cec-vh">Domain price per year, 0 to 10,000</label><input type="text" id="cec-dom-n" inputmode="decimal" autocomplete="off" aria-describedby="cec-dom-e"><span class="cec-e" id="cec-dom-e" aria-live="polite"></span></div></fieldset><fieldset class="cec-q"><legend>Mailbox price per month</legend><p class="cec-h">Placeholder prices. Enter what your email provider charges.</p><div class="cec-seg"><label><input type="radio" name="cec-mbx" value="6"><span class="cec-amt" data-n="6"></span></label><label><input type="radio" name="cec-mbx" value="7" checked><span class="cec-amt" data-n="7"></span></label><label><input type="radio" name="cec-mbx" value="12"><span class="cec-amt" data-n="12"></span></label><label><input type="radio" name="cec-mbx" value="other">Other</label></div><div class="cec-oth" hidden id="cec-mbx-oth"><label for="cec-mbx-n" class="cec-vh">Mailbox price per month, 0 to 1,000</label><input type="text" id="cec-mbx-n" inputmode="decimal" autocomplete="off" aria-describedby="cec-mbx-e"><span class="cec-e" id="cec-mbx-e" aria-live="polite"></span></div></fieldset></div><div class="cec-out"><div id="cec-res" aria-live="polite"></div><div class="cec-check"><h3>Checklist before you send</h3><ul>
+<li>Set up SPF, DKIM and DMARC on every sending domain.</li>
+<li>Send from secondary lookalike domains, not your main brand domain.</li>
+<li>Add a one click unsubscribe or opt out, and a physical address where the law asks (CAN-SPAM, GDPR). Laws vary. This is not legal advice.</li>
+<li>Verify your list and keep complaints low. Google's guidelines treat 5,000 messages a day to Gmail addresses as bulk sending and ask for a spam rate under 0.3 percent. Check <a href="https://support.google.com/a/answer/81126" target="_blank" rel="noopener">Google's current sender guidelines</a>.</li>
+</ul></div></div></div>
+<textarea class="cec-sum" id="cec-sum" readonly hidden aria-label="Plan text to copy"></textarea>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var MAXDOM=500,START=5,lastText='';
+function parse(raw,o){
+ var s=String(raw==null?'':raw).replace(/[\s,]/g,'');
+ if(s==='')return {v:0,err:'Enter a number.'};
+ if(!/^\d*\.?\d+$|^\d+\.$/.test(s))return {v:0,err:/^-/.test(s)?'Use zero or a positive number.':'Enter a number, for example 2500.'};
+ var n=Number(s);
+ if(!isFinite(n))return {v:0,err:'That number is too large.'};
+ if(o.min!=null&&n<o.min)return {v:0,err:'Use a number from '+o.min+' to '+o.max.toLocaleString('en-US')+'.'};
+ if(n>o.max)return {v:0,err:'Use a number from '+(o.min||0)+' to '+o.max.toLocaleString('en-US')+'.'};
+ if(o.int&&Math.floor(n)!==n)return {v:0,err:'Use a whole number.'};
+ return {v:n};
+}
+function pick(name,o){
+ var r=document.querySelector('input[name="'+name+'"]:checked');
+ var oth=$(name+'-oth');
+ if(!oth||!r||r.value!=='other'){
+  if(oth){oth.hidden=true;$(name+'-n').removeAttribute('aria-invalid');$(name+'-e').textContent=''}
+  return {v:r?Number(r.value):0};
+ }
+ oth.hidden=false;
+ var inp=$(name+'-n'),p=parse(inp.value,o);
+ $(name+'-e').textContent=p.err||'';
+ if(p.err)inp.setAttribute('aria-invalid','true');else inp.removeAttribute('aria-invalid');
+ return p;
+}
+function sym(){var c=document.querySelector('input[name="cec-cur"]:checked');return c?c.value:'$'}
+function num(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function money(n){return sym()+num(n,2)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function labels(){var c=sym();document.querySelectorAll('.cec-amt').forEach(function(e){e.textContent=c+e.getAttribute('data-n')})}
+function plan(i){
+ var dpw=i.days,dpm=dpw*52/12;
+ var monthly=i.pros*i.steps;
+ var perDay=Math.ceil(monthly/dpm);
+ var mbMin=Math.ceil(perDay/i.cap);
+ var doms=Math.ceil(mbMin/i.mpd);
+ var mb=doms*i.mpd;
+ var perMb=perDay/mb;
+ var mCost=mb*i.mp+doms*i.dp/12;
+ var first=mb*i.mp+doms*i.dp;
+ var wk=[],cum=0,step=(i.cap-START)/i.warm;
+ for(var w=1;w<=i.warm;w++){
+  var a=Math.round(START+(w-1)*step),b=Math.round(START+w*step);
+  var tot=Math.round((a+b)/2*dpw);
+  cum+=tot;wk.push({w:w,a:a,b:b,tot:tot,cum:cum});
+ }
+ return {dpw:dpw,dpm:dpm,monthly:monthly,perDay:perDay,perWeek:perDay*dpw,mbMin:mbMin,doms:doms,mb:mb,perMb:perMb,mCost:mCost,first:first,wk:wk};
+}
+var DAYN={5:'weekdays only',6:'six days a week',7:'every day'};
+function summary(i,p){
+ var L=['Cold email plan (an estimate from my choices, not a guarantee)',
+ 'Prospects per month: '+num(i.pros),'Emails per prospect: '+i.steps,'Sending days: '+DAYN[i.days],
+ 'Per mailbox daily cap used: '+i.cap+' (a rule of thumb, not a provider limit)','Mailboxes per domain: '+i.mpd,'Warm up: '+i.warm+' weeks','',
+ 'Emails per month: '+num(p.monthly),'Emails per sending day: '+num(p.perDay),'Emails per week: '+num(p.perWeek),
+ 'Mailboxes: '+p.mb+' (minimum '+p.mbMin+', filled to complete every domain)','Domains: '+p.doms,'Emails per mailbox per day: '+num(p.perMb,1),
+ 'Estimated monthly cost: '+money(p.mCost),'Estimated first month cost with domains paid upfront: '+money(p.first),'','Warm up schedule for one mailbox (a common practice, not a rule):'];
+ p.wk.forEach(function(r){L.push('  Week '+r.w+': '+r.a+' to '+r.b+' a day, '+num(r.tot)+' emails that week, '+num(r.cum)+' in total')});
+ L.push('  Week '+(i.warm+1)+' onward: full volume, '+i.cap+' a day');
+ L.push('','Cold email laws vary. This is not legal advice.');
+ return L.join('\n');
+}
+function read(){
+ var i={pros:pick('cec-pros',{min:1,max:1000000,int:true}),steps:pick('cec-steps',{}),days:pick('cec-days',{}),cap:pick('cec-cap',{}),
+  mpd:pick('cec-mpd',{}),warm:pick('cec-warm',{}),dom:pick('cec-dom',{min:0,max:10000}),mbx:pick('cec-mbx',{min:0,max:1000})};
+ var bad=0,o={};
+ for(var k in i){if(i[k].err)bad++;o[k]=i[k].v}
+ o.dp=o.dom;o.mp=o.mbx;
+ return {bad:bad,v:o};
+}
+function render(){
+ labels();
+ var r=read(),out=$('cec-res');
+ if(r.bad){out.innerHTML='<div class="cec-empty" role="alert">Results are paused. Fix the highlighted number to see your plan.</div>';lastText='';return}
+ var i=r.v,p=plan(i);
+ if(p.doms>MAXDOM){out.innerHTML='<div class="cec-empty" role="alert">Results are paused. This plan needs '+num(p.doms)+' domains, which is more than this tool plans for ('+MAXDOM+'). Lower the prospects, the emails per prospect, or choose a higher daily cap.</div>';lastText='';return}
+ var h='<div class="cec-hero"><div class="cec-k">Emails per sending day</div><div class="cec-big">'+num(p.perDay)+'</div><p>That is about '+num(p.perWeek)+' emails a week across '+p.dpw+' sending days.</p></div>';
+ h+='<div class="cec-cards">'
+ +'<div class="cec-c"><div class="cec-k">Emails per month</div><div class="cec-v">'+num(p.monthly)+'</div><small>'+num(i.pros)+' prospects x '+i.steps+' emails</small></div>'
+ +'<div class="cec-c"><div class="cec-k">Emails per mailbox per day</div><div class="cec-v">'+num(p.perMb,1)+'</div><small>Cap used: '+i.cap+' a day</small></div>'
+ +'<div class="cec-c"><div class="cec-k">Mailboxes</div><div class="cec-v">'+num(p.mb)+'</div><small>Minimum '+num(p.mbMin)+', filled to complete every domain</small></div>'
+ +'<div class="cec-c"><div class="cec-k">Domains</div><div class="cec-v">'+num(p.doms)+'</div><small>Up to '+i.mpd+' mailboxes each</small></div>'
+ +'<div class="cec-c"><div class="cec-k">Estimated cost per month</div><div class="cec-v">'+money(p.mCost)+'</div><small>Mailboxes plus domains spread over 12 months</small></div>'
+ +'<div class="cec-c"><div class="cec-k">Estimated first month</div><div class="cec-v">'+money(p.first)+'</div><small>Domains paid upfront for the year</small></div></div>';
+ h+='<p class="cec-p">Estimate: sending days a month = days a week x 52 / 12 ('+num(p.dpm,1)+'). Emails per day = emails per month / sending days, rounded up. Mailboxes = emails per day / cap, rounded up, then filled to complete every domain. Costs use the prices you chose.</p>';
+ h+='<div class="cec-res"><h3>Warm up schedule for one mailbox</h3><p class="cec-p">Starting near '+START+' a day is a common practice, not a rule. The daily amount rises in a straight line to your cap.</p><div class="cec-tw"><table class="cec-t"><caption class="cec-vh">Warm up schedule by week for one mailbox</caption><thead><tr><th scope="col">Week</th><th scope="col">Emails a day</th><th scope="col">That week</th><th scope="col">Total so far</th></tr></thead><tbody>';
+ p.wk.forEach(function(w){h+='<tr><th scope="row">Week '+w.w+'</th><td>'+w.a+' to '+w.b+'</td><td>'+num(w.tot)+'</td><td>'+num(w.cum)+'</td></tr>'});
+ h+='<tr><th scope="row">Week '+(i.warm+1)+' on</th><td colspan="3">Full volume: '+i.cap+' a day</td></tr></tbody></table></div></div>';
+ out.innerHTML=h;
+ lastText=summary(i,p);
+}
+document.addEventListener('input',function(e){if(e.target&&e.target.closest&&e.target.closest('#cec-root'))render()});
+document.addEventListener('change',function(e){if(e.target&&e.target.closest&&e.target.closest('#cec-root'))render()});
+document.addEventListener('keyup',function(e){if(e.target&&e.target.closest&&e.target.closest('#cec-root'))render()});
+document.addEventListener('paste',function(e){if(e.target&&e.target.closest&&e.target.closest('#cec-root'))render()});
+$('cec-reset').addEventListener('click',function(){
+ document.querySelectorAll('#cec-root input[type=radio]').forEach(function(r){r.checked=r.defaultChecked});
+ document.querySelectorAll('#cec-root .cec-oth input').forEach(function(x){x.value=''});
+ $('cec-sum').hidden=true;render();$('cec-cs').textContent='Reset';
+});
+$('cec-copy').addEventListener('click',function(){
+ render();
+ var st=$('cec-cs'),ta=$('cec-sum');
+ if(!lastText){st.textContent='Nothing to copy yet. Fix the highlighted number first.';return}
+ var fb=function(){ta.hidden=false;ta.value=lastText;ta.focus();ta.select();st.textContent='Press Ctrl+C or Cmd+C to copy the selected text.'};
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(lastText).then(function(){ta.hidden=true;st.textContent='Copied'},fb);
+  }else fb();
+ }catch(err){fb()}
+});
+render();
+})();
+
+</script>
+</div>

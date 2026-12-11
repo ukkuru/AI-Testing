@@ -1,0 +1,69 @@
+{
+ "slug": "cold-email-calculator",
+ "breadcrumb": "Cold Email Calculator",
+ "eyebrow": "Free sales tool",
+ "h1_html": "Cold Email Calculator <span>for Domains and Mailboxes</span>",
+ "lede": "This free cold email calculator shows how many emails you will send each day, and how many mailboxes and sending domains that takes. It also gives a warm up plan and a monthly cost estimate.",
+ "meta_title": "Cold Email Calculator: Domains, Mailboxes and Daily Sends",
+ "meta_description": "Free cold email calculator. Enter prospects and follow ups to see emails per day, mailboxes and domains needed, an email warmup schedule and monthly cost.",
+ "focus_keyword": "cold email calculator",
+ "secondary_keywords": [
+  "cold email domains",
+  "email warmup schedule",
+  "how many domains for cold email"
+ ],
+ "sections": [
+  {
+   "h2": "How to use this cold email calculator",
+   "html": "<ol><li>Choose how many new prospects you want to email each month.</li><li>Pick the emails per prospect, follow ups included, and your sending days.</li><li>Choose a daily cap per mailbox, mailboxes per domain and warm up time.</li><li>Check the prices, then press Copy my plan.</li></ol>"
+  },
+  {
+   "h2": "How to read the cold email calculator results",
+   "html": "<p>The big number is emails per sending day. Mailboxes are that number divided by your cap. Domains are mailboxes divided by mailboxes per domain. The email warmup schedule shows one mailbox, and every mailbox follows the same ramp.</p>"
+  },
+  {
+   "h2": "Tips for planning cold email domains",
+   "html": "<ul><li>Start at the cautious cap if your domains are new.</li><li>Keep two or three mailboxes per domain, so one problem does not hit everything.</li><li>Do not send from your main domain.</li><li>Enter your real provider prices. The presets are placeholders.</li><li>Not sure how many domains for cold email? Try a few volumes and compare.</li></ul>"
+  },
+  {
+   "h2": "Infrastructure is only half the job",
+   "html": "<p>Safe sending setup gets you to the inbox. A good list and a clear, relevant message earn the reply. For inbound demand too, see <a href=\"https://qualipulse.tech/seo-for-saas-startups/\">SEO for SaaS startups</a>.</p>"
+  }
+ ],
+ "faq": [
+  [
+   "How many domains for cold email do I need?",
+   "It depends on your volume. Divide emails per day by your per mailbox cap to get mailboxes, then divide by mailboxes per domain. The starting choices give 4 domains."
+  ],
+  [
+   "Are the daily caps official limits?",
+   "No. They are practitioner rules of thumb. Your mailbox provider sets the real limits, so check its help pages."
+  ],
+  [
+   "Why not use my main domain?",
+   "A secondary lookalike domain keeps any sender reputation damage away from your brand domain and your normal company email."
+  ],
+  [
+   "Does the cold email calculator guarantee replies?",
+   "No. It plans infrastructure and cost. Replies depend on list quality and message quality."
+  ],
+  [
+   "Is cold email legal?",
+   "Rules vary by country and by who you email. This page is not legal advice, so check CAN-SPAM, GDPR and any local law that applies to you."
+  ]
+ ],
+ "related": [
+  {
+   "slug": "utm-builder",
+   "label": "UTM Builder"
+  },
+  {
+   "slug": "seo-cost-calculator",
+   "label": "SEO Cost Calculator"
+  },
+  {
+   "slug": "linkedin-post-formatter",
+   "label": "LinkedIn Post Formatter"
+  }
+ ]
+}

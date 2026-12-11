@@ -1,0 +1,74 @@
+{
+ "slug": "linkedin-post-formatter",
+ "breadcrumb": "LinkedIn Post Formatter",
+ "eyebrow": "Free LinkedIn tool",
+ "h1_html": "LinkedIn Post Formatter <span>with Virality Score Checker</span>",
+ "lede": "Use this free LinkedIn post formatter to add bold, italic and lists, see a LinkedIn post preview with the see more cut, and score your draft against ten writing rules as you type.",
+ "meta_title": "LinkedIn Post Formatter with Virality Score Checker",
+ "meta_description": "Free LinkedIn post formatter with bold and italic text, lists, a see more preview, character count and a writing rules score. Runs in your browser.",
+ "focus_keyword": "linkedin post formatter",
+ "secondary_keywords": [
+  "linkedin post analyzer",
+  "linkedin post checker",
+  "linkedin post preview",
+  "linkedin post length"
+ ],
+ "sections": [
+  {
+   "h2": "How to use the LinkedIn post formatter",
+   "html": "<ol><li>Write or paste your draft, or press Fill with sample post.</li><li>Select a word or phrase, then press Bold or Italic. Use Bullets or Numbers for lists.</li><li>Open the LinkedIn style preview tab to see where see more may cut your hook.</li><li>Work through Fix these first, and watch the score update.</li><li>Press Copy post to LinkedIn and paste it into the post box.</li></ol>"
+  },
+  {
+   "h2": "How the score works",
+   "html": "<p>This LinkedIn post analyzer runs ten checks, 100 points in total: length 10, sentence length 15, hook 15, structure 10, proof 10, banned and weak words 15, punctuation 5, reading level 5, tone 5 and practitioner voice 10.</p><p>The rules come from one writing style guide for B2B software audiences. Other styles break some of them on purpose, so treat the score as a prompt, not a verdict. The hook and voice checks are heuristics.</p>"
+  },
+  {
+   "h2": "Tips and common mistakes",
+   "html": "<ul><li>Style one key phrase, not whole paragraphs.</li><li>Put the lesson or the number in the first line.</li><li>Keep one list, with three items.</li><li>End on one question, then stop.</li></ul><p>A LinkedIn post formatter works best with plain text underneath. Run every draft through a LinkedIn post checker before you publish. If you write for a software company, our <a href=\"https://qualipulse.tech/seo-for-saas-startups/\">SEO for SaaS startups</a> guide shows how content supports search.</p>"
+  }
+ ],
+ "faq": [
+  [
+   "What is a virality readiness score?",
+   "It is a number out of 100 showing how well a draft follows the writing rules on this page. It is not a measure of how far a post will travel."
+  ],
+  [
+   "Can this predict reach, impressions or likes?",
+   "No. No tool can. The score checks your writing against fixed rules, and nothing here knows how LinkedIn will show your post."
+  ],
+  [
+   "Does bold Unicode text hurt accessibility?",
+   "It can. Screen readers may read styled letters poorly, and the text may not be searchable. Use it for a heading or one key phrase only."
+  ],
+  [
+   "How long should a LinkedIn post be?",
+   "There is no official ideal LinkedIn post length. LinkedIn allows about 3,000 characters. This checker rewards 130 to 180 words because it follows one style guide, not research."
+  ],
+  [
+   "What is the see more cutoff?",
+   "LinkedIn shows the first few lines, then a see more link. The exact cut depends on your device and font, so the preview here is an estimate. Make the hook work in those lines."
+  ],
+  [
+   "Is this LinkedIn post formatter free to use?",
+   "Yes. There is no sign up and nothing is stored. Your draft stays in your browser."
+  ]
+ ],
+ "related": [
+  {
+   "slug": "readability-checker",
+   "label": "Readability Checker"
+  },
+  {
+   "slug": "meta-description-length-checker",
+   "label": "Meta Description Length Checker"
+  },
+  {
+   "slug": "utm-builder",
+   "label": "UTM Builder"
+  },
+  {
+   "slug": "cold-email-calculator",
+   "label": "Cold Email Calculator"
+  }
+ ]
+}

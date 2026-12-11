@@ -1,0 +1,579 @@
+<div class="card lpf-card" id="lpf-root">
+<style>
+.lpf-card{padding:clamp(18px,4vw,32px);color:var(--body);font-family:var(--f-body)}
+.lpf-card *{box-sizing:border-box}
+.lpf-note{font-size:14px;color:var(--muted);margin:0 0 18px}
+.lpf-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:980px){.lpf-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.lpf-lab{display:block;font-weight:700;color:var(--navy);font-size:16px;margin-bottom:8px}
+.lpf-card button{font:inherit;cursor:pointer;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid #8896A6;background:#fff;color:var(--navy);font-weight:600;font-size:15px}
+.lpf-card button:hover{border-color:var(--teal)}
+.lpf-card button.lpf-primary{background:var(--mint);border-color:var(--mint);color:var(--navy);font-weight:700}
+.lpf-card :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.lpf-tb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.lpf-tb button{padding:8px 14px;border-radius:12px;min-width:48px}
+.lpf-ta{display:block;width:100%;min-height:340px;border:1px solid #8896A6;border-radius:12px;padding:14px;font:16px/1.55 var(--f-body);color:var(--navy);background:#fff;resize:vertical}
+.lpf-counts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--navy);font-weight:600;margin:8px 0 0}
+.lpf-over{color:var(--rust);font-weight:700}
+.lpf-hint{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.45}
+.lpf-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.lpf-copied{font-weight:700;color:var(--pass);min-height:1em}
+.lpf-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.lpf-tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.lpf-panel[hidden]{display:none}
+.lpf-empty{background:var(--teal-bg);border-radius:14px;padding:16px;color:var(--navy);margin:0 0 12px}
+.lpf-kicker{margin:0;font-weight:700;color:var(--navy);font-size:15px}
+.lpf-big{margin:0;font-family:var(--f-head);color:var(--navy);font-size:56px;line-height:1.1;font-weight:700}
+.lpf-big small{font-size:20px;color:var(--muted);font-weight:600}
+.lpf-bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 10px}
+.lpf-bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.lpf-grade{margin:0 0 8px;color:var(--navy)}
+.lpf-honest{font-size:14px;margin:0 0 16px;background:var(--mist);border-radius:12px;padding:10px 12px;color:var(--navy)}
+.lpf-h3{font-family:var(--f-head);color:var(--navy);font-size:18px;margin:18px 0 8px}
+.lpf-fix{margin:0;padding-left:22px}
+.lpf-fix li{margin-bottom:10px;line-height:1.5;color:var(--navy)}
+.lpf-fix small,.lpf-ck small{color:var(--muted);font-size:13px}
+.lpf-ck{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+.lpf-ck summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;padding:8px 12px;font-weight:600;color:var(--navy);flex-wrap:wrap}
+.lpf-ck summary .lpf-pts{margin-left:auto;font-variant-numeric:tabular-nums}
+.lpf-badge{display:inline-block;min-width:74px;text-align:center;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;border:1.5px solid}
+.lpf-pass{color:var(--pass);border-color:var(--pass)}
+.lpf-warn{color:#8A4B00;border-color:#8A4B00}
+.lpf-fail{color:var(--rust);border-color:var(--rust)}
+.lpf-ckb{padding:4px 14px 14px;font-size:15px;line-height:1.5}
+.lpf-ckb p{margin:0 0 8px}
+.lpf-ckb ul{margin:0 0 8px;padding-left:20px}
+.lpf-ckb li{margin-bottom:4px}
+.lpf-q{font-style:italic;color:var(--muted)}
+.lpf-seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;border:0;min-width:0}
+.lpf-seg legend{font-weight:700;color:var(--navy);font-size:14px;padding:0;margin-bottom:6px;width:100%}
+.lpf-seg label{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:8px 16px;border:1.5px solid #8896A6;border-radius:14px;background:#fff;color:var(--navy);font-weight:600;font-size:15px;cursor:pointer}
+.lpf-seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.lpf-seg label:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+.lpf-seg label:has(input:focus-visible){outline:2px solid var(--teal);outline-offset:2px}
+.lpf-seg label:hover{border-color:var(--teal)}
+.lpf-flag{font-size:13px;font-weight:700;color:var(--navy);margin:0 0 10px}
+.lpf-pwrap{display:flex;justify-content:center;background:var(--mist);border-radius:14px;padding:16px 10px}
+.lpf-post{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;width:100%;max-width:555px;color:#1d2226;font-size:14px;line-height:1.45}
+.lpf-post.lpf-mob{max-width:340px}
+.lpf-ph{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.lpf-av{flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:#CBD2D9;color:#33404D;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.lpf-pn{font-weight:700;margin:0;color:#1d2226}
+.lpf-ps{margin:0;color:#4D5B69;font-size:12px}
+.lpf-pb{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.lpf-more{color:#4D5B69;font-weight:600;white-space:nowrap}
+.lpf-rest{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0;opacity:.45;border-top:1px dashed #8896A6;padding-top:8px}
+.lpf-rl{font-size:12px;color:#4D5B69;margin:10px 0 0;font-weight:600}
+.lpf-pinfo{font-size:14px;margin:12px 0 0;color:var(--navy)}
+@media(prefers-reduced-motion:reduce){.lpf-card *{transition:none!important;animation:none!important}}
+</style>
+<p class="lpf-note">Everything runs in your browser and nothing is sent to any server. The score is an estimate built from fixed rules.</p>
+<div class="lpf-grid">
+<div class="lpf-left">
+<label class="lpf-lab" for="lpf-text">Your post draft</label>
+<div class="lpf-tb" role="toolbar" aria-label="Formatting toolbar">
+<button type="button" data-lpf="bold" aria-label="Bold selected text">Bold</button>
+<button type="button" data-lpf="italic" aria-label="Italic selected text">Italic</button>
+<button type="button" data-lpf="bi" aria-label="Bold italic selected text">Bold italic</button>
+<button type="button" data-lpf="bullet" aria-label="Bullet list on selected lines">Bullets</button>
+<button type="button" data-lpf="num" aria-label="Numbered list on selected lines">Numbers</button>
+<button type="button" data-lpf="rule" aria-label="Insert a divider line">Divider</button>
+<button type="button" data-lpf="plain" aria-label="Remove styled Unicode formatting">Remove formatting</button>
+</div>
+<textarea id="lpf-text" class="lpf-ta" autocomplete="off" spellcheck="true" aria-describedby="lpf-counts lpf-hint"></textarea>
+<div class="lpf-counts" id="lpf-counts" aria-live="polite"></div>
+<p class="lpf-hint" id="lpf-hint">Styled Unicode text can be read poorly by screen readers and may not be searchable. Use it sparingly, for a heading or one key phrase. Select text first, then press a style button.</p>
+<div class="lpf-actions">
+<button type="button" class="lpf-primary" id="lpf-copy">Copy post to LinkedIn</button>
+<button type="button" id="lpf-sample">Fill with sample post</button>
+<button type="button" id="lpf-clear">Clear the draft</button>
+<span class="lpf-copied" id="lpf-copied" role="status"></span>
+</div>
+</div>
+<div class="lpf-right">
+<div class="lpf-tabs" role="tablist" aria-label="Results">
+<button type="button" role="tab" id="lpf-t1" aria-selected="true" aria-controls="lpf-p1">Score and fixes</button>
+<button type="button" role="tab" id="lpf-t2" aria-selected="false" aria-controls="lpf-p2" tabindex="-1">LinkedIn style preview</button>
+</div>
+<div class="lpf-panel" id="lpf-p1" role="tabpanel" aria-labelledby="lpf-t1">
+<div id="lpf-score" aria-live="polite"></div>
+<p class="lpf-honest">The score measures how well the draft follows a set of writing rules. It cannot predict reach, impressions or likes.</p>
+<div id="lpf-checks"></div>
+</div>
+<div class="lpf-panel" id="lpf-p2" role="tabpanel" aria-labelledby="lpf-t2" hidden>
+<fieldset class="lpf-seg"><legend>Preview width</legend>
+<label><input type="radio" name="lpf-dev" value="desktop" checked>Desktop</label>
+<label><input type="radio" name="lpf-dev" value="mobile">Mobile</label></fieldset>
+<fieldset class="lpf-seg"><legend>Lines shown before see more</legend>
+<label><input type="radio" name="lpf-ln" value="2">2</label>
+<label><input type="radio" name="lpf-ln" value="3" checked>3</label>
+<label><input type="radio" name="lpf-ln" value="4">4</label></fieldset>
+<p class="lpf-flag">Approximate, LinkedIn decides the real cut.</p>
+<div class="lpf-pwrap"><div class="lpf-post" id="lpf-post"></div></div>
+<p class="lpf-pinfo" id="lpf-pinfo"></p>
+</div>
+</div>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var ta=$('lpf-text');
+if(!ta){return}
+var CAP=3000;
+var CFG={desktop:{chars:70},mobile:{chars:45}};
+var SAMPLE=[
+'Most flaky tests are not a testing problem.',
+'',
+'I spent six months chasing them. We had 214 flaky tests in a Postgres backed service, and the team had learned to rerun the build and move on without asking why.',
+'',
+'Then we looked at the pattern instead of the tests. Nearly every failure came from one of four causes, and none of them were about the test framework itself:',
+'',
+'\u2022 Shared test data left behind by another run',
+'\u2022 Clock and timezone assumptions',
+'\u2022 Network calls to services we did not control',
+'\u2022 Tests that depended on run order',
+'',
+'We fixed the data first, so each test now builds its own records and cleans up after itself, and the suite dropped from 38 minutes to 14 on GitHub Actions.',
+'',
+'The fix was really about habits, not tooling. Each change was very small.',
+'',
+'A flaky test is a signal. Treat it like a bug report from your own system.',
+'',
+'Which flaky test has your team stopped noticing?',
+'',
+'#testing #qa #devops #ci'
+].join('\n');
+
+/* Unicode mathematical alphanumeric maps. Only A to Z, a to z and 0 to 9 are touched. */
+var STY={
+bold:{u:0x1D400,l:0x1D41A,d:0x1D7CE},
+italic:{u:0x1D434,l:0x1D44E,d:null,h:0x210E},
+bi:{u:0x1D468,l:0x1D482,d:null}
+};
+var REV={};
+Object.keys(STY).forEach(function(k){
+var s=STY[k],i;
+for(i=0;i<26;i++){REV[s.u+i]=String.fromCharCode(65+i);REV[s.l+i]=String.fromCharCode(97+i)}
+if(s.h){REV[s.h]='h'}
+if(s.d!==null){for(i=0;i<10;i++){REV[s.d+i]=String.fromCharCode(48+i)}}
+});
+function toStyle(str,k){
+var s=STY[k];
+return Array.from(str).map(function(ch){
+var c=ch.codePointAt(0);
+if(c>=65&&c<=90){return String.fromCodePoint(s.u+c-65)}
+if(c>=97&&c<=122){return (c===104&&s.h)?String.fromCodePoint(s.h):String.fromCodePoint(s.l+c-97)}
+if(c>=48&&c<=57&&s.d!==null){return String.fromCodePoint(s.d+c-48)}
+return ch}).join('')}
+function toPlain(str){
+return Array.from(str).map(function(ch){var r=REV[ch.codePointAt(0)];return r===undefined?ch:r}).join('')}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function snip(s,n){s=s.replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1)+'\u2026':s}
+function cpLen(s){return Array.from(s).length}
+
+var HASLETTER;
+try{HASLETTER=new RegExp('[\\p{L}\\p{N}]','u')}catch(e){HASLETTER=/[A-Za-z0-9\u00C0-\u024F]/}
+function isWord(t){return HASLETTER.test(t)}
+
+function normalise(raw){
+return String(raw).replace(/\r\n?/g,'\n').replace(/[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]/g,' ').replace(/[\u200B\u200C\uFEFF\u2060]/g,'').replace(/\t/g,' ')}
+
+/* Banned and weak language. Data for the detector: [regex source, label, note, weight] */
+var BANNED=[
+['robust','robust','Say what makes it reliable instead.',3],
+['leverag(?:e|es|ed|ing)','leverage','Use "use" or name the action.',3],
+['optimi[sz](?:e|es|ed|ing|ation)','optimize','Say what you improved and by how much.',3],
+['innovative','innovative','Describe what is new in plain terms.',3],
+['game[- ]?changers?','game-changer','Show the change with a result instead.',3],
+['delv(?:e|es|ed|ing)','delve','Use "look at" or "dig into".',3],
+['unlock(?:s|ed|ing)?','unlock','Say what becomes possible.',3],
+['harness(?:es|ed|ing)?','harness','Use "use".',3],
+['tap(?:s|ped|ping)? into','tap into','Use "use" or "draw on".',3],
+['cutting[- ]edge','cutting-edge','Name the actual tool or method.',3],
+['transform(?:s|ed|ing|ation|ations)?','transform','Say what changed, from what to what.',3],
+['in today\'s landscape','in today\'s landscape','Cut the scene setting and start with the point.',3],
+['in an era where','in an era where','Cut the scene setting and start with the point.',3],
+['it\'s worth noting','it\'s worth noting','Just say the thing.',3],
+['importantly','importantly','If it matters, put it first.',3],
+['synerg(?:y|ies|ize|ise)','synergy','Say how the teams work together.',3],
+['foster(?:s|ed|ing)?','foster','Use "build" or "encourage".',3],
+['utili[sz](?:e|es|ed|ing)','utilize','Use "use".',3],
+['holistic(?:ally)?','holistic','Say what is covered.',3],
+['seamless(?:ly)?','seamless','Describe how it actually works.',3],
+['very','very','Cut it or pick a stronger word.',1],
+['really','really','Cut it or pick a stronger word.',1],
+['extremely','extremely','Cut it or pick a stronger word.',1],
+['incredibly','incredibly','Cut it or pick a stronger word.',1],
+['truly','truly','Cut it or pick a stronger word.',1],
+['highly','highly','Cut it or pick a stronger word.',1],
+['absolutely','absolutely','Cut it or pick a stronger word.',1]
+].map(function(b){return {re:new RegExp('(?:^|[^A-Za-z0-9])('+b[0]+')(?![A-Za-z0-9])','ig'),label:b[1],note:b[2],w:b[3]}});
+
+var TECH=/\b(?:API|APIs|SDK|SDKs|Kubernetes|GitHub|Postgres|PostgreSQL|REST|GraphQL|OpenAPI|Terraform|CI|CD|React|Python|Rust|Docker|Playwright|Jenkins|Selenium|Cypress|Kafka|Redis|AWS|Azure|TypeScript|JavaScript|SQL)\b/g;
+var NOTNAME={I:1,A:1,The:1,This:1,That:1,These:1,Those:1,And:1,But:1,So:1,If:1,Or:1,LinkedIn:1,Monday:1,Tuesday:1,Wednesday:1,Thursday:1,Friday:1,Saturday:1,Sunday:1,January:1,February:1,March:1,April:1,May:1,June:1,July:1,August:1,September:1,October:1,November:1,December:1};
+var GERUND_OK={nothing:1,something:1,anything:1,everything:1,morning:1,evening:1,during:1,string:1,thing:1,king:1,spring:1,bring:1,ring:1,sing:1,wing:1,ceiling:1};
+var CAPS_OK={REST:1,JSON:1,HTML:1,YAML:1,SAAS:1,DEVOPS:1,HTTP:1,HTTPS:1,OAUTH:1,OPENAPI:1,GRAPHQL:1,NODE:1,RUST:1};
+var LISTRE=/^\s*(?:[\u2022\u25AA\u25E6\u25CF*-]|\d{1,2}[.)])\s+\S/;
+var MARKRE=/^\s*(?:[\u2022\u25AA\u25E6\u25CF*-]|\d{1,2}[.)])\s+/;
+var EMOJI=null;
+try{EMOJI=new RegExp('\\p{Extended_Pictographic}','gu')}catch(e){EMOJI=/[\u2600-\u27BF\uD83C-\uD83E][\uDC00-\uDFFF]?/g}
+
+function splitSentences(line){
+var s=line.replace(/(\d)\.(\d)/g,'$1\u0001$2').replace(/\b(e\.g|i\.e|vs|etc)\./gi,function(m){return m.replace(/\./g,'\u0001')});
+var parts=s.match(/[^.!?]+(?:[.!?]+|$)/g)||[];
+return parts.map(function(p){return p.replace(/\u0001/g,'.').trim()}).filter(Boolean)}
+function wordsOf(s){return s.split(/\s+/).filter(isWord)}
+function syl(w){w=w.toLowerCase().replace(/[^a-z]/g,'');if(!w){return 1}if(w.length<=3){return 1}
+w=w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/,'').replace(/^y/,'');
+var m=w.match(/[aeiouy]{1,2}/g);return Math.max(1,m?m.length:1)}
+
+/* Estimate where "see more" cuts the post. Returns a code point index into the array. */
+function findCut(cps,W,nLines){
+var lines=[],cur=[],start=0,i;
+for(i=0;i<cps.length;i++){if(cps[i]==='\n'){lines.push({s:start,a:cur});cur=[];start=i+1}else{cur.push(cps[i])}}
+lines.push({s:start,a:cur});
+var shown=0,li,L,pos,end,sp,j;
+for(li=0;li<lines.length;li++){
+L=lines[li];
+if(L.a.length===0){shown++;if(shown>=nLines){return L.s}continue}
+pos=0;
+while(pos<L.a.length){
+if(L.a.length-pos<=W){end=L.a.length}
+else{sp=-1;for(j=pos+W;j>pos;j--){if(L.a[j]===' '){sp=j;break}}end=sp>pos?sp:pos+W}
+shown++;
+if(shown>=nLines){return L.s+end}
+pos=end;while(pos<L.a.length&&L.a[pos]===' '){pos++}
+}}
+return -1}
+
+function analyze(raw){
+var txt=normalise(raw).replace(/^\s+/,'').replace(/\s+$/,'');
+var plain=toPlain(txt).replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"');
+var lines=plain.split('\n').map(function(l){return l.replace(/\s+$/,'')});
+var allWords=plain.split(/\s+/).filter(isWord);
+var R={txt:txt,plain:plain,lines:lines,words:allWords.length,chars:cpLen(normalise(raw)),lineCount:raw.length?String(raw).split(/\r\n|\r|\n/).length:0};
+if(!R.words){R.empty=true;return R}
+var content=[];
+lines.forEach(function(l){
+var t=l.replace(MARKRE,'').trim();
+if(!t){return}
+if(!/[A-Za-z0-9\u00C0-\u024F]/.test(t)){return}
+if(t.split(/\s+/).every(function(x){return x.charAt(0)==='#'})){return}
+content.push(t)});
+R.content=content;
+var sents=[];
+content.forEach(function(t){splitSentences(t).forEach(function(s){var w=wordsOf(s);if(w.length){sents.push({text:s,wc:w.length})}})});
+R.sents=sents;
+var ck=[];
+function add(id,title,max,raw2,pass,summary,fix,det){
+var earned=pass?max:Math.max(0,Math.min(max,Math.floor(raw2+1e-9)));
+var st=pass?'pass':(earned>=max*0.5?'warn':'fail');
+ck.push({id:id,title:title,max:max,earned:earned,status:st,summary:summary,fix:fix,det:det||[]})}
+
+/* 1 Length */
+var w=R.words,raw1;
+if(w>=130&&w<=180){raw1=10}
+else if(w<130){raw1=w>=100?5+5*(w-100)/30:5*w/100}
+else{raw1=w<=220?10-5*(w-180)/40:5*Math.max(0,1-(w-220)/220)}
+var lenFix=w<130?'Add about '+(130-w)+' more words. A concrete detail or a short example usually fits.':'Cut about '+(w-180)+' words. Remove the weakest paragraph or any repeated point.';
+add('len','Length',10,raw1,w>=130&&w<=180,w+' words. Target 130 to 180.',lenFix,[]);
+
+/* 2 Sentence length */
+var shortN=sents.filter(function(s){return s.wc<=10}).length;
+var share=sents.length?shortN/sents.length:0;
+var longest=sents.filter(function(s){return s.wc>10}).sort(function(a,b){return b.wc-a.wc}).slice(0,3);
+add('sen','Sentence length',15,15*Math.min(1,share/0.6),share>=0.6,Math.round(share*100)+'% of '+sents.length+' sentences have 10 words or fewer. Target 60% or more.',
+longest.length?'Split the longest sentence first: "'+snip(longest[0].text,70)+'".':'Keep going. Your sentences are already short.',
+longest.map(function(s){return s.wc+' words: "'+snip(s.text,90)+'"'}));
+
+/* 3 Hook */
+var hookLine='',hookIdx=0,i;
+for(i=0;i<lines.length;i++){if(lines[i].trim()){hookLine=lines[i].trim();hookIdx=i;break}}
+var hookEnd=cpLen(txt.split('\n').slice(0,hookIdx+1).join('\n'));
+var cutM=findCut(Array.from(txt),CFG.mobile.chars,3);
+var fits=cutM===-1||hookEnd<=cutM;
+var hookWords=wordsOf(hookLine);
+var signal=/\d/.test(hookLine)||/\?/.test(hookLine)||/\b(?:most|stop|why|nobody|never|mistakes?|learned|lesson)\b/i.test(hookLine)||/here is what|here's what/i.test(hookLine)||/^(?:I|We)\s/.test(hookLine);
+var shortHook=hookWords.length<=14;
+var fw=(hookWords[0]||'').replace(/[^A-Za-z']/g,'').toLowerCase();
+var gerund=/^[a-z]{3,}ing$/.test(fw)&&!GERUND_OK[fw];
+var cliche=/^(?:in today'?s|in an era|in a world where|in the age of)/i.test(hookLine);
+var hp=(fits?3:0)+(signal?4:0)+(shortHook?3:0)+(gerund?0:2)+(cliche?0:3);
+var hookFix=[];
+if(!fits){hookFix.push('Shorten the first line so it ends inside the first three mobile lines')}
+if(!signal){hookFix.push('Add a number, a question, or a lesson word such as "Most", "Never" or "learned"')}
+if(!shortHook){hookFix.push('Trim the first line to 14 words or fewer')}
+if(gerund){hookFix.push('Do not start with a word ending in "ing"')}
+if(cliche){hookFix.push('Drop the scene setting opener and start with the point')}
+add('hook','Hook (heuristic)',15,hp,hp===15,'First line: "'+snip(hookLine,80)+'"',hookFix.length?hookFix.join('. ')+'.':'',
+[(fits?'Pass: ':'Fail: ')+'first line sits inside the visible lines on mobile',(signal?'Pass: ':'Fail: ')+'has a number, question or lesson marker',(shortHook?'Pass: ':'Fail: ')+'short enough ('+hookWords.length+' words)',(gerund?'Fail: ':'Pass: ')+'does not start with an "ing" word',(cliche?'Fail: ':'Pass: ')+'no cliche opener']);
+
+/* 4 Structure */
+var runs=[],run=0;
+lines.forEach(function(l){if(LISTRE.test(l)){run++}else{if(run){runs.push(run)}run=0}});
+if(run){runs.push(run)}
+var listPts=0,listMsg;
+if(runs.length===1&&runs[0]===3){listPts=4;listMsg='Pass: one list with three items'}
+else if(runs.length===0){listMsg='Fail: no list found. Add one list of exactly three items'}
+else if(runs.length===1){listPts=1;listMsg='Warning: your list has '+runs[0]+' items. Aim for exactly three'}
+else{listPts=1;listMsg='Warning: '+runs.length+' lists found. Use one list of three items'}
+var blocks=plain.split(/\n\s*\n/).map(function(b){return b.trim()}).filter(Boolean);
+var maxB=blocks.reduce(function(m,b){return Math.max(m,b.split('\n').length)},0);
+var wsPts=0,wsMsg;
+if(blocks.length>=3&&maxB<=4){wsPts=3;wsMsg='Pass: '+blocks.length+' short blocks with white space between'}
+else if(blocks.length>=2){wsPts=1;wsMsg='Warning: '+(blocks.length<3?'only '+blocks.length+' blocks. Split into more short paragraphs':'a block runs over 4 lines. Break it up')}
+else{wsMsg='Fail: one solid block. Add blank lines between short paragraphs'}
+var tl=lines.slice();
+while(tl.length&&(!tl[tl.length-1].trim()||tl[tl.length-1].trim().split(/\s+/).every(function(x){return x.charAt(0)==='#'}))){tl.pop()}
+var lastLine=tl.length?tl[tl.length-1].trim():'';
+var tb=tl.join('\n').split(/\n\s*\n/);
+var lastBlock=tb.length?tb[tb.length-1]:'';
+var qN=(lastBlock.match(/\?/g)||[]).length;
+var endsQ=/\?["')\]]*$/.test(lastLine);
+var before=tl.length>1||cpLen(lastLine)>0&&wordsOf(lastLine).length>3;
+var endPts=0,endMsg;
+if(endsQ&&qN===1&&blocks.length>=2){endPts=3;endMsg='Pass: closing line, then one question that ends the post'}
+else if(endsQ){endPts=1;endMsg='Warning: the post ends on a question, but '+(qN>1?'the last paragraph has '+qN+' questions. Keep one':'add a closing line before it')}
+else{endMsg='Fail: the post does not end on a question. Finish with exactly one question'}
+var sfix=[];
+if(listPts<4){sfix.push('Use one list with exactly three items')}
+if(wsPts<3){sfix.push('Separate short paragraphs with blank lines')}
+if(endPts<3){sfix.push('Close with one question on the last line')}
+add('str','Structure',10,listPts+wsPts+endPts,listPts+wsPts+endPts===10,'List, white space and ending checked.',sfix.join('. ')+(sfix.length?'.':''),[listMsg,wsMsg,endMsg]);
+
+/* 5 Proof */
+var ctext=content.join('\n');
+var proof=[];
+if(/\d/.test(ctext)){proof.push('a number')}
+if(/%|\bpercent\b/i.test(ctext)){proof.push('a percentage')}
+if(/[$\u00A3\u20AC\u20B9]\s?\d/.test(ctext)){proof.push('a currency amount')}
+if(/\b(?:for example|for instance|e\.g\.|last (?:quarter|year|month|week)|case study)\b/i.test(ctext)){proof.push('an example marker')}
+var names=[];
+sents.forEach(function(s){
+s.text.split(/\s+/).forEach(function(tok,ix){
+var t=tok.replace(/^[^A-Za-z]+|[^A-Za-z0-9]+$/g,'');
+if(ix>0&&t.length>=3&&/^[A-Z][a-z]+[A-Za-z0-9]*$/.test(t)&&!NOTNAME[t]&&names.indexOf(t)<0){names.push(t)}})});
+var tech=(plain.match(TECH)||[]);
+tech.forEach(function(t){if(names.indexOf(t)<0){names.push(t)}});
+if(names.length){proof.push('a named tool or thing ('+names.slice(0,3).join(', ')+')')}
+add('proof','Proof',10,0,proof.length>0,proof.length?'Found: '+proof.join(', ')+'.':'No number or concrete example found.','Add one real number, a percentage, a currency amount or a short "for example".',[]);
+
+/* 6 Banned and weak language */
+var hits=[],pen=0;
+sents.forEach(function(s){
+BANNED.forEach(function(b){
+b.re.lastIndex=0;
+var m;
+while((m=b.re.exec(s.text))){pen+=b.w;hits.push({label:b.label,note:b.note,sent:s.text,w:b.w});if(m.index===b.re.lastIndex){b.re.lastIndex++}}})});
+add('ban','Banned and weak language',15,15-pen,hits.length===0,hits.length?hits.length+' weak or banned '+(hits.length===1?'phrase':'phrases')+' found.':'None found.',
+hits.length?'Replace or cut: '+hits.slice(0,4).map(function(h){return '"'+h.label+'"'}).join(', ')+'.':'',
+hits.map(function(h){return '"'+h.label+'" in "'+snip(h.sent,90)+'". '+h.note}));
+
+/* 7 Punctuation and symbols */
+var dashN=0,dashEx=[];
+content.forEach(function(t){
+var f=t.match(/[\u2014\u2013]|--|\S\s-\s\S/g);
+if(f){dashN+=f.length;dashEx.push(t)}});
+var emojiTxt=plain.replace(/\u200D/g,'');
+var emojiN=(emojiTxt.match(EMOJI)||[]).length;
+var tags=(plain.match(/(?:^|\s)#[A-Za-z0-9_\u00C0-\u024F]+/g)||[]).length;
+var hasLink=/https?:\/\/\S+|\bwww\.\S+/i.test(plain);
+var pp=5-(dashN?2:0)-(emojiN>1?2:0)-(tags>3?1:0);
+var pdet=[
+(dashN?'Fail: '+dashN+' dash character'+(dashN>1?'s':'')+' (em dash, en dash, double hyphen or spaced hyphen). Use a full stop or a comma instead':'Pass: no em dash, en dash or double hyphen'),
+(emojiN>1?'Fail: '+emojiN+' emoji. Keep to one at most':'Pass: '+emojiN+' emoji'),
+(tags>3?'Fail: '+tags+' hashtags. Keep to three at most':'Pass: '+tags+' hashtags')];
+if(hasLink){pdet.push('Note: the post body has a raw link. This is a neutral note, not a penalty.')}
+var pfix=[];
+if(dashN){pfix.push('Replace dashes with full stops or commas')}
+if(emojiN>1){pfix.push('Keep one emoji at most')}
+if(tags>3){pfix.push('Keep three hashtags at most')}
+add('pun','Punctuation and symbols',5,pp,pp===5,dashN+' dashes, '+emojiN+' emoji, '+tags+' hashtags.',pfix.join('. ')+(pfix.length?'.':''),pdet);
+
+/* 8 Reading level */
+var syls=0,wc2=0;
+allWords.forEach(function(t){syls+=syl(t);wc2++});
+var sc=Math.max(1,sents.length);
+var fre=206.835-1.015*(wc2/sc)-84.6*(syls/Math.max(1,wc2));
+R.fre=fre;
+add('read','Reading level',5,5*Math.max(0,Math.min(1,(fre-40)/30)),fre>=70,'Flesch reading ease about '+Math.round(fre)+' (approximate). Target 70 or more.','Use shorter words and shorter sentences.',[]);
+
+/* 9 Tone */
+var ex=(plain.match(/!/g)||[]).length;
+var caps=(plain.match(/\b[A-Z]{4,}\b/g)||[]).filter(function(c){return !CAPS_OK[c]});
+var urg=plain.match(/\b(?:act now|don't miss|last chance|breaking|limited time)\b/ig)||[];
+var tp=(ex<=2?2:0)+(caps.length<=1?2:0)+(urg.length===0?1:0);
+var tfix=[];
+if(ex>2){tfix.push('Cut exclamation marks to two or fewer')}
+if(caps.length>1){tfix.push('Use normal case instead of ALL CAPS')}
+if(urg.length){tfix.push('Remove urgency phrases such as "'+urg[0].toLowerCase()+'"')}
+add('tone','Tone',5,tp,tp===5,ex+' exclamation marks, '+caps.length+' ALL CAPS words, '+urg.length+' urgency phrases.',tfix.join('. ')+(tfix.length?'.':''),[]);
+
+/* 10 Practitioner voice */
+var first=/\b(?:I|[Ww]e|[Oo]ur|[Mm]y)\b/.test(plain);
+var vp=(first?5:0)+(names.length?5:0);
+var vfix=[];
+if(!first){vfix.push('Write from experience with "I" or "we"')}
+if(!names.length){vfix.push('Name one specific tool, framework or pattern')}
+add('voice','Practitioner voice (heuristic)',10,vp,vp===10,(first?'First person found. ':'No "I" or "we" found. ')+(names.length?'Named: '+names.slice(0,4).join(', ')+'.':'No named tool found.'),vfix.join('. ')+(vfix.length?'.':''),[]);
+
+R.checks=ck;
+R.score=ck.reduce(function(a,c){return a+c.earned},0);
+R.cutDesktop=0;
+return R}
+
+function grade(s){
+if(s>=85){return ['Ready to post','Your draft follows nearly every rule. Read it aloud once, then publish.']}
+if(s>=70){return ['Strong draft','Solid base. A couple of small fixes would tighten it.']}
+if(s>=50){return ['Getting there','The idea is working. Fix the top items below and score again.']}
+return ['Needs work','Several rules are missed. Start with the first fix below.']}
+var LABEL={pass:'Pass',warn:'Warning',fail:'Fail'};
+var ICON={pass:'\u2713 ',warn:'! ',fail:'\u2715 '};
+
+var lastR=null;
+function renderCounts(R,raw){
+var over=R.chars>CAP;
+var h='<span>'+fmt(R.chars)+' / '+fmt(CAP)+' characters</span><span>'+fmt(R.words)+' words</span><span>'+fmt(R.lineCount)+' lines</span>';
+if(over){h+='<span class="lpf-over">Over the limit by '+fmt(R.chars-CAP)+' characters. LinkedIn allows about 3,000, so shorten the post.</span>'}
+else if(R.chars>2700){h+='<span>Close to the limit of about 3,000 characters.</span>'}
+$('lpf-counts').innerHTML=h}
+
+function renderScore(R,raw){
+var el=$('lpf-score'),ch=$('lpf-checks');
+if(R.empty){
+var onlySym=String(raw).replace(/\s/g,'').length>0;
+el.innerHTML='<div class="lpf-empty"><strong>'+(onlySym?'No words found yet.':'Your draft is empty.')+'</strong> '+(onlySym?'The draft has only symbols or emoji. Add some words to get a score.':'Type or paste a post on the left, or press Fill with sample post. The score and fixes appear here as you type.')+'</div><p class="lpf-kicker">Virality readiness score</p><p class="lpf-big">0<small> / 100</small></p>';
+ch.innerHTML='';return}
+var g=grade(R.score);
+el.innerHTML='<p class="lpf-kicker">Virality readiness score</p><p class="lpf-big">'+R.score+'<small> / 100</small></p><div class="lpf-bar" aria-hidden="true"><i style="width:'+R.score+'%"></i></div><p class="lpf-grade"><strong>'+g[0]+'.</strong> '+g[1]+'</p>';
+var def=R.checks.filter(function(c){return c.max-c.earned>0}).sort(function(a,b){return (b.max-b.earned)-(a.max-a.earned)}).slice(0,3);
+var h='<h3 class="lpf-h3">Fix these first</h3>';
+if(def.length){h+='<ol class="lpf-fix">'+def.map(function(c){return '<li><strong>'+esc(c.title)+'</strong> <small>(up to +'+(c.max-c.earned)+' points)</small><br>'+esc(c.fix||c.summary)+'</li>'}).join('')+'</ol>'}
+else{h+='<p>Nothing to fix. Every rule is met.</p>'}
+h+='<h3 class="lpf-h3">Full checklist</h3>';
+R.checks.forEach(function(c){
+h+='<details class="lpf-ck"'+(c.status==='pass'?'':' open')+'><summary><span class="lpf-badge lpf-'+c.status+'">'+ICON[c.status]+LABEL[c.status]+'</span><span>'+esc(c.title)+'</span><span class="lpf-pts">'+c.earned+' / '+c.max+'</span></summary><div class="lpf-ckb"><p>'+esc(c.summary)+'</p>';
+if(c.det.length){h+='<ul>'+c.det.map(function(d){return '<li>'+esc(d)+'</li>'}).join('')+'</ul>'}
+if(c.fix&&c.status!=='pass'){h+='<p><strong>Fix:</strong> '+esc(c.fix)+'</p>'}
+h+='</div></details>'});
+ch.innerHTML=h}
+
+function renderPreview(R,raw){
+var dev=(document.querySelector('input[name="lpf-dev"]:checked')||{}).value||'desktop';
+var nl=parseInt((document.querySelector('input[name="lpf-ln"]:checked')||{}).value,10)||3;
+var post=$('lpf-post'),info=$('lpf-pinfo');
+post.className='lpf-post'+(dev==='mobile'?' lpf-mob':'');
+var head='<div class="lpf-ph"><div class="lpf-av" aria-hidden="true">You</div><div><p class="lpf-pn">Your name</p><p class="lpf-ps">Your headline</p><p class="lpf-ps">Just now</p></div></div>';
+if(R.empty){post.innerHTML=head+'<p class="lpf-pb lpf-q">Your post will appear here.</p>';info.textContent='Type a draft to see where the see more cut may fall.';return}
+var cps=Array.from(R.txt);
+var cut=findCut(cps,CFG[dev].chars,nl);
+var rest=cut>=0?cps.slice(cut).join('').replace(/^\s+/,''):'';
+if(cut>=0&&!rest.trim()){cut=-1}
+if(cut<0){
+post.innerHTML=head+'<p class="lpf-pb">'+esc(R.txt)+'</p>';
+info.textContent='The whole post fits above the cut on this width, so there is no see more. This is an estimate.';
+return}
+var vis=cps.slice(0,cut).join('').replace(/\s+$/,'');
+post.innerHTML=head+'<p class="lpf-pb">'+esc(vis)+' <span class="lpf-more">\u2026see more</span></p><p class="lpf-rl">Hidden until a reader taps see more (dimmed)</p><p class="lpf-rest">'+esc(rest)+'</p>';
+info.textContent='About '+fmt(cpLen(vis))+' characters show before see more. Your hook must work inside that visible part. The cut is an estimate and LinkedIn decides the real one.'}
+
+function render(){
+var raw=ta.value;
+var R;
+try{R=analyze(raw)}catch(e){R={empty:true,chars:0,words:0,lineCount:0,txt:''}}
+lastR=R;
+try{renderCounts(R,raw);renderScore(R,raw);renderPreview(R,raw)}catch(e){}
+}
+
+/* Editing helpers */
+function replaceRange(s,e,txt,selectIt){
+ta.focus();
+ta.setSelectionRange(s,e);
+var ok=false;
+try{ok=document.execCommand('insertText',false,txt)}catch(x){ok=false}
+if(!ok){ta.setRangeText(txt,s,e,'end')}
+if(selectIt){ta.setSelectionRange(s,s+txt.length)}
+render()}
+function styleOp(k){
+var s=ta.selectionStart,e=ta.selectionEnd,v=ta.value;
+if(s===e){replaceRange(s,e,toStyle('Your text',k),true);return}
+var sel=v.slice(s,e),styled=toStyle(toPlain(sel),k);
+replaceRange(s,e,sel===styled?toPlain(sel):styled,true)}
+function plainOp(){
+var s=ta.selectionStart,e=ta.selectionEnd,v=ta.value;
+if(s===e){s=0;e=v.length}
+var sel=v.slice(s,e);
+replaceRange(s,e,toPlain(sel),true)}
+function lineOp(kind){
+var v=ta.value,s=ta.selectionStart,e=ta.selectionEnd;
+var ls=v.lastIndexOf('\n',s-1)+1;
+var e2=(e>s&&v.charAt(e-1)==='\n')?e-1:e;
+var le=v.indexOf('\n',e2);if(le<0){le=v.length}
+var blk=v.slice(ls,le).split('\n');
+var BUL=/^\s*\u2022\s/,NUM=/^\s*\d{1,2}[.)]\s/;
+var re=kind==='bullet'?BUL:NUM;
+var filled=blk.filter(function(l){return l.trim()});
+var allOn=filled.length>0&&filled.every(function(l){return re.test(l)});
+var n=0,seenAny=false;
+var out=blk.map(function(l,ix){
+if(allOn){return l.replace(re,'')}
+if(!l.trim()){if(!filled.length&&ix===0){n++;return kind==='bullet'?'\u2022 ':'1. '}return l}
+n++;
+var base=l.replace(BUL,'').replace(NUM,'');
+return (kind==='bullet'?'\u2022 ':n+'. ')+base});
+replaceRange(ls,le,out.join('\n'),true)}
+function ruleOp(){
+var v=ta.value,e=ta.selectionEnd;
+var pre=(e>0&&v.charAt(e-1)!=='\n')?'\n':'';
+var post=(v.charAt(e)!=='\n')?'\n':'';
+replaceRange(e,e,pre+'\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501'+post,false)}
+
+function copyPost(){
+var txt=ta.value.replace(/\r\n?/g,'\n');
+var msg=$('lpf-copied');
+function done(){msg.textContent='Copied';setTimeout(function(){msg.textContent=''},2500)}
+function fallback(){
+try{ta.focus();ta.select();var ok=document.execCommand('copy');if(ok){done();return}}catch(e){}
+try{ta.focus();ta.select()}catch(e2){}
+msg.textContent='Text selected. Press Ctrl+C or Cmd+C to copy.'}
+if(!txt){msg.textContent='Nothing to copy yet.';return}
+try{
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback)}else{fallback()}
+}catch(e){fallback()}}
+
+function showTab(n){
+['1','2'].forEach(function(i){
+var on=i===String(n);
+$('lpf-t'+i).setAttribute('aria-selected',on?'true':'false');
+$('lpf-t'+i).tabIndex=on?0:-1;
+$('lpf-p'+i).hidden=!on})}
+
+var root=$('lpf-root');
+root.addEventListener('click',function(ev){
+var b=ev.target.closest?ev.target.closest('button'):null;
+if(!b||!root.contains(b)){return}
+var k=b.getAttribute('data-lpf');
+try{
+if(k==='bold'||k==='italic'||k==='bi'){styleOp(k)}
+else if(k==='bullet'||k==='num'){lineOp(k)}
+else if(k==='rule'){ruleOp()}
+else if(k==='plain'){plainOp()}
+else if(b.id==='lpf-copy'){copyPost()}
+else if(b.id==='lpf-sample'){ta.value=SAMPLE;render();ta.focus()}
+else if(b.id==='lpf-clear'){ta.value='';render();ta.focus();$('lpf-copied').textContent=''}
+else if(b.id==='lpf-t1'){showTab(1)}
+else if(b.id==='lpf-t2'){showTab(2)}
+}catch(e){}});
+root.addEventListener('keydown',function(ev){
+if((ev.key==='ArrowRight'||ev.key==='ArrowLeft')&&ev.target&&(ev.target.id==='lpf-t1'||ev.target.id==='lpf-t2')){
+var to=ev.target.id==='lpf-t1'?2:1;showTab(to);$('lpf-t'+to).focus();ev.preventDefault()}});
+root.addEventListener('change',function(ev){if(ev.target&&ev.target.type==='radio'){render()}});
+['input','change','keyup','paste','cut'].forEach(function(n){ta.addEventListener(n,render)});
+ta.addEventListener('paste',function(){setTimeout(render,0)});
+ta.value=SAMPLE;
+render();
+})();
+</script>
+</div>

@@ -24,7 +24,9 @@ def main_html(spec, tool_html):
             'faq-schema-generator':'Build FAQPage JSON-LD you can paste into your page.',
             'seo-cost-calculator':'Compare two SEO setups for ROI and payback.',
             'readability-checker':'Score your text and check keyword density.',
-            'utm-builder':'Create clean GA4 campaign links, single or bulk.'}
+            'utm-builder':'Create clean GA4 campaign links, single or bulk.',
+            'cold-email-calculator':'Work out domains, mailboxes and emails per day.',
+            'linkedin-post-formatter':'Format a post, preview the cut and check your draft.'}
     rel = ('<section class="wrap ft-sec ft-rel"><h2>More free tools to try</h2><div class="ft-relgrid">' +
            ''.join(f'<a class="card ft-relcard" href="https://qualipulse.tech/{r["slug"]}/"><strong>{html.escape(r["label"])}</strong><span>{DESC.get(r["slug"],"")}</span></a>' for r in spec['related']) +
            '</div></section>')
