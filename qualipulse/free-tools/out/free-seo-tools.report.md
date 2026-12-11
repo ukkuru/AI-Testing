@@ -1,6 +1,6 @@
 # free-seo-tools
-Words (visible, incl. tool labels): 471
+Words (visible, incl. tool labels): 644
 Title tag (50 chars): Free SEO Tools for Software Companies | QualiPulse
-Meta description (151 chars): Free SEO tools from QualiPulse: meta length checker, FAQ schema generator, SEO cost calculator, readability checker and UTM builder. No sign up needed.
-Primary "free seo tools": 5 uses, density 1.06% (target 0.8 to 1.2%)
+Meta description (152 chars): Free SEO tools from QualiPulse: redirect checker, robots.txt tester, broken link checker, UTM builder, FAQ schema generator and more. No sign up needed.
+Primary "free seo tools": 6 uses, density 0.93% (target 0.8 to 1.2%)
 Primary keyword in H1: True; in lede: True; in meta title: True; in meta description: True
