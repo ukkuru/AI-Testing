@@ -65,3 +65,14 @@ Competitors named most often next to Innerspace: SpazeOne, Collective Co-works, 
 2. Press: no recent coverage despite five centres and Kollam expansion.
 3. Review text depth: hundreds of stars, few stories.
 4. Third party social: almost all Instagram and Facebook content is self published.
+
+## 6. AI assistants (checked 11 Dec 2026, web search on, one run each)
+
+| Assistant | "Best coworking in Kochi?" | "Is Innerspace good?" | Caveat raised |
+|---|---|---|---|
+| ChatGPT (GPT 5.5) | #3 of 7, "best value for freelancers" (Kaloor) | Good choice overall | Few detailed independent reviews |
+| Gemini 3.8 Flash | Not mentioned | Solid, reliable choice | Claims car parking is tight (reviews say the opposite) |
+| Claude Sonnet 5.5 | #5 of 7, "best for creatives and community" | Very well reviewed | Almost no critical reviews; listing sites earn commissions |
+| Perplexity Sonar Pro | #8 of 8, "a calmer workspace" | Strong choice, 4.8 to 4.9 | Slow lift at busy times |
+
+What the AI answers are built on: myHQ, Desk Daddy, BookMyCoworking, ServicedOffice, Coworker, GoFloaters, Sara's Guide, Haila Kochi, recognitionradar and the same Reddit threads above. Prices conflict across them (day pass Rs 350, 590 or 599; hot desk Rs 3,500 or 4,900). Rivals named most: Incuspaze (4 of 4), Centre A and Dotspace (3 of 4).
