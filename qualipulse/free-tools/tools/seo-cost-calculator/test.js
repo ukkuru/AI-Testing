@@ -6,7 +6,7 @@ for (const [w,h] of [[1280,900],[390,800],[360,800]]){
  const tb=await p.$$eval('#sc-root input[type=text]',e=>e.filter(x=>x.offsetParent).length);
  const res0=await p.$eval('#sc-res',e=>e.innerText.length);
  const payA=await p.$eval('#sc-res',e=>e.innerText.match(/Payback month[^\n]*\n[^\n]*\n?[^\n]*/)?.[0]);
- await p.click('label:has(input[name="sc-a-writer"][value="900"])'); 
+ await p.click('label:has(input[name="sc-a-writer"][value="200"])'); 
  await p.click('label:has(input[name="sc-a-visits"][value="other"])'); await p.fill('#sc-a-visits-n','abc'); const err=await p.textContent('#sc-a-visits-e');
  await p.fill('#sc-a-visits-n','8000'); const err2=await p.textContent('#sc-a-visits-e');
  await p.click('label:has(input[name="sc-cur"][value="£"])'); const money=await p.$eval('#sc-res',e=>e.innerText.includes('£'));

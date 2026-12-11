@@ -2,12 +2,12 @@
 /**
  * Plugin Name: QualiPulse Free Tools
  * Description: Creates or refreshes the free SEO tool pages from bundled files. Missing pages are created as drafts. Existing pages get their content and Rank Math fields refreshed once per version. Deactivate and delete after use; the pages stay.
- * Version: 1.4.0
+ * Version: 1.5.0
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 add_action( 'init', function () {
-	$opt = 'qpft_sync_v14';
+	$opt = 'qpft_sync_v15';
 	if ( get_option( $opt ) ) { return; }
 	$dir   = plugin_dir_path( __FILE__ );
 	$pages = json_decode( (string) file_get_contents( $dir . 'pages.json' ), true );
