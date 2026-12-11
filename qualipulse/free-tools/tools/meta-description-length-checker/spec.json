@@ -45,7 +45,7 @@
   ],
   [
    "Is my text sent anywhere?",
-   "No. This meta description length checker runs in your browser, and nothing is stored or sent to a server."
+   "Only one thing. This meta description length checker does its checking in your browser. If you press the button to get a page's title and description, the page address goes to our server so it can read that page. Nothing is saved, apart from an hourly counter that limits misuse."
   ]
  ],
  "related": [

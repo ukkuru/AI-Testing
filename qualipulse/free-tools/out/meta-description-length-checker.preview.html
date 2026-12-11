@@ -113,14 +113,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(prefers-reduced-motion:reduce){#mdl-root .mdl-bar i{transition:none}}
 </style>
 
-<p class="mdl-note" style="margin:0 0 20px"><strong>Private by design.</strong> Everything runs in your browser. Nothing is sent to any server.</p>
+<p class="mdl-note" style="margin:0 0 20px"><strong>Your text stays in your browser.</strong> The only thing sent to our server is a page address, and only when you press the button to get a page's title and description. Nothing is saved.</p>
 
 <div class="mdl-grid">
 <div>
 <div class="mdl-field">
-<label for="mdl-url">Page URL (optional)</label>
+<label for="mdl-url">Page URL</label>
 <input id="mdl-url" type="url" inputmode="url" autocomplete="off" spellcheck="false">
-<p class="mdl-hint">Only used for the address line in the previews.</p>
+<p class="mdl-hint">Paste a public page address and press the button to fill the title and description below. You can also leave it blank and type them yourself.</p>
+<div class="mdl-row"><button type="button" class="btn btn-mint" id="mdl-fetch">Get title and description from this page</button></div>
 <p class="mdl-err" id="mdl-url-err" role="alert"></p>
 </div>
 
@@ -319,6 +320,49 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     $('mdl-url').value='';$('mdl-title').value='';$('mdl-desc').value='';
     clearTimeout(timer);update();say('Fields cleared.');$('mdl-title').focus();
   });
+
+  var busy=false;
+  function setBusy(b){busy=b;var f=$('mdl-fetch');f.disabled=b;f.textContent=b?'Reading the page...':'Get title and description from this page'}
+  function readHead(html){
+    var doc=new DOMParser().parseFromString(html,'text/html');
+    var t=doc.querySelector('title');
+    var metas=doc.querySelectorAll('meta[name]'),d=null;
+    for(var i=0;i<metas.length;i++){if(String(metas[i].getAttribute('name')).toLowerCase()==='description'){d=metas[i];break}}
+    return {t:t?norm(t.textContent):'',d:d?norm(d.getAttribute('content')):''};
+  }
+  function fetchPage(){
+    if(busy) return;
+    var raw=$('mdl-url').value.trim();
+    var u=parseUrl(raw);
+    if(!raw||!u.ok||u.ph){$('mdl-url-err').textContent='Enter a page address first, for example https://example.com/page';$('mdl-url').focus();return}
+    var target=/^[a-z][a-z0-9+.\-]*:\/\//i.test(raw)?raw:'https://'+raw;
+    setBusy(true);say('Reading the page...');
+    var done=function(){setBusy(false)};
+    fetch('https://qualipulse.tech/wp-json/qpc/v1/fetch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:target,max_kb:512})})
+    .then(function(r){return r.text().then(function(txt){var j=null;try{j=JSON.parse(txt)}catch(e){}
+      if(!j||typeof j!=='object') throw new Error('The server sent a reply this tool could not read. Please try again.');
+      if(!r.ok) throw new Error((j.message||'The server could not complete the request.')+(r.status===429?' This is the hourly limit of free checks.':''));
+      return j})})
+    .then(function(j){
+      if(j.error){say('Could not read that page: '+j.error);return}
+      if(j.status&&j.status>=400){say('The page answered with status '+j.status+', so there was nothing to read. Check the address.');return}
+      if(j.binary||!j.body){say('That address is not a web page this tool can read.');return}
+      var h=readHead(j.body);
+      if(j.final_url&&j.final_url!==target&&j.redirects&&j.redirects.length){$('mdl-url').value=j.final_url}
+      $('mdl-title').value=h.t;$('mdl-desc').value=h.d;update();
+      var m=[];
+      if(!h.t) m.push('No title tag found.');
+      if(!h.d) m.push('No meta description found, so Google will write its own snippet.');
+      if(!m.length) m.push('Filled in the title and meta description from the page.');
+      if(j.final_url&&j.final_url!==target) m.push('The page redirected to '+j.final_url+'.');
+      if(j.truncated&&(!h.t||!h.d)) m.push('The page was long, so only the first part was read.');
+      m.push('If the page builds these tags with JavaScript, Google may see a different version.');
+      say(m.join(' '));
+    })
+    .then(done,function(e){done();say(e&&e.message?e.message:'Could not reach the QualiPulse server. Check that you are online and try again.')});
+  }
+  $('mdl-fetch').addEventListener('click',fetchPage);
+  $('mdl-url').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();fetchPage()}});
   $('mdl-copy-title').addEventListener('click',function(){copy('title',this)});
   $('mdl-copy-desc').addEventListener('click',function(){copy('desc',this)});
   ['mdl-url','mdl-title','mdl-desc'].forEach(function(id){$(id).addEventListener('input',schedule)});
@@ -326,4 +370,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 </div>
-</section><section class="wrap ft-sec"><h2>How to use the meta description length checker</h2><ol><li>Add your page address if you like.</li><li>Type or paste your title tag. You can paste the whole tag, and the tool reads the text inside it.</li><li>Add your meta description in the second box.</li><li>Watch the counts and badges update as you type, then compare the desktop and mobile previews.</li><li>Press a copy button when you are happy with the wording.</li></ol></section><section class="wrap ft-sec"><h2>What the numbers mean</h2><p>Each field shows a character count and an estimated pixel width. Google trims results by width, not by characters, so wide letters such as W use more room than narrow ones such as i. That is why this meta title length checker shows both numbers.</p><p>The badge reads Too short, Good length or Too long. Too short means under 30 characters for a title or 70 for a description. Too long means the estimate passes about 600 px for a title, 920 px for a desktop description or 680 px for a mobile description. These limits are approximations, not rules from Google.</p><p>The SERP preview tool adds an ellipsis where the estimate says a result may be cut. Treat it as a guide. Google often rewrites snippets using text from the page, and it sets no fixed character limit. You can read how it builds snippets in the <a href="https://developers.google.com/search/docs/appearance/snippet" rel="noopener" target="_blank">Google Search Central snippet guide</a>.</p></section><section class="wrap ft-sec"><h2>Tips for better titles and descriptions</h2><ul><li>Put the main topic near the start of the title, so a cut costs you less.</li><li>Write the description as a short promise of what the reader gets, with a reason to click.</li><li>Give every page its own title and description.</li><li>Skip keyword stuffing. Plain wording earns clicks.</li><li>Check the mobile preview too, because it can cut earlier.</li></ul><p>Run every new page through the meta description length checker before you publish. Titles and descriptions are one small part of a <a href="https://qualipulse.tech/saas-technical-seo-checklist/">SaaS technical SEO checklist</a>, and our guide to <a href="https://qualipulse.tech/seo-for-saas-startups/">SEO for SaaS startups</a> shows how they fit a wider plan.</p></section><section class="wrap ft-sec" aria-labelledby="faq-title"><h2 id="faq-title">Frequently asked questions</h2><details class="ft-faq"><summary><h3>What does a meta description length checker measure?</h3></summary><p>It counts the characters in your text and estimates its width in pixels, because Google cuts snippets by width. Both numbers are estimates, since Google may use different fonts and layouts.</p></details><details class="ft-faq"><summary><h3>How long should a meta description be?</h3></summary><p>Google sets no fixed limit. Many writers aim for about 120 to 160 characters, which usually stays under the roughly 920 px desktop estimate. Mobile results may cut earlier, near 680 px.</p></details><details class="ft-faq"><summary><h3>How long should a title tag be?</h3></summary><p>Around 50 to 60 characters is a common target, or about 600 px. Width matters more than count, so check the pixel estimate as well.</p></details><details class="ft-faq"><summary><h3>Why does Google show a different snippet from mine?</h3></summary><p>Google may rewrite a snippet when other text on your page matches the search better. A well written description still gives it a good option.</p></details><details class="ft-faq"><summary><h3>Is my text sent anywhere?</h3></summary><p>No. This meta description length checker runs in your browser, and nothing is stored or sent to a server.</p></details></section><section class="wrap ft-sec ft-rel"><h2>More free tools to try</h2><div class="ft-relgrid"><a class="card ft-relcard" href="https://qualipulse.tech/faq-schema-generator/"><strong>FAQ and Article Schema Generator</strong><span>Build FAQPage JSON-LD you can paste into your page.</span></a><a class="card ft-relcard" href="https://qualipulse.tech/seo-cost-calculator/"><strong>SEO Cost Calculator</strong><span>Compare two SEO setups for ROI and payback.</span></a><a class="card ft-relcard" href="https://qualipulse.tech/readability-checker/"><strong>Readability Checker</strong><span>Score your text and check keyword density.</span></a><a class="card ft-relcard" href="https://qualipulse.tech/utm-builder/"><strong>UTM Builder</strong><span>Create clean GA4 campaign links, single or bulk.</span></a></div></section><section class="wrap ft-sec ft-cta"><h2>Want this done for you?</h2><p>QualiPulse helps software companies turn search visibility into booked calls. If you would rather have an expert review your site, book a short call.</p><a class="btn btn-mint" href="https://cal.com/qualipulse/30min" target="_blank" rel="noopener">Book a 30-minute call</a></section></main></body></html>
+</section><section class="wrap ft-sec"><h2>How to use the meta description length checker</h2><ol><li>Add your page address if you like.</li><li>Type or paste your title tag. You can paste the whole tag, and the tool reads the text inside it.</li><li>Add your meta description in the second box.</li><li>Watch the counts and badges update as you type, then compare the desktop and mobile previews.</li><li>Press a copy button when you are happy with the wording.</li></ol></section><section class="wrap ft-sec"><h2>What the numbers mean</h2><p>Each field shows a character count and an estimated pixel width. Google trims results by width, not by characters, so wide letters such as W use more room than narrow ones such as i. That is why this meta title length checker shows both numbers.</p><p>The badge reads Too short, Good length or Too long. Too short means under 30 characters for a title or 70 for a description. Too long means the estimate passes about 600 px for a title, 920 px for a desktop description or 680 px for a mobile description. These limits are approximations, not rules from Google.</p><p>The SERP preview tool adds an ellipsis where the estimate says a result may be cut. Treat it as a guide. Google often rewrites snippets using text from the page, and it sets no fixed character limit. You can read how it builds snippets in the <a href="https://developers.google.com/search/docs/appearance/snippet" rel="noopener" target="_blank">Google Search Central snippet guide</a>.</p></section><section class="wrap ft-sec"><h2>Tips for better titles and descriptions</h2><ul><li>Put the main topic near the start of the title, so a cut costs you less.</li><li>Write the description as a short promise of what the reader gets, with a reason to click.</li><li>Give every page its own title and description.</li><li>Skip keyword stuffing. Plain wording earns clicks.</li><li>Check the mobile preview too, because it can cut earlier.</li></ul><p>Run every new page through the meta description length checker before you publish. Titles and descriptions are one small part of a <a href="https://qualipulse.tech/saas-technical-seo-checklist/">SaaS technical SEO checklist</a>, and our guide to <a href="https://qualipulse.tech/seo-for-saas-startups/">SEO for SaaS startups</a> shows how they fit a wider plan.</p></section><section class="wrap ft-sec" aria-labelledby="faq-title"><h2 id="faq-title">Frequently asked questions</h2><details class="ft-faq"><summary><h3>What does a meta description length checker measure?</h3></summary><p>It counts the characters in your text and estimates its width in pixels, because Google cuts snippets by width. Both numbers are estimates, since Google may use different fonts and layouts.</p></details><details class="ft-faq"><summary><h3>How long should a meta description be?</h3></summary><p>Google sets no fixed limit. Many writers aim for about 120 to 160 characters, which usually stays under the roughly 920 px desktop estimate. Mobile results may cut earlier, near 680 px.</p></details><details class="ft-faq"><summary><h3>How long should a title tag be?</h3></summary><p>Around 50 to 60 characters is a common target, or about 600 px. Width matters more than count, so check the pixel estimate as well.</p></details><details class="ft-faq"><summary><h3>Why does Google show a different snippet from mine?</h3></summary><p>Google may rewrite a snippet when other text on your page matches the search better. A well written description still gives it a good option.</p></details><details class="ft-faq"><summary><h3>Is my text sent anywhere?</h3></summary><p>Only one thing. This meta description length checker does its checking in your browser. If you press the button to get a page's title and description, the page address goes to our server so it can read that page. Nothing is saved, apart from an hourly counter that limits misuse.</p></details></section><section class="wrap ft-sec ft-rel"><h2>More free tools to try</h2><div class="ft-relgrid"><a class="card ft-relcard" href="https://qualipulse.tech/faq-schema-generator/"><strong>FAQ and Article Schema Generator</strong><span>Build FAQPage JSON-LD you can paste into your page.</span></a><a class="card ft-relcard" href="https://qualipulse.tech/seo-cost-calculator/"><strong>SEO Cost Calculator</strong><span>Compare two SEO setups for ROI and payback.</span></a><a class="card ft-relcard" href="https://qualipulse.tech/readability-checker/"><strong>Readability Checker</strong><span>Score your text and check keyword density.</span></a><a class="card ft-relcard" href="https://qualipulse.tech/utm-builder/"><strong>UTM Builder</strong><span>Create clean GA4 campaign links, single or bulk.</span></a></div></section><section class="wrap ft-sec ft-cta"><h2>Want this done for you?</h2><p>QualiPulse helps software companies turn search visibility into booked calls. If you would rather have an expert review your site, book a short call.</p><a class="btn btn-mint" href="https://cal.com/qualipulse/30min" target="_blank" rel="noopener">Book a 30-minute call</a></section></main></body></html>

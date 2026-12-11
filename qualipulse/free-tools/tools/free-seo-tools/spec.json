@@ -15,7 +15,7 @@
   },
   {
    "h2": "How these free SEO tools work",
-   "html": "<p>Most of these free SEO tools run in your browser, so nothing you type leaves your device. The redirect checker, robots.txt tester and broken link checker are different. They send the web address you enter to our server so it can fetch the page for you. We do not save the addresses or the results. To stop abuse we keep a count of checks per visitor for one hour.</p><p>Where a result is an estimate, the tool says so and shows how it was worked out. There is no account to create.</p>"
+   "html": "<p>Most of these free SEO tools run in your browser, so nothing you type leaves your device. The meta description checker (only when you fetch a page), redirect checker, robots.txt tester and broken link checker are different. They send the web address you enter to our server so it can fetch the page for you. We do not save the addresses or the results. To stop abuse we keep a count of checks per visitor for one hour.</p><p>Where a result is an estimate, the tool says so and shows how it was worked out. There is no account to create.</p>"
   }
  ],
  "faq": [
@@ -25,7 +25,7 @@
   ],
   [
    "Do the tools send my data anywhere?",
-   "Most do not. The calculators, formatters and builders run in your browser. The redirect checker, robots.txt tester and broken link checker send the address you enter to our server so it can fetch that page. We do not save the addresses or the results."
+   "Most do not. The calculators, formatters and builders run in your browser. The meta description checker (only when you fetch a page), redirect checker, robots.txt tester and broken link checker send the address you enter to our server so it can fetch that page. We do not save the addresses or the results."
   ],
   [
    "Can you do this work for me?",

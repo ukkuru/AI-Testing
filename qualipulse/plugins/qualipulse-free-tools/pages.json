@@ -1,8 +1,14 @@
 {
- "seo-cost-calculator": {
-  "title": "SEO Cost Calculator and Return Estimator",
-  "rm_title": "Free SEO Cost Calculator: Spend, ROI and Payback Month",
-  "rm_desc": "Free SEO cost calculator. Enter your content, link work and tool costs, add your traffic and conversion rates, and compare two scenarios for ROI and payback.",
-  "rm_kw": "seo cost calculator"
+ "free-seo-tools": {
+  "title": "Free SEO Tools for Software Companies",
+  "rm_title": "Free SEO Tools for Software Companies | QualiPulse",
+  "rm_desc": "Free SEO tools from QualiPulse: redirect checker, robots.txt tester, broken link checker, UTM builder, FAQ schema generator and more. No sign up needed.",
+  "rm_kw": "free seo tools"
+ },
+ "meta-description-length-checker": {
+  "title": "Meta Description Length Checker with SERP Preview",
+  "rm_title": "Meta Description Length Checker and SERP Preview Tool",
+  "rm_desc": "Free meta description length checker. Count characters and estimated pixels for titles and descriptions, then see desktop and mobile SERP previews.",
+  "rm_kw": "meta description length checker"
  }
 }
