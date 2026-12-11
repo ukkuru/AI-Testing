@@ -62,7 +62,7 @@
 <p class="rc-hint" id="rc-kw-hint">One word or a short phrase to count in your text.</p>
 </div>
 <div class="rc-actions">
-<button type="button" class="btn btn-mint" id="rc-example">Try an example</button>
+<button type="button" class="btn btn-mint" id="rc-example">Fill with sample text</button>
 <button type="button" class="btn btn-ghost" id="rc-clear">Clear</button>
 <button type="button" class="btn btn-ghost" id="rc-copy">Copy report</button>
 <span class="rc-copied" id="rc-copied" role="status"></span>
@@ -89,7 +89,7 @@
 <p id="rc-label">Add some text to see a plain English reading level.</p>
 </div>
 <p class="rc-note" id="rc-lang" hidden></p>
-<p class="rc-empty" id="rc-empty">Paste some text on the left, or press Try an example. Reading time uses 200 words per minute. Scores are for English and use an approximate syllable count.</p>
+<p class="rc-empty" id="rc-empty">Paste some text on the left, or use Fill with sample text to see how it works. Reading time uses 200 words per minute. Scores are for English and use an approximate syllable count.</p>
 </div>
 </div>
 <div id="rc-results" hidden>
@@ -276,7 +276,7 @@ function render(){
     $('rc-fre').textContent='n/a';$('rc-fk').textContent='n/a';
     $('rc-label').textContent='Add some text to see a plain English reading level.';
     $('rc-lang').hidden=true;$('rc-live').textContent='';lastReport='';
-    $('rc-empty').textContent=raw.trim()?'No words found yet. Add letters or numbers to see results.':'Paste some text on the left, or press Try an example. Reading time uses 200 words per minute. Scores are for English and use an approximate syllable count.';
+    $('rc-empty').textContent=raw.trim()?'No words found yet. Add letters or numbers to see results.':'Paste some text on the left, or use Fill with sample text to see how it works. Reading time uses 200 words per minute. Scores are for English and use an approximate syllable count.';
     return;
   }
   var r=analyse(raw);state=r;
@@ -328,8 +328,8 @@ function buildReport(r,avg,tm,lb,ks){
   });
   return L.join('\n');
 }
-function schedule(){clearTimeout(timer);timer=setTimeout(function(){try{render()}catch(e){$('rc-empty').hidden=false;$('rc-empty').textContent='Something went wrong reading that text. Try removing unusual characters.'}},150)}
-ta.addEventListener('input',schedule);kw.addEventListener('input',schedule);
+function schedule(){try{render()}catch(e){$('rc-empty').hidden=false;$('rc-empty').textContent='Something went wrong reading that text. Try removing unusual characters.'}}
+['input','keyup','paste','change'].forEach(function(ev){ta.addEventListener(ev,function(){setTimeout(schedule,0)});kw.addEventListener(ev,function(){setTimeout(schedule,0)})});ta.addEventListener('input',schedule);kw.addEventListener('input',schedule);
 var EX='Search engines read your pages, but people read them first. If a page is hard to follow, visitors leave, and that is a cost you can avoid. This short guide, written for a small software team in the U.S., shows how to tidy a draft before it goes live.\n\nStart with the length of your sentences. A sentence that carries three ideas, two examples (e.g. a pricing table and a customer story), and a long list of caveats that the reader must hold in their head until the full stop finally arrives is much harder to read than two short ones.\n\nNext, look at the verbs. The report was written by the team, and the changes were approved by the manager. Active sentences are usually shorter. Write who did what.\n\nFinally, read the page aloud. Short words help. Clear headings help too. A readability checker gives you numbers, but your ear gives you the final answer.';
 $('rc-example').addEventListener('click',function(){ta.value=EX;kw.value='readability checker';render();ta.focus()});
 $('rc-clear').addEventListener('click',function(){ta.value='';kw.value='';$('rc-copied').textContent='';$('rc-fb').hidden=true;render();ta.focus()});

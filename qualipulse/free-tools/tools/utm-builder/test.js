@@ -20,6 +20,7 @@ function ok(c, m) { if (!c) { fails++; console.log('FAIL: ' + m); } else console
   const warns = async () => (await $('warn').textContent());
 
   await settle();
+  await page.click('#utb-clear'); await page.waitForTimeout(100);
   ok((await status()).startsWith('Still needed: website URL, campaign source'), 'empty state message: ' + await status());
 
   await $('example').click(); await settle();

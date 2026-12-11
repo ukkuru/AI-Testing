@@ -167,8 +167,8 @@
 </div>
 
 <div class="utb-btns">
-<button type="button" class="utb-btn" id="utb-example">Try an example</button>
-<button type="button" class="utb-btn" id="utb-clear">Clear</button>
+<button type="button" class="utb-btn" id="utb-example">Fill with a sample link</button>
+<button type="button" class="utb-btn" id="utb-clear">Start over with blank fields</button>
 </div>
 </div>
 
@@ -435,7 +435,7 @@ wl.appendChild(li);
 });
 return c;
 }
-function schedule(){clearTimeout(timer);timer=setTimeout(render,150);}
+function schedule(){render();}
 
 function flash(id,msg){
 setText(id,msg);
@@ -594,7 +594,7 @@ $('content').value='Hero Banner';
 $('lower').checked=true;$('space').value='_';
 touched={};
 render();
-flash('pnote','Example filled in.');
+if(!initial)flash('pnote','Sample link filled in. Replace each value with your own.');
 });
 $('clear').addEventListener('click',function(){
 FIELDS.forEach(function(f){$(f[0]).value='';});
@@ -608,7 +608,9 @@ $(mode==='single'?'url':'bulk').focus();
 $('recent-clear').addEventListener('click',function(){store([]);renderRecent();render();});
 
 renderRecent();
-render();
+var initial=true;
+$('example').click();
+initial=false;
 })();
 </script>
 </div>

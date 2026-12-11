@@ -14,15 +14,15 @@
  "sections": [
   {
    "h2": "How to use this SEO cost calculator",
-   "html": "<ol><li>Fill in Scenario A with planned spend: articles, cost per article, technical and link work, and tools.</li><li>Add your own forecast: ramp up months, visits at maturity, and your two conversion rates.</li><li>Enter an average first year customer value and the time horizon.</li><li>Fill in Scenario B, for example an agency against an in house hire.</li><li>Press Copy summary to paste the numbers into a doc.</li></ol>"
+   "html": "<ol><li>Start this SEO cost calculator with the shared assumptions: currency, how far ahead to look, your lead rate, your close rate and what a customer is worth.</li><li>In Scenario A, choose how many articles you publish, who writes them, how much technical and link work you buy, and which tools you pay for.</li><li>Choose how long traffic takes to peak and how many visits you expect at the peak.</li><li>Change Scenario B to the option you want to compare, such as an agency against an in house hire.</li><li>Press Copy summary to paste the numbers into a doc.</li></ol>"
   },
   {
    "h2": "How to read the results",
-   "html": "<p>Think of this SEO pricing calculator as arithmetic, not prediction. Spend is the same every month. Visits rise in a straight line until your ramp up month, then stay flat. Return is visits times lead rate times close rate times customer value.</p><p>Payback month is the first month when cumulative return passes cumulative spend. If it says not within the period, try a longer horizon or check your assumptions.</p>"
+   "html": "<p>Think of this SEO pricing calculator as arithmetic, not prediction. Spend is the same every month. Visits rise in a straight line until your ramp up month, then stay flat. Return is visits times lead rate times close rate times customer value.</p><p>The SEO cost calculator counts return in the month the visit happens, so slow ramp ups push payback later.</p><p>Payback month is the first month when cumulative return passes cumulative spend. If it says not within the period, try a longer horizon or check your assumptions.</p>"
   },
   {
    "h2": "Tips for a fair comparison",
-   "html": "<ul><li>Replace every example number. The prefilled values are placeholders, not market prices.</li><li>Use rates from your own analytics and CRM where you can. Our <a href=\"https://qualipulse.tech/seo-pricing/\">SEO pricing guide</a> explains what usually drives cost.</li><li>Count staff time in the in house scenario, not just tools.</li><li>Run the SEO cost calculator twice, once with cautious traffic and once with hopeful traffic.</li><li>Use revenue or margin for customer value, but not both in one comparison.</li></ul>"
+   "html": "<ul><li>Change every starting choice. The preloaded values are placeholders, not market prices. Pick Other to type your own number.</li><li>Use rates from your own analytics and CRM where you can. Our <a href=\"https://qualipulse.tech/seo-pricing/\">SEO pricing guide</a> explains what usually drives cost.</li><li>Count staff time in the in house scenario, not just tools.</li><li>Run the SEO cost calculator twice, once with cautious traffic and once with hopeful traffic.</li><li>Use revenue or margin for customer value, but not both in one comparison.</li></ul>"
   },
   {
    "h2": "Why a simple model helps",
@@ -35,8 +35,8 @@
    "It is only as accurate as the numbers you enter. It does arithmetic on your assumptions and knows nothing about your market or rankings. Treat the output as a planning estimate, not a quote or a forecast."
   ],
   [
-   "Are the prefilled numbers real SEO prices?",
-   "No. They are placeholders that show how the tool works. Replace them with quotes you have received and your own conversion data."
+   "Are the preloaded numbers real SEO prices?",
+   "No. They are placeholders that show how the tool works. Replace them with quotes you have received and your own conversion data. Choose Other on any row to enter your own figure."
   ],
   [
    "Why does the payback month say not within the period?",

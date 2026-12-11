@@ -215,7 +215,7 @@
     fillPreview($('mdl-pm'),tv,dv,u.ok?urlRaw:'',DESC_MOB);
     data.t=tv;data.d=dv;
   }
-  function schedule(){clearTimeout(timer);timer=setTimeout(update,150)}
+  function schedule(){update()}
 
   function say(msg){$('mdl-live').textContent=msg}
   function copy(kind,btn){

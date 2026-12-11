@@ -13,7 +13,7 @@
  "sections": [
   {
    "h2": "How to use the readability checker",
-   "html": "<ol><li>Paste your text into the box, or press Try an example.</li><li>Watch the numbers update as you type.</li><li>Scroll down to find long sentences. They are marked inside your text.</li><li>Optional: type a target keyword to see how often it appears.</li><li>Press Copy report to save the results.</li></ol>"
+   "html": "<ol><li>Paste your text into the box, or use Fill with sample text.</li><li>Watch the numbers update as you type.</li><li>Scroll down to find long sentences. They are marked inside your text.</li><li>Optional: type a target keyword to see how often it appears.</li><li>Press Copy report to save the results.</li></ol>"
   },
   {
    "h2": "What the readability checker numbers mean",

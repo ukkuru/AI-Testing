@@ -2,7 +2,7 @@
 /**
  * Plugin Name: QualiPulse Free Tools
  * Description: Creates the free SEO tool pages (drafts) from bundled files, sets Rank Math title, description and focus keyword. Runs once per version. Deactivate and delete after use; the pages stay.
- * Version: 1.1.0
+ * Version: 1.2.0
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -46,18 +46,18 @@ add_action( 'init', function () {
 }, 99 );
 
 add_action( 'init', function () {
-	if ( get_option( 'qpft_updated_v11' ) ) { return; }
+	if ( get_option( 'qpft_updated_v12' ) ) { return; }
 	$dir  = plugin_dir_path( __FILE__ ) . 'pages/';
 	$done = array();
 	kses_remove_filters();
 	foreach ( qpft_pages() as $slug => $p ) {
 		$existing = get_page_by_path( $slug, OBJECT, 'page' );
-		if ( ! $existing || 'draft' !== $existing->post_status ) { $done[ $slug ] = 'skipped'; continue; }
+		if ( ! $existing ) { $done[ $slug ] = 'skipped'; continue; }
 		$content = file_get_contents( $dir . $slug . '.html' );
 		if ( false === $content ) { $done[ $slug ] = 'missing file'; continue; }
 		$r = wp_update_post( wp_slash( array( 'ID' => $existing->ID, 'post_content' => $content ) ), true );
 		$done[ $slug ] = is_wp_error( $r ) ? 'error:' . $r->get_error_message() : $existing->ID;
 	}
 	kses_init_filters();
-	update_option( 'qpft_updated_v11', $done, false );
+	update_option( 'qpft_updated_v12', $done, false );
 }, 100 );

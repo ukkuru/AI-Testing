@@ -237,7 +237,7 @@ function update(){
  var empty=mode==='faq'?(r.blank===r.total&&!attempted&&!Object.keys(touched).length):(!r.any&&!attempted);
  statusEl.textContent=empty?r.empty:nerr+(nerr===1?' field needs':' fields need')+' attention before the JSON-LD can be generated.';
 }
-function schedule(){clearTimeout(timer);timer=setTimeout(update,150);}
+function schedule(){update();}
 root.addEventListener('input',function(e){if(e.target.id&&e.target.matches('input,textarea,select'))schedule();});
 root.addEventListener('focusout',function(e){var t=e.target;if(t.id&&t.matches&&t.matches('input,textarea')){touched[t.id]=true;update();}});
 root.addEventListener('change',function(e){if(e.target.tagName==='SELECT')schedule();});

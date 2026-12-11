@@ -20,18 +20,25 @@ def main_html(spec, tool_html):
     secs = ''.join(f'<section class="wrap ft-sec"><h2>{s["h2"]}</h2>{s["html"]}</section>' for s in spec['sections'])
     faq = ('<section class="wrap ft-sec" aria-labelledby="faq-title"><h2 id="faq-title">Frequently asked questions</h2>' +
            ''.join(f'<details class="ft-faq"><summary><h3>{q}</h3></summary><p>{a}</p></details>' for q, a in spec['faq']) + '</section>')
-    rel = ('<section class="wrap ft-sec"><h2>More free tools</h2><ul class="ft-related">' +
-           ''.join(f'<li><a href="https://qualipulse.tech/{r["slug"]}/">{html.escape(r["label"])}</a></li>' for r in spec['related']) +
-           '</ul></section>')
+    DESC = {'meta-description-length-checker':'Check title and description length with Google previews.',
+            'faq-schema-generator':'Build FAQPage JSON-LD you can paste into your page.',
+            'seo-cost-calculator':'Compare two SEO setups for ROI and payback.',
+            'readability-checker':'Score your text and check keyword density.',
+            'utm-builder':'Create clean GA4 campaign links, single or bulk.'}
+    rel = ('<section class="wrap ft-sec ft-rel"><h2>More free tools to try</h2><div class="ft-relgrid">' +
+           ''.join(f'<a class="card ft-relcard" href="https://qualipulse.tech/{r["slug"]}/"><strong>{html.escape(r["label"])}</strong><span>{DESC.get(r["slug"],"")}</span></a>' for r in spec['related']) +
+           '</div></section>')
     cta = ('<section class="wrap ft-sec ft-cta"><h2>Want this done for you?</h2>'
            '<p>QualiPulse helps software companies turn search visibility into booked calls. If you would rather have an expert review your site, book a short call.</p>'
            '<a class="btn btn-mint" href="https://cal.com/qualipulse/30min" target="_blank" rel="noopener">Book a 30-minute call</a></section>')
-    css = ('<style>.ft-sec{padding-top:8px;padding-bottom:28px;display:flex;flex-direction:column;gap:14px;max-width:860px}'
+    css = ('<style>.ft-sec{padding-top:8px;padding-bottom:28px;display:flex;flex-direction:column;gap:14px}.ft-sec>*{max-width:820px;width:100%}.ft-sec.ft-rel>.ft-relgrid{max-width:none}.ft-sec.ft-cta>*{max-width:640px}.ft-cta .btn{align-self:flex-start;width:auto}section[aria-label]+.ft-sec{margin-top:36px}'
            '.ft-sec h2{font-size:clamp(22px,3vw,30px)}.ft-sec p,.ft-sec li{color:var(--body);line-height:1.7;font-size:17px}'
            '.ft-faq{border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:#fff}.ft-faq h3{font-size:17px}'
            '.ft-faq p{margin:10px 0 0}.ft-related{display:flex;flex-wrap:wrap;gap:10px 22px;padding-left:18px}'
            '.ft-cta{background:var(--mist);border-radius:24px;padding:28px 24px;margin-bottom:56px;align-items:flex-start}'
-           '.ft-sec ul,.ft-sec ol{padding-left:22px}</style>')
+           '.ft-sec ul,.ft-sec ol{padding-left:22px}'
+           '.ft-faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;min-height:44px}''.ft-faq summary::-webkit-details-marker{display:none}.ft-faq summary h3{margin:0}''.ft-faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--teal-ink);font-weight:700}.ft-faq[open] summary::after{content:"\\2212"}''.ft-relgrid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:640px){.ft-relgrid{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.ft-relgrid{grid-template-columns:repeat(4,1fr)}}''.ft-relcard{display:flex;flex-direction:column;gap:6px;padding:18px;text-decoration:none;color:var(--navy)}.ft-relcard strong{font-family:var(--f-head);font-size:16px}.ft-relcard span{font-size:14px;color:var(--body);line-height:1.5}.ft-relcard:hover{border-color:var(--teal)}'
+           '</style>')
     return f'<main id="main">{css}{crumbs}{hero}{tool}{secs}{faq}{rel}{cta}</main>'
 
 def visible_text(main):
