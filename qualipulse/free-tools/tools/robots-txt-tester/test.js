@@ -281,6 +281,7 @@ function u(loc, extra) { return '<url><loc>' + loc + '</loc>' + (extra || '') + 
     mock = (ep, bd) => ep === 'fetch' ? fx(Object.assign({ body, requested_url: bd.url, final_url: bd.url, headers: { 'content-type': 'application/xml' } }, extra || {})) : { status: 200, body: {} };
     await p.click('#rtt-tab2');
     await p.fill('#rtt-sm', 'https://www.example.com/sitemap.xml');
+    await p.evaluate(() => { document.getElementById('rtt-r2').innerHTML = ''; });
     await p.click('#rtt-go2');
     await p.waitForFunction(() => document.querySelector('#rtt-r2 .rtt-verdict'), null, { timeout: 8000 });
     return p.$eval('#rtt-r2', e => e.innerText);
@@ -327,10 +328,12 @@ function u(loc, extra) { return '<url><loc>' + loc + '</loc>' + (extra || '') + 
     // big sitemap 50,001 urls
     const big = urlset(Array.from({ length: 50001 }, (_, i) => u('https://www.example.com/p/' + i)));
     t = await runSm(p, big);
-    ok(/50,001 entries/.test(t) && /Problems found/.test(t), 'over 50000 urls flagged');
+    ok(/50,001 entries/.test(t) && /Problems found/.test(t), 'over 50000 urls flagged: ' + t.slice(0,400).replace(/\n/g,' '));
     // exactly 50,000 fine
     t = await runSm(p, urlset(Array.from({ length: 50000 }, (_, i) => u('https://www.example.com/p/' + i))));
     ok(/Valid sitemap/.test(t), '50000 urls ok');
+    const sz = await p.evaluate(() => { const pad = '<!-- ' + 'x'.repeat(52428800) + ' -->'; const r = window.rttApi.validateSitemap('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + pad + '</urlset>', 'https://www.example.com/s.xml'); return Object.values(r.issues).map(i => i.msg).join('|'); });
+    ok(/larger than the 50 MB limit/.test(sz), '50 MB limit flagged ' + sz);
     // truncated
     t = await runSm(p, urlset([u('https://www.example.com/a'), u('https://www.example.com/b')]).replace('</urlset>', '<url><loc>https://www.example.com/c'), { truncated: true });
     ok(/too large to read fully/.test(t) && /URL sitemap/.test(t), 'truncated partial: ' + t.slice(0, 200).replace(/\n/g, ' '));
@@ -363,7 +366,9 @@ function u(loc, extra) { return '<url><loc>' + loc + '</loc>' + (extra || '') + 
   // H. screenshots
   mock = (ep, bd) => ep === 'fetch' ? fx({ requested_url: bd.url, final_url: bd.url, body: SIMPLE }) : { status: 200, body: {} };
   for (const [w, h] of [[360, 800], [390, 844], [1280, 900]]) {
+    mock = (ep, bd) => ep === 'fetch' ? fx({ requested_url: bd.url, final_url: bd.url, body: SIMPLE }) : { status: 200, body: {} };
     const { p } = await open(w, h);
+    await p.addStyleTag({ content: 'header,.site-header,[class*=sticky],[class*=header]{position:static!important}' });
     await p.fill('#rtt-url', 'https://www.example.com/blog/draft-1');
     await p.click('#rtt-go1'); await p.waitForSelector('#rtt-top .rtt-verdict');
     await p.locator('#rtt-root').screenshot({ path: 'shots/tab1-' + w + '.png' });

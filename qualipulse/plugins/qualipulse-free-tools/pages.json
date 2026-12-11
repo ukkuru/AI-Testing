@@ -1,0 +1,68 @@
+{
+ "broken-link-checker": {
+  "title": "Broken Link Checker for WordPress Sites",
+  "rm_title": "Broken Link Checker for WordPress Sites: Free and Fast",
+  "rm_desc": "Free broken link checker for WordPress sites. Test the links on any page, spot 404 errors and redirects, then copy the list or download a CSV. No sign up.",
+  "rm_kw": "broken link checker"
+ },
+ "cold-email-calculator": {
+  "title": "Cold Email Calculator for Domains and Mailboxes",
+  "rm_title": "Cold Email Calculator: Domains, Mailboxes and Daily Sends",
+  "rm_desc": "Free cold email calculator. Enter prospects and follow ups to see emails per day, mailboxes and domains needed, an email warmup schedule and monthly cost.",
+  "rm_kw": "cold email calculator"
+ },
+ "faq-schema-generator": {
+  "title": "FAQ Schema Generator for JSON-LD Markup",
+  "rm_title": "FAQ Schema Generator: Free JSON-LD and Article Markup",
+  "rm_desc": "Free FAQ schema generator. Build valid FAQPage or Article JSON-LD in your browser, then copy it or download a .json file. No sign up needed.",
+  "rm_kw": "faq schema generator"
+ },
+ "free-seo-tools": {
+  "title": "Free SEO Tools for Software Companies",
+  "rm_title": "Free SEO Tools for Software Companies | QualiPulse",
+  "rm_desc": "Free SEO tools from QualiPulse: redirect checker, robots.txt tester, broken link checker, UTM builder, FAQ schema generator and more. No sign up needed.",
+  "rm_kw": "free seo tools"
+ },
+ "linkedin-post-formatter": {
+  "title": "LinkedIn Post Formatter with Virality Score Checker",
+  "rm_title": "LinkedIn Post Formatter with Virality Score Checker",
+  "rm_desc": "Free LinkedIn post formatter with bold and italic text, lists, a see more preview, character count and a writing rules score. Runs in your browser.",
+  "rm_kw": "linkedin post formatter"
+ },
+ "meta-description-length-checker": {
+  "title": "Meta Description Length Checker with SERP Preview",
+  "rm_title": "Meta Description Length Checker and SERP Preview Tool",
+  "rm_desc": "Free meta description length checker. Count characters and estimated pixels for titles and descriptions, then see desktop and mobile SERP previews.",
+  "rm_kw": "meta description length checker"
+ },
+ "readability-checker": {
+  "title": "Readability Checker and Keyword Density Tool",
+  "rm_title": "Readability Checker and Keyword Density Tool | QualiPulse",
+  "rm_desc": "Free readability checker with Flesch scores, reading time, long sentence flags, passive voice estimate and a keyword density checker. Runs in your browser.",
+  "rm_kw": "readability checker"
+ },
+ "redirect-checker": {
+  "title": "Redirect Checker for 301, 302 and Redirect Chains",
+  "rm_title": "Redirect Checker: Trace 301, 302 and Redirect Chains",
+  "rm_desc": "Free redirect checker. Trace any URL hop by hop, see each 301 or 302 status code, spot loops and long chains, and get a plain English verdict. No sign up.",
+  "rm_kw": "redirect checker"
+ },
+ "robots-txt-tester": {
+  "title": "Robots.txt Tester and Sitemap Validator",
+  "rm_title": "Robots.txt Tester and Sitemap Validator | QualiPulse",
+  "rm_desc": "Free robots.txt tester and sitemap validator. Check if Googlebot or Bingbot can crawl a URL, see the winning rule, edit the file and retest.",
+  "rm_kw": "robots.txt tester"
+ },
+ "seo-cost-calculator": {
+  "title": "SEO Cost Calculator and Return Estimator",
+  "rm_title": "Free SEO Cost Calculator: Spend, ROI and Payback Month",
+  "rm_desc": "Free SEO cost calculator. Enter your content, link work and tool costs, add your traffic and conversion rates, and compare two scenarios for ROI and payback.",
+  "rm_kw": "seo cost calculator"
+ },
+ "utm-builder": {
+  "title": "UTM Builder for Google Analytics 4 Campaign Links",
+  "rm_title": "Free UTM Builder for GA4 Campaign Links and Bulk Tagging",
+  "rm_desc": "Free UTM builder for Google Analytics 4. Create campaign links with clean casing and encoding, use presets, or tag up to 50 URLs at once. No sign up.",
+  "rm_kw": "utm builder"
+ }
+}

@@ -75,6 +75,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <style>
 .rtt-card{padding:clamp(18px,4vw,32px);color:var(--body);font-family:var(--f-body)}
 .rtt-card *{box-sizing:border-box}
+.rtt-note,.rtt-h,.rtt-card p{max-width:none}
 .rtt-note{font-size:14px;color:var(--muted);margin:0 0 16px;line-height:1.5}
 .rtt-card button{font:inherit;cursor:pointer;min-height:48px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:600}
 .rtt-card button:hover{border-color:var(--teal)}
@@ -619,7 +620,7 @@ function validateSitemap(text,smUrl,opts){
   for(i=0;i<k.length;i+=1){if(k[i].localName===itemName){items.push(k[i]);}else{add('warn','child','Unexpected <'+k[i].localName+'> element directly inside <'+rn+'>.',k[i].localName);}}
   res.count=items.length;
   var limit=50000;
-  if(items.length>limit&&!opts.truncated){add('err','limit','This '+(rn==='urlset'?'sitemap lists ':'index lists ')+items.length+' entries. The limit is 50,000.');}
+  if(items.length>limit&&!opts.truncated){add('err','limit','This '+(rn==='urlset'?'sitemap lists ':'index lists ')+items.length.toLocaleString('en-US')+' entries. The limit is 50,000.');}
   if(items.length===0){add('warn','none','No <'+itemName+'> entries were found.');}
   var seen={},dup=0,minD=null,maxD=null,withLast=0;
   items.forEach(function(it,idx){
@@ -663,13 +664,13 @@ function sitemapReport(res,smUrl){
   if(errs){cls='rtt-bad';title='Problems found';}else if(warns){cls='rtt-mid';title='Valid, with warnings';}else{cls='rtt-ok';title='Valid sitemap';}
   var icon=errs?'✕':(warns?'!':'✓');
   var what=res.type==='sitemapindex'?'sitemap index':(res.type==='urlset'?'URL sitemap':'file');
-  var sum=title+': '+plural(errs,'error')+', '+plural(warns,'warning')+'. Type: '+what+(res.type?', '+plural(res.count,res.type==='urlset'?'URL':'child sitemap'):'')+'.';
+  var sum=plural(errs,'error')+', '+plural(warns,'warning')+'. Type: '+what+(res.type?', '+plural(res.count,res.type==='urlset'?'URL':'child sitemap'):'')+'.';
   var h=verdictHtml(cls,icon,title,'<p>'+esc(sum)+(res.partial?' Results are partial because the file was too large to read fully.':'')+'</p>');
-  var text=sum+'\nSitemap: '+smUrl+'\n';
+  var text=title+': '+sum+'\nSitemap: '+smUrl+'\n';
   if(res.type){
     var rows=[['Type',what],[res.type==='urlset'?'URLs':'Child sitemaps',String(res.count)],['Size',kib(res.bytes)+' read']];
     if(res.type==='urlset'){rows.push(['Duplicate URLs',String(res.dups||0)]);}
-    rows.push(['lastmod range',res.minD?res.minD+' to '+res.maxD+' ('+res.withLast+' entries have lastmod)':'No lastmod values found']);
+    rows.push(['lastmod range',res.minD?res.minD+' to '+res.maxD+' ('+res.withLast+(res.withLast===1?' entry has':' entries have')+' lastmod)':'No lastmod values found']);
     h+='<h3>Summary</h3><dl class="rtt-kv">'+rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>';}).join('')+'</dl>';
   }
   if(res.order.length){
