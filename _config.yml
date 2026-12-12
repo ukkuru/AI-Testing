@@ -1,0 +1,14 @@
+title: Agentic Testing
+description: AI Agent Testing, LLM Evaluation and Test Automation
+url: "https://ukkuru.github.io"
+baseurl: "/AI-Testing"
+
+theme: minima
+markdown: kramdown
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+permalink: /blog/:title/
