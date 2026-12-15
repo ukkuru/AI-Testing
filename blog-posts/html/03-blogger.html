@@ -1,0 +1,109 @@
+<p>You don't need a full site audit to find the problems that hurt rankings most. Three checks catch a surprising share of them:</p>
+<ol>
+<li>Can search engines crawl your important pages?</li>
+<li>Do your URLs redirect cleanly?</li>
+<li>Are your best pages full of dead links?</li>
+</ol>
+<p>Here's how to run all three in about 15 minutes with free browser tools from QualiPulse. No account, no download.</p>
+<h2>Before you start</h2>
+<p>Write down five URLs:</p>
+<ol>
+<li>Your homepage</li>
+<li>Your pricing or main product page</li>
+<li>Your blog index</li>
+<li>Your two highest traffic blog posts (check Google Analytics or Search Console)</li>
+</ol>
+<p>These pages earn most of your traffic and leads. If something is broken, it costs you most here.</p>
+<h2>Step 1: Check robots.txt (about 4 minutes)</h2>
+<p>Robots.txt is a small file at the root of your site that tells crawlers what they can and can't fetch. One wrong line can hide a whole folder from Google.</p>
+<p><strong>How to check it:</strong></p>
+<ol>
+<li>Open the <a href="https://qualipulse.tech/robots-txt-tester/">Robots.txt Tester</a></li>
+<li>Paste your first URL</li>
+<li>Pick <strong>Googlebot</strong> as the crawler</li>
+<li>Press <strong>Fetch and test robots.txt</strong></li>
+<li>Read the verdict. If it says blocked, look at the <strong>winning rule</strong>. That's the exact line to fix.</li>
+<li>Repeat for the other four URLs</li>
+</ol>
+<p><strong>What to look for:</strong></p>
+<ol>
+<li>A <code>Disallow: /</code> line under <code>User-agent: *</code>. That blocks everything. It usually leaks in from a staging site.</li>
+<li>Blocked folders like /blog/ or /resources/ that should be public</li>
+<li>Case mistakes. /Blog/ and /blog/ are different paths to a crawler.</li>
+</ol>
+<p>You can edit the rules inside the tool and retest instantly, so you can confirm your fix works before you touch the live file.</p>
+<p><strong>Bonus:</strong> switch to the <strong>Validate a sitemap</strong> tab and press the button. It checks your XML sitemap for errors, bad URLs, date formats and size limits.</p>
+<p><strong>One thing to remember:</strong> blocking a page in robots.txt does not remove it from Google. To keep a page out of results, use a noindex tag instead.</p>
+<h2>Step 2: Trace your redirects (about 5 minutes)</h2>
+<p>Every time a URL changes, a redirect gets added. Over a few redesigns, these stack into chains: A goes to B, B goes to C, C finally loads. Each hop adds delay and muddies which URL should rank.</p>
+<p><strong>How to check it:</strong></p>
+<ol>
+<li>Open the <a href="https://qualipulse.tech/redirect-checker/">Redirect Checker</a></li>
+<li>Paste a URL. Try the <strong>http://</strong> and <strong>non www</strong> versions of your homepage too, since those are where chains usually hide.</li>
+<li>Choose <strong>Desktop</strong>, then run it again on <strong>Mobile</strong></li>
+<li>Press <strong>Check redirects</strong></li>
+<li>Read the verdict at the top: Good, Okay or Needs work</li>
+</ol>
+<p><strong>How to read the result:</strong></p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What it means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One 301, then 200</td>
+<td>Clean permanent redirect</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>302 on a permanent move</td>
+<td>Google may keep the old URL</td>
+<td>Change it to 301</td>
+</tr>
+<tr>
+<td>Three or more hops</td>
+<td>Redirect chain</td>
+<td>Point the first URL straight to the final one</td>
+</tr>
+<tr>
+<td>The same URL twice</td>
+<td>Redirect loop</td>
+<td>Fix right away, the page won't load</td>
+</tr>
+<tr>
+<td>Ends in 404</td>
+<td>Redirect to a dead page</td>
+<td>Point it to a live, relevant page</td>
+</tr>
+</tbody>
+</table>
+<h2>Step 3: Find broken links (about 6 minutes)</h2>
+<p>A broken link on your top blog post is a reader who hits a dead end and leaves.</p>
+<p><strong>How to check it:</strong></p>
+<ol>
+<li>Open the <a href="https://qualipulse.tech/broken-link-checker/">Broken Link Checker</a></li>
+<li>Paste one of your top blog post URLs</li>
+<li>Choose <strong>All links</strong>. Tick <strong>Also check image links</strong> if the post has many screenshots.</li>
+<li>Press <strong>Check links on this page</strong></li>
+<li>Filter to <strong>Broken</strong></li>
+<li>Press <strong>Download CSV</strong> so you have a fix list</li>
+</ol>
+<p>It checks up to 60 unique links per page, which covers almost any blog post.</p>
+<p><strong>Before you delete anything:</strong> a status of <strong>403, 429 or 999</strong> usually means the other site blocks automated checkers. LinkedIn does this a lot. Open those links in your browser first. If they load, they're fine.</p>
+<p>Also fix the <strong>Redirects</strong> group. Those links still work, but updating them to the final address is cleaner.</p>
+<h2>Your 15 minute checklist</h2>
+<p>Copy this into your notes and run it monthly:</p>
+<ol>
+<li>Robots.txt: five key URLs allowed for Googlebot</li>
+<li>Sitemap: validates with no errors</li>
+<li>Redirects: homepage, http, non www and pricing all land in one hop</li>
+<li>No 302s on permanent moves</li>
+<li>Broken links: zero on your top two posts</li>
+</ol>
+<h2>When to go deeper</h2>
+<p>This check won't catch everything. It doesn't measure page speed, Core Web Vitals or duplicate content across your whole site. If all three steps come back clean and traffic is still flat, the issue is more likely content or competition than crawling.</p>
+<p>QualiPulse has more <a href="https://qualipulse.tech/free-seo-tools/">free SEO tools</a> for the content side, including a meta description checker, readability checker and FAQ schema generator.</p>

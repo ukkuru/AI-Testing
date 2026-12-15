@@ -1,0 +1,96 @@
+<h1>8 Free SEO Tools for Software Marketers (and the Order to Use Them)</h1>
+<p>Most SEO problems on software company websites are not mysterious. They are boring. A redirect that hops three times. A robots.txt line someone added during a migration and forgot. A meta description that Google cuts off right before the point.</p>
+<p>You don't need a $200 a month suite to find those. You need the right small tool at the right moment, and a habit of checking.</p>
+<p>That's why we built a set of <a href="https://qualipulse.tech/free-seo-tools/">free SEO tools</a> at QualiPulse. Each one does a job we do every week for software and SaaS clients. No sign up, no email gate, no "upgrade to see results."</p>
+<p>This post walks through all eight, grouped by when you'd reach for them: before you publish, after you publish, and when you're making the case for budget.</p>
+<h2>Before you publish: make the page worth clicking</h2>
+<h3>1. Meta Description Length Checker</h3>
+<p>Your title and description are your ad in the search results. If Google truncates them, you lose the sentence that would have earned the click.</p>
+<p>The <a href="https://qualipulse.tech/meta-description-length-checker/">Meta Description Length Checker</a> counts characters, but more usefully, it estimates <strong>pixel width</strong>. Google trims by width, not character count. A title full of W's and M's runs out of room far sooner than one full of i's and l's.</p>
+<p>What you get:</p>
+<ol>
+<li>Character count and estimated pixel width for title and description</li>
+<li>Desktop and mobile Google previews side by side</li>
+<li>A simple badge: Too short, Good length or Too long</li>
+<li>An option to pull the live title and description from any public URL</li>
+</ol>
+<p><strong>Rule of thumb we use:</strong> titles around 50 to 60 characters, descriptions around 120 to 160. Treat these as targets, not laws. Google rewrites snippets often and publishes no fixed limit, so the job is to give it a strong default.</p>
+<h3>2. Readability Checker and Keyword Density Tool</h3>
+<p>Technical writers have a habit. We know the subject so well that we write sentences only other engineers can parse. Buyers skim. If the page reads like a spec sheet, they leave.</p>
+<p>Paste your draft into the <a href="https://qualipulse.tech/readability-checker/">Readability Checker</a> and you'll see:</p>
+<ol>
+<li>Flesch Reading Ease and Flesch Kincaid grade level</li>
+<li>Reading time at 200 words per minute</li>
+<li>Every sentence over 25 words, marked inside your text</li>
+<li>A rough passive voice estimate</li>
+<li>Top one, two and three word phrases with their density</li>
+</ol>
+<p>A score of 60 to 70 on Flesch Reading Ease reads as plain English for most adults. That's a sensible target for a B2B blog post.</p>
+<p><strong>Stress test on keyword density:</strong> it is not a ranking factor, and the tool says so. Use it as a sanity check. If your target phrase shows up 14 times in 800 words, you're writing for a bot from 2009. If it shows up zero times, you may have drifted off topic.</p>
+<p>Everything runs in your browser. Your unpublished draft never leaves your machine.</p>
+<h3>3. FAQ Schema Generator</h3>
+<p>Structured data helps search engines and AI answer engines understand what your page is about. The <a href="https://qualipulse.tech/faq-schema-generator/">FAQ Schema Generator</a> builds clean JSON-LD for either an FAQPage or an Article, ready to paste or download as a .json file.</p>
+<p>Now the honest part, because most posts on this topic skip it: <strong>since 2023, Google shows FAQ rich results only for a small set of well known government and health sites.</strong> If someone promises you FAQ dropdowns in Google for your SaaS blog, they're out of date.</p>
+<p>So why bother? Because the markup is still valid schema.org. It still gives Bing, AI search tools and other systems a clean question and answer structure to read. And the Article mode is useful on every blog post you publish.</p>
+<p>Two rules that keep you out of trouble:</p>
+<ol>
+<li>Only mark up questions and answers that are visible on the page</li>
+<li>Run the output through Google's Rich Results Test before you ship</li>
+</ol>
+<h2>After you publish: make sure Google can reach it</h2>
+<h3>4. Redirect Checker</h3>
+<p>Every site redesign leaves redirect debris behind. Page A points to B, which points to C, which lands on D. Each hop slows the visit, and a chain makes it harder for search engines to work out which address you actually want ranked.</p>
+<p>The <a href="https://qualipulse.tech/redirect-checker/">Redirect Checker</a> follows a URL hop by hop and shows the status code at every step: 301, 302, 307, 308, 404, 5xx. Then it gives a plain English verdict: Good, Okay or Needs work.</p>
+<p>The most common problem it catches is a <strong>302 that should be a 301.</strong> A 302 tells Google the move is temporary, so it may keep the old address in its index. If the move is permanent, say so.</p>
+<p>You can test as a desktop or mobile visitor, which matters for sites that send phones to a different address.</p>
+<h3>5. Robots.txt Tester and Sitemap Validator</h3>
+<p>One wrong line in robots.txt can hide a whole section of your site from search. It happens more often than anyone admits, usually after a staging setup leaks into production.</p>
+<p>The <a href="https://qualipulse.tech/robots-txt-tester/">Robots.txt Tester</a> fetches your live file and tells you whether Googlebot, Bingbot or any crawler you name can fetch a specific URL. More importantly, it shows <strong>which rule decided.</strong> That's the part most testers leave out, and it's the part you need to fix the problem.</p>
+<p>You can then edit the rules right there and retest without fetching again. The second tab validates your XML sitemap: syntax, URLs, dates and size limits.</p>
+<p><strong>A misconception it helps clear up:</strong> blocking a page in robots.txt does not remove it from Google. If other sites link to it, Google may still list the URL. To keep a page out of results, use a noindex tag and let Google crawl it.</p>
+<h3>6. Broken Link Checker</h3>
+<p>Broken links are small leaks. A visitor clicks a resource in your best performing post and hits a 404. They don't email you. They leave.</p>
+<p>The <a href="https://qualipulse.tech/broken-link-checker/">Broken Link Checker</a> tests up to 60 unique links on a single page. You can choose internal links only, external only or both, and include image links if you want them checked too. Results come with a status code, a plain label and a suggested fix for each problem. Then copy the broken ones or download a CSV.</p>
+<p>Be clear on what it is: a fast single page checker, not a sitewide crawler. That's deliberate. A WordPress plugin that scans your whole site on a schedule runs on your own server and eats your hosting resources. For a quick check on your top 10 pages, a browser tool is lighter and faster.</p>
+<p>A tip from running this on client sites: a <strong>403, 429 or 999</strong> status usually means the other site is blocking automated checks, not that the link is dead. LinkedIn is famous for this. Open those links in a browser before you rip them out.</p>
+<h2>When you need to measure and justify</h2>
+<h3>7. UTM Builder for GA4</h3>
+<p>If you promote content on LinkedIn, in a newsletter and through partners, but all of it shows up in GA4 as "direct," you can't tell what's working.</p>
+<p>The <a href="https://qualipulse.tech/utm-builder/">UTM Builder</a> creates clean campaign links with consistent casing and encoding. It has presets for LinkedIn organic, LinkedIn Ads, Google Ads, newsletters and more. Bulk mode tags up to 50 URLs at once, and you can export them to CSV.</p>
+<p>Two mistakes we see constantly:</p>
+<ol>
+<li><strong>UTMs on internal links.</strong> They overwrite the original source and wreck your attribution. Never tag links between pages on your own site.</li>
+<li><strong>Inconsistent naming.</strong> "LinkedIn," "linkedin" and "linked_in" show up as three sources in GA4. Force lowercase and pick one spelling.</li>
+</ol>
+<h3>8. SEO Cost Calculator</h3>
+<p>Sooner or later someone asks: "What do we get for this SEO spend?" A good answer needs numbers, not adjectives.</p>
+<p>The <a href="https://qualipulse.tech/seo-cost-calculator/">SEO Cost Calculator</a> lets you compare two scenarios side by side, for example an in house writer against an agency. You enter articles per month, cost per article, technical and link work, tool spend, time to traffic peak, peak visits and your conversion rates. It returns total spend, cost per lead, ROI and the month you pay back.</p>
+<p>The value is in the comparison. Most SEO budget debates stall because people argue about cost without agreeing on assumptions. This puts the assumptions on the table where everyone can challenge them.</p>
+<p>It's an estimate, not a quote. Use your own numbers, and be conservative about conversion rates. Many B2B sites convert between 0.5 and 3 percent of visits into leads.</p>
+<h2>A simple weekly routine using all eight</h2>
+<p>Tools only help if you use them on a schedule. Here's a lightweight routine:</p>
+<ol>
+<li><strong>Every new post:</strong> Readability Checker, then Meta Description Length Checker, then FAQ or Article schema</li>
+<li><strong>Every Monday:</strong> Broken Link Checker on your top five traffic pages</li>
+<li><strong>After any URL change or migration:</strong> Redirect Checker on every old address, Robots.txt Tester on the new section</li>
+<li><strong>Every campaign:</strong> UTM Builder, with one naming convention for the whole team</li>
+<li><strong>Every quarter:</strong> SEO Cost Calculator with real traffic and lead numbers from GA4</li>
+</ol>
+<p>That's maybe 30 minutes a week. It catches the problems that quietly cost you rankings and leads.</p>
+<h2>On privacy</h2>
+<p>Most of these tools run fully in your browser. The four that need to read a live page (meta checker URL fetch, Redirect Checker, Robots.txt Tester and Broken Link Checker) send only the page address to our server so it can fetch the page. Nothing is stored and results are not saved.</p>
+<h2>Frequently asked questions</h2>
+<h3>Are these SEO tools really free?</h3>
+<p>Yes. There's no sign up, no trial and no paywall on results.</p>
+<h3>Do I need an account?</h3>
+<p>No. Open the tool, paste your text or URL, and read the result.</p>
+<h3>Can these replace a paid SEO suite?</h3>
+<p>For quick, specific checks, yes. For keyword research, backlink analysis and rank tracking across thousands of pages, you'll still want a paid platform. These tools cover the everyday fixes that most teams overpay for.</p>
+<h3>Will FAQ schema get me rich results in Google?</h3>
+<p>Probably not. Since 2023 Google limits FAQ rich results to a small set of authoritative government and health sites. The markup is still valid and can help other search and AI systems understand your page.</p>
+<h3>Which tool should I start with?</h3>
+<p>Start with the problem in front of you. Low clicks: Meta Description Length Checker. Pages missing from Google: Robots.txt Tester. Recent migration: Redirect Checker. Budget review: SEO Cost Calculator.</p>
+<h2>Start with one</h2>
+<p>Pick the tool that matches the problem on your desk today. Run it on one page. Fix what it finds. Then make it a habit.</p>
+<p><strong><a href="https://qualipulse.tech/free-seo-tools/">See all the free SEO tools</a></strong></p>
+<p>And if you'd rather have practitioners handle the content and SEO for your software company, <a href="https://qualipulse.tech/contact/">talk to the QualiPulse team</a>.</p>
