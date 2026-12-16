@@ -140,7 +140,7 @@ function tms_footer_html() {
 </div>
 <div class="tms-badges"><a href="https://trustedlaunches.com/projects/qualipulse?utm_source=badge" target="_blank" rel="noopener noreferrer"><img src="https://trustedlaunches.com/trustedlaunches/images/badges/featured-on-light.svg" alt="Featured on Trusted Launches" width="190" height="44" loading="lazy" style="height:44px;width:auto"/></a></div>
 <div class="tms-fbottom"><span>Copyright <?php echo esc_html( gmdate( 'Y' ) ); ?> TestMetry. All rights reserved.</span>
-<span class="tms-social"><a href="https://www.linkedin.com/in/ukkuru" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/automationhangout/" target="_blank" rel="noopener">Instagram</a><a href="https://twitter.com/testmetry" target="_blank" rel="noopener">X (Twitter)</a></span></div>
+<span class="tms-social"><a href="https://www.linkedin.com/in/ukkuru" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/testmetryai/" target="_blank" rel="noopener">Instagram</a><a href="https://twitter.com/testmetry" target="_blank" rel="noopener">X (Twitter)</a></span></div>
 </div>
 </footer>
 	<?php
